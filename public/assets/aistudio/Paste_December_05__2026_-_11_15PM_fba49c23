@@ -1,0 +1,2596 @@
+## Planet (Rocky / Terrestrial) (`planet`)
+
+### General
+Name (text): 
+Description (text): 
+Mass (kg): 
+Radius (m): 
+Calculated Radius [Calc] (m): 
+Density (kg/m³): 
+Age (years): 
+Average Temperature (K): 
+Surface Temperature (K): 
+Min Temperature (K): 
+Max Temperature (K): 
+Surface Gravity [Calc] (m/s²): 
+Escape Velocity [Calc] (m/s): 
+Volume [Calc] (m³): 
+Earth Similarity (ESI) [Calc] (0-1): 
+
+### Orbit & Rotation
+Position Vector X (m): 
+Position Vector Y (m): 
+Position Vector Z (m): 
+Velocity Vector X (m/s): 
+Velocity Vector Y (m/s): 
+Velocity Vector Z (m/s): 
+Semi-Major Axis (m): 
+Pericenter Distance [Calc] (m): 
+Apocenter Distance [Calc] (m): 
+Eccentricity (0-1+): 
+Inclination (°): 
+Argument of Pericenter (°): 
+Longitude of Asc. Node (°): 
+True Anomaly (°): 
+Mean Anomaly (°): 
+Orbital Period (days): 
+Orbital Speed (m/s): 
+Rotational Period (hours): 
+Obliquity (Axial Tilt) (°): 
+Argument of Obliquity (°): 
+Yaw (°): 
+Tidally Lock (bool): 
+Lock Rotation (bool): 
+
+### Composition
+Iron (%): 
+Silicate (%): 
+Water (H₂O) (%): 
+Hydrogen (H₂) (%): 
+Helium (He) (%): 
+Carbon Dioxide (CO₂) (%): 
+Nitrogen (N₂) (%): 
+Oxygen (O₂) (%): 
+Methane (CH₄) (%): 
+Sulfur Dioxide (SO₂) (%): 
+Argon (Ar) (%): 
+Ammonia (NH₃) (%): 
+
+### Atmosphere & Magnetic
+Atmosphere Mass (kg): 
+Surface Pressure [Calc] (Pa): 
+Atmosphere Density [Calc] (kg/m³): 
+Mass Air Column [Calc] (kg/m²): 
+Scale Height [Calc] (m): 
+Speed of Sound [Calc] (m/s): 
+Greenhouse Effect [Calc] (K): 
+Mean Molecular Weight (g/mol): 
+Degrees of Freedom (int): 
+Specific Heat (Const Press) (J/(kg·K)): 
+Lapse Rate (Dry Adiabatic) (K/m): 
+Atm. Height Multiplier (x): 
+Infrared Emissivity (0-1): 
+Atmosphere Layers (layers): 
+Show Magnetosphere (bool): 
+Magnetosphere Size [Calc] (m): 
+Show Magnetic Axis (bool): 
+Magnetic Field (Gauss): 
+Magnetic Pole Angle (°): 
+
+### Visuals & Surface
+Primary Color (hex): 
+Apply Custom Tint (bool): 
+Average Albedo (0-1): 
+Elevation Span Ratio (ratio): 
+Show Elevation Map (bool): 
+Exaggerated Terrain (bool): 
+Sea Level (m): 
+Stabilize Temperature (bool): 
+Atmosphere Opacity (%): 
+Hide Atm. on Surface Lock (bool): 
+Cloud Coverage (%): 
+Cloud Opacity (%): 
+Hide Clouds on Surface Lock (bool): 
+Gravitational Lens (BH) (bool): 
+Show Atmosphere (bool): 
+Show Clouds (bool): 
+Liquid Water Layer (bool): 
+Ice Layer (bool): 
+Snow Layer (bool): 
+Vegetation Layer (bool): 
+City Lights (bool): 
+Heat Glow (Blackbody) (bool): 
+Show Trail / Orbit (bool): 
+
+### Simulation Settings
+Target Sim Speed (sec/s): 
+Gravitational Constant (G) (N·m²/kg²): 
+Enable Gravity (bool): 
+Gravity Between Objects (bool): 
+Self-Gravity (bool): 
+Auto Limit Sim Speed (bool): 
+Accuracy Limit Multiplier (x): 
+Detect Collisions (bool): 
+Collision Elasticity (0-1): 
+Pause on Collision (bool): 
+Collision Heating (bool): 
+Create Fragments (bool): 
+Collision Fragmentation (bool): 
+Roche Fragmentation (bool): 
+Friction Fragmentation (bool): 
+Volatiles (bool): 
+Solar Wind Loss (bool): 
+Volatile Acceleration (x): 
+Mass Loss Multiplier (x): 
+Temperature Simulation (bool): 
+Heating and Cooling (bool): 
+Stellar Heating (bool): 
+Supernova Heating (bool): 
+Atmosphere Heating (bool): 
+Gas Drag Heating (bool): 
+Laser Heating (bool): 
+Surface Heat Flow (bool): 
+Tidal Heating Multiplier (x): 
+Phase Changes (bool): 
+Liquid Flow (bool): 
+Gas Flow (bool): 
+Gas Loss (bool): 
+Water Transfer (bool): 
+Volatile Speed Multiplier (x): 
+Stellar Prominences (bool): 
+Prominence Frequency (x): 
+Prominence Duration (x): 
+Show Orbits (bool): 
+Enhance Surface Detail (bool): 
+
+## Ocean Planet (Water World) (`ocean_planet`)
+
+### General
+Name (text): 
+Description (text): 
+Mass (kg): 
+Radius (m): 
+Calculated Radius [Calc] (m): 
+Density (kg/m³): 
+Age (years): 
+Average Temperature (K): 
+Surface Temperature (K): 
+Min Temperature (K): 
+Max Temperature (K): 
+Surface Gravity [Calc] (m/s²): 
+Escape Velocity [Calc] (m/s): 
+Volume [Calc] (m³): 
+Earth Similarity (ESI) [Calc] (0-1): 
+
+### Orbit & Rotation
+Position Vector X (m): 
+Position Vector Y (m): 
+Position Vector Z (m): 
+Velocity Vector X (m/s): 
+Velocity Vector Y (m/s): 
+Velocity Vector Z (m/s): 
+Semi-Major Axis (m): 
+Pericenter Distance [Calc] (m): 
+Apocenter Distance [Calc] (m): 
+Eccentricity (0-1+): 
+Inclination (°): 
+Argument of Pericenter (°): 
+Longitude of Asc. Node (°): 
+True Anomaly (°): 
+Mean Anomaly (°): 
+Orbital Period (days): 
+Orbital Speed (m/s): 
+Rotational Period (hours): 
+Obliquity (Axial Tilt) (°): 
+Argument of Obliquity (°): 
+Yaw (°): 
+Tidally Lock (bool): 
+Lock Rotation (bool): 
+
+### Composition
+Iron (%): 
+Silicate (%): 
+Water (H₂O) (%): 
+Hydrogen (H₂) (%): 
+Helium (He) (%): 
+Carbon Dioxide (CO₂) (%): 
+Nitrogen (N₂) (%): 
+Oxygen (O₂) (%): 
+Methane (CH₄) (%): 
+Sulfur Dioxide (SO₂) (%): 
+Argon (Ar) (%): 
+Ammonia (NH₃) (%): 
+
+### Atmosphere & Magnetic
+Atmosphere Mass (kg): 
+Surface Pressure [Calc] (Pa): 
+Atmosphere Density [Calc] (kg/m³): 
+Mass Air Column [Calc] (kg/m²): 
+Scale Height [Calc] (m): 
+Speed of Sound [Calc] (m/s): 
+Greenhouse Effect [Calc] (K): 
+Mean Molecular Weight (g/mol): 
+Degrees of Freedom (int): 
+Specific Heat (Const Press) (J/(kg·K)): 
+Lapse Rate (Dry Adiabatic) (K/m): 
+Atm. Height Multiplier (x): 
+Infrared Emissivity (0-1): 
+Atmosphere Layers (layers): 
+Show Magnetosphere (bool): 
+Magnetosphere Size [Calc] (m): 
+Show Magnetic Axis (bool): 
+Magnetic Field (Gauss): 
+Magnetic Pole Angle (°): 
+
+### Visuals & Surface
+Primary Color (hex): 
+Apply Custom Tint (bool): 
+Average Albedo (0-1): 
+Elevation Span Ratio (ratio): 
+Show Elevation Map (bool): 
+Exaggerated Terrain (bool): 
+Sea Level (m): 
+Stabilize Temperature (bool): 
+Atmosphere Opacity (%): 
+Hide Atm. on Surface Lock (bool): 
+Cloud Coverage (%): 
+Cloud Opacity (%): 
+Hide Clouds on Surface Lock (bool): 
+Gravitational Lens (BH) (bool): 
+Show Atmosphere (bool): 
+Show Clouds (bool): 
+Liquid Water Layer (bool): 
+Ice Layer (bool): 
+Snow Layer (bool): 
+Vegetation Layer (bool): 
+City Lights (bool): 
+Heat Glow (Blackbody) (bool): 
+Show Trail / Orbit (bool): 
+
+### Simulation Settings
+Target Sim Speed (sec/s): 
+Gravitational Constant (G) (N·m²/kg²): 
+Enable Gravity (bool): 
+Gravity Between Objects (bool): 
+Self-Gravity (bool): 
+Auto Limit Sim Speed (bool): 
+Accuracy Limit Multiplier (x): 
+Detect Collisions (bool): 
+Collision Elasticity (0-1): 
+Pause on Collision (bool): 
+Collision Heating (bool): 
+Create Fragments (bool): 
+Collision Fragmentation (bool): 
+Roche Fragmentation (bool): 
+Friction Fragmentation (bool): 
+Volatiles (bool): 
+Solar Wind Loss (bool): 
+Volatile Acceleration (x): 
+Mass Loss Multiplier (x): 
+Temperature Simulation (bool): 
+Heating and Cooling (bool): 
+Stellar Heating (bool): 
+Supernova Heating (bool): 
+Atmosphere Heating (bool): 
+Gas Drag Heating (bool): 
+Laser Heating (bool): 
+Surface Heat Flow (bool): 
+Tidal Heating Multiplier (x): 
+Phase Changes (bool): 
+Liquid Flow (bool): 
+Gas Flow (bool): 
+Gas Loss (bool): 
+Water Transfer (bool): 
+Volatile Speed Multiplier (x): 
+Stellar Prominences (bool): 
+Prominence Frequency (x): 
+Prominence Duration (x): 
+Show Orbits (bool): 
+Enhance Surface Detail (bool): 
+
+## Lava Planet (Molten) (`lava_planet`)
+
+### General
+Name (text): 
+Description (text): 
+Mass (kg): 
+Radius (m): 
+Calculated Radius [Calc] (m): 
+Density (kg/m³): 
+Age (years): 
+Average Temperature (K): 
+Surface Temperature (K): 
+Min Temperature (K): 
+Max Temperature (K): 
+Surface Gravity [Calc] (m/s²): 
+Escape Velocity [Calc] (m/s): 
+Volume [Calc] (m³): 
+Earth Similarity (ESI) [Calc] (0-1): 
+
+### Orbit & Rotation
+Position Vector X (m): 
+Position Vector Y (m): 
+Position Vector Z (m): 
+Velocity Vector X (m/s): 
+Velocity Vector Y (m/s): 
+Velocity Vector Z (m/s): 
+Semi-Major Axis (m): 
+Pericenter Distance [Calc] (m): 
+Apocenter Distance [Calc] (m): 
+Eccentricity (0-1+): 
+Inclination (°): 
+Argument of Pericenter (°): 
+Longitude of Asc. Node (°): 
+True Anomaly (°): 
+Mean Anomaly (°): 
+Orbital Period (days): 
+Orbital Speed (m/s): 
+Rotational Period (hours): 
+Obliquity (Axial Tilt) (°): 
+Argument of Obliquity (°): 
+Yaw (°): 
+Tidally Lock (bool): 
+Lock Rotation (bool): 
+
+### Composition
+Iron (%): 
+Silicate (%): 
+Water (H₂O) (%): 
+Hydrogen (H₂) (%): 
+Helium (He) (%): 
+Carbon Dioxide (CO₂) (%): 
+Nitrogen (N₂) (%): 
+Oxygen (O₂) (%): 
+Methane (CH₄) (%): 
+Sulfur Dioxide (SO₂) (%): 
+Argon (Ar) (%): 
+Ammonia (NH₃) (%): 
+
+### Atmosphere & Magnetic
+Atmosphere Mass (kg): 
+Surface Pressure [Calc] (Pa): 
+Atmosphere Density [Calc] (kg/m³): 
+Mass Air Column [Calc] (kg/m²): 
+Scale Height [Calc] (m): 
+Speed of Sound [Calc] (m/s): 
+Greenhouse Effect [Calc] (K): 
+Mean Molecular Weight (g/mol): 
+Degrees of Freedom (int): 
+Specific Heat (Const Press) (J/(kg·K)): 
+Lapse Rate (Dry Adiabatic) (K/m): 
+Atm. Height Multiplier (x): 
+Infrared Emissivity (0-1): 
+Atmosphere Layers (layers): 
+Show Magnetosphere (bool): 
+Magnetosphere Size [Calc] (m): 
+Show Magnetic Axis (bool): 
+Magnetic Field (Gauss): 
+Magnetic Pole Angle (°): 
+
+### Visuals & Surface
+Primary Color (hex): 
+Apply Custom Tint (bool): 
+Average Albedo (0-1): 
+Elevation Span Ratio (ratio): 
+Show Elevation Map (bool): 
+Exaggerated Terrain (bool): 
+Sea Level (m): 
+Stabilize Temperature (bool): 
+Atmosphere Opacity (%): 
+Hide Atm. on Surface Lock (bool): 
+Cloud Coverage (%): 
+Cloud Opacity (%): 
+Hide Clouds on Surface Lock (bool): 
+Gravitational Lens (BH) (bool): 
+Show Atmosphere (bool): 
+Show Clouds (bool): 
+City Lights (bool): 
+Heat Glow (Blackbody) (bool): 
+Show Trail / Orbit (bool): 
+
+### Simulation Settings
+Target Sim Speed (sec/s): 
+Gravitational Constant (G) (N·m²/kg²): 
+Enable Gravity (bool): 
+Gravity Between Objects (bool): 
+Self-Gravity (bool): 
+Auto Limit Sim Speed (bool): 
+Accuracy Limit Multiplier (x): 
+Detect Collisions (bool): 
+Collision Elasticity (0-1): 
+Pause on Collision (bool): 
+Collision Heating (bool): 
+Create Fragments (bool): 
+Collision Fragmentation (bool): 
+Roche Fragmentation (bool): 
+Friction Fragmentation (bool): 
+Volatiles (bool): 
+Solar Wind Loss (bool): 
+Volatile Acceleration (x): 
+Mass Loss Multiplier (x): 
+Temperature Simulation (bool): 
+Heating and Cooling (bool): 
+Stellar Heating (bool): 
+Supernova Heating (bool): 
+Atmosphere Heating (bool): 
+Gas Drag Heating (bool): 
+Laser Heating (bool): 
+Surface Heat Flow (bool): 
+Tidal Heating Multiplier (x): 
+Phase Changes (bool): 
+Liquid Flow (bool): 
+Gas Flow (bool): 
+Gas Loss (bool): 
+Water Transfer (bool): 
+Volatile Speed Multiplier (x): 
+Stellar Prominences (bool): 
+Prominence Frequency (x): 
+Prominence Duration (x): 
+Show Orbits (bool): 
+Enhance Surface Detail (bool): 
+
+## Gas Giant (`gas_giant`)
+
+### General
+Name (text): 
+Description (text): 
+Mass (kg): 
+Radius (m): 
+Calculated Radius [Calc] (m): 
+Density (kg/m³): 
+Age (years): 
+Average Temperature (K): 
+Surface Temperature (K): 
+Min Temperature (K): 
+Max Temperature (K): 
+Surface Gravity [Calc] (m/s²): 
+Escape Velocity [Calc] (m/s): 
+Volume [Calc] (m³): 
+Earth Similarity (ESI) [Calc] (0-1): 
+
+### Orbit & Rotation
+Position Vector X (m): 
+Position Vector Y (m): 
+Position Vector Z (m): 
+Velocity Vector X (m/s): 
+Velocity Vector Y (m/s): 
+Velocity Vector Z (m/s): 
+Semi-Major Axis (m): 
+Pericenter Distance [Calc] (m): 
+Apocenter Distance [Calc] (m): 
+Eccentricity (0-1+): 
+Inclination (°): 
+Argument of Pericenter (°): 
+Longitude of Asc. Node (°): 
+True Anomaly (°): 
+Mean Anomaly (°): 
+Orbital Period (days): 
+Orbital Speed (m/s): 
+Rotational Period (hours): 
+Obliquity (Axial Tilt) (°): 
+Argument of Obliquity (°): 
+Yaw (°): 
+Tidally Lock (bool): 
+Lock Rotation (bool): 
+
+### Composition
+Iron (%): 
+Silicate (%): 
+Water (H₂O) (%): 
+Hydrogen (H₂) (%): 
+Helium (He) (%): 
+Carbon Dioxide (CO₂) (%): 
+Nitrogen (N₂) (%): 
+Oxygen (O₂) (%): 
+Methane (CH₄) (%): 
+Sulfur Dioxide (SO₂) (%): 
+Argon (Ar) (%): 
+Ammonia (NH₃) (%): 
+
+### Atmosphere & Magnetic
+Atmosphere Mass (kg): 
+Surface Pressure [Calc] (Pa): 
+Atmosphere Density [Calc] (kg/m³): 
+Mass Air Column [Calc] (kg/m²): 
+Scale Height [Calc] (m): 
+Speed of Sound [Calc] (m/s): 
+Greenhouse Effect [Calc] (K): 
+Mean Molecular Weight (g/mol): 
+Degrees of Freedom (int): 
+Specific Heat (Const Press) (J/(kg·K)): 
+Lapse Rate (Dry Adiabatic) (K/m): 
+Atm. Height Multiplier (x): 
+Infrared Emissivity (0-1): 
+Atmosphere Layers (layers): 
+Show Magnetosphere (bool): 
+Magnetosphere Size [Calc] (m): 
+Show Magnetic Axis (bool): 
+Magnetic Field (Gauss): 
+Magnetic Pole Angle (°): 
+
+### Visuals & Surface
+Primary Color (hex): 
+Apply Custom Tint (bool): 
+Average Albedo (0-1): 
+Elevation Span Ratio (ratio): 
+Show Elevation Map (bool): 
+Exaggerated Terrain (bool): 
+Sea Level (m): 
+Stabilize Temperature (bool): 
+Atmosphere Opacity (%): 
+Hide Atm. on Surface Lock (bool): 
+Cloud Coverage (%): 
+Cloud Opacity (%): 
+Hide Clouds on Surface Lock (bool): 
+Gravitational Lens (BH) (bool): 
+Show Atmosphere (bool): 
+Show Clouds (bool): 
+Heat Glow (Blackbody) (bool): 
+Show Trail / Orbit (bool): 
+
+### Simulation Settings
+Target Sim Speed (sec/s): 
+Gravitational Constant (G) (N·m²/kg²): 
+Enable Gravity (bool): 
+Gravity Between Objects (bool): 
+Self-Gravity (bool): 
+Auto Limit Sim Speed (bool): 
+Accuracy Limit Multiplier (x): 
+Detect Collisions (bool): 
+Collision Elasticity (0-1): 
+Pause on Collision (bool): 
+Collision Heating (bool): 
+Create Fragments (bool): 
+Collision Fragmentation (bool): 
+Roche Fragmentation (bool): 
+Friction Fragmentation (bool): 
+Volatiles (bool): 
+Solar Wind Loss (bool): 
+Volatile Acceleration (x): 
+Mass Loss Multiplier (x): 
+Temperature Simulation (bool): 
+Heating and Cooling (bool): 
+Stellar Heating (bool): 
+Supernova Heating (bool): 
+Atmosphere Heating (bool): 
+Gas Drag Heating (bool): 
+Laser Heating (bool): 
+Surface Heat Flow (bool): 
+Tidal Heating Multiplier (x): 
+Phase Changes (bool): 
+Liquid Flow (bool): 
+Gas Flow (bool): 
+Gas Loss (bool): 
+Water Transfer (bool): 
+Volatile Speed Multiplier (x): 
+Stellar Prominences (bool): 
+Prominence Frequency (x): 
+Prominence Duration (x): 
+Show Orbits (bool): 
+Enhance Surface Detail (bool): 
+
+## Ice Giant (`ice_giant`)
+
+### General
+Name (text): 
+Description (text): 
+Mass (kg): 
+Radius (m): 
+Calculated Radius [Calc] (m): 
+Density (kg/m³): 
+Age (years): 
+Average Temperature (K): 
+Surface Temperature (K): 
+Min Temperature (K): 
+Max Temperature (K): 
+Surface Gravity [Calc] (m/s²): 
+Escape Velocity [Calc] (m/s): 
+Volume [Calc] (m³): 
+Earth Similarity (ESI) [Calc] (0-1): 
+
+### Orbit & Rotation
+Position Vector X (m): 
+Position Vector Y (m): 
+Position Vector Z (m): 
+Velocity Vector X (m/s): 
+Velocity Vector Y (m/s): 
+Velocity Vector Z (m/s): 
+Semi-Major Axis (m): 
+Pericenter Distance [Calc] (m): 
+Apocenter Distance [Calc] (m): 
+Eccentricity (0-1+): 
+Inclination (°): 
+Argument of Pericenter (°): 
+Longitude of Asc. Node (°): 
+True Anomaly (°): 
+Mean Anomaly (°): 
+Orbital Period (days): 
+Orbital Speed (m/s): 
+Rotational Period (hours): 
+Obliquity (Axial Tilt) (°): 
+Argument of Obliquity (°): 
+Yaw (°): 
+Tidally Lock (bool): 
+Lock Rotation (bool): 
+
+### Composition
+Iron (%): 
+Silicate (%): 
+Water (H₂O) (%): 
+Hydrogen (H₂) (%): 
+Helium (He) (%): 
+Carbon Dioxide (CO₂) (%): 
+Nitrogen (N₂) (%): 
+Oxygen (O₂) (%): 
+Methane (CH₄) (%): 
+Sulfur Dioxide (SO₂) (%): 
+Argon (Ar) (%): 
+Ammonia (NH₃) (%): 
+
+### Atmosphere & Magnetic
+Atmosphere Mass (kg): 
+Surface Pressure [Calc] (Pa): 
+Atmosphere Density [Calc] (kg/m³): 
+Mass Air Column [Calc] (kg/m²): 
+Scale Height [Calc] (m): 
+Speed of Sound [Calc] (m/s): 
+Greenhouse Effect [Calc] (K): 
+Mean Molecular Weight (g/mol): 
+Degrees of Freedom (int): 
+Specific Heat (Const Press) (J/(kg·K)): 
+Lapse Rate (Dry Adiabatic) (K/m): 
+Atm. Height Multiplier (x): 
+Infrared Emissivity (0-1): 
+Atmosphere Layers (layers): 
+Show Magnetosphere (bool): 
+Magnetosphere Size [Calc] (m): 
+Show Magnetic Axis (bool): 
+Magnetic Field (Gauss): 
+Magnetic Pole Angle (°): 
+
+### Visuals & Surface
+Primary Color (hex): 
+Apply Custom Tint (bool): 
+Average Albedo (0-1): 
+Elevation Span Ratio (ratio): 
+Show Elevation Map (bool): 
+Exaggerated Terrain (bool): 
+Sea Level (m): 
+Stabilize Temperature (bool): 
+Atmosphere Opacity (%): 
+Hide Atm. on Surface Lock (bool): 
+Cloud Coverage (%): 
+Cloud Opacity (%): 
+Hide Clouds on Surface Lock (bool): 
+Gravitational Lens (BH) (bool): 
+Show Atmosphere (bool): 
+Show Clouds (bool): 
+Ice Layer (bool): 
+Snow Layer (bool): 
+Heat Glow (Blackbody) (bool): 
+Show Trail / Orbit (bool): 
+
+### Simulation Settings
+Target Sim Speed (sec/s): 
+Gravitational Constant (G) (N·m²/kg²): 
+Enable Gravity (bool): 
+Gravity Between Objects (bool): 
+Self-Gravity (bool): 
+Auto Limit Sim Speed (bool): 
+Accuracy Limit Multiplier (x): 
+Detect Collisions (bool): 
+Collision Elasticity (0-1): 
+Pause on Collision (bool): 
+Collision Heating (bool): 
+Create Fragments (bool): 
+Collision Fragmentation (bool): 
+Roche Fragmentation (bool): 
+Friction Fragmentation (bool): 
+Volatiles (bool): 
+Solar Wind Loss (bool): 
+Volatile Acceleration (x): 
+Mass Loss Multiplier (x): 
+Temperature Simulation (bool): 
+Heating and Cooling (bool): 
+Stellar Heating (bool): 
+Supernova Heating (bool): 
+Atmosphere Heating (bool): 
+Gas Drag Heating (bool): 
+Laser Heating (bool): 
+Surface Heat Flow (bool): 
+Tidal Heating Multiplier (x): 
+Phase Changes (bool): 
+Liquid Flow (bool): 
+Gas Flow (bool): 
+Gas Loss (bool): 
+Water Transfer (bool): 
+Volatile Speed Multiplier (x): 
+Stellar Prominences (bool): 
+Prominence Frequency (x): 
+Prominence Duration (x): 
+Show Orbits (bool): 
+Enhance Surface Detail (bool): 
+
+## Dwarf Planet (`dwarf_planet`)
+
+### General
+Name (text): 
+Description (text): 
+Mass (kg): 
+Radius (m): 
+Calculated Radius [Calc] (m): 
+Density (kg/m³): 
+Age (years): 
+Average Temperature (K): 
+Surface Temperature (K): 
+Min Temperature (K): 
+Max Temperature (K): 
+Surface Gravity [Calc] (m/s²): 
+Escape Velocity [Calc] (m/s): 
+Volume [Calc] (m³): 
+Earth Similarity (ESI) [Calc] (0-1): 
+
+### Orbit & Rotation
+Position Vector X (m): 
+Position Vector Y (m): 
+Position Vector Z (m): 
+Velocity Vector X (m/s): 
+Velocity Vector Y (m/s): 
+Velocity Vector Z (m/s): 
+Semi-Major Axis (m): 
+Pericenter Distance [Calc] (m): 
+Apocenter Distance [Calc] (m): 
+Eccentricity (0-1+): 
+Inclination (°): 
+Argument of Pericenter (°): 
+Longitude of Asc. Node (°): 
+True Anomaly (°): 
+Mean Anomaly (°): 
+Orbital Period (days): 
+Orbital Speed (m/s): 
+Rotational Period (hours): 
+Obliquity (Axial Tilt) (°): 
+Argument of Obliquity (°): 
+Yaw (°): 
+Tidally Lock (bool): 
+Lock Rotation (bool): 
+
+### Composition
+Iron (%): 
+Silicate (%): 
+Water (H₂O) (%): 
+Hydrogen (H₂) (%): 
+Helium (He) (%): 
+Carbon Dioxide (CO₂) (%): 
+Nitrogen (N₂) (%): 
+Oxygen (O₂) (%): 
+Methane (CH₄) (%): 
+Sulfur Dioxide (SO₂) (%): 
+Argon (Ar) (%): 
+Ammonia (NH₃) (%): 
+
+### Atmosphere & Magnetic
+Atmosphere Mass (kg): 
+Surface Pressure [Calc] (Pa): 
+Atmosphere Density [Calc] (kg/m³): 
+Mass Air Column [Calc] (kg/m²): 
+Scale Height [Calc] (m): 
+Speed of Sound [Calc] (m/s): 
+Greenhouse Effect [Calc] (K): 
+Mean Molecular Weight (g/mol): 
+Degrees of Freedom (int): 
+Specific Heat (Const Press) (J/(kg·K)): 
+Lapse Rate (Dry Adiabatic) (K/m): 
+Atm. Height Multiplier (x): 
+Infrared Emissivity (0-1): 
+Atmosphere Layers (layers): 
+Show Magnetosphere (bool): 
+Magnetosphere Size [Calc] (m): 
+Show Magnetic Axis (bool): 
+Magnetic Field (Gauss): 
+Magnetic Pole Angle (°): 
+
+### Visuals & Surface
+Primary Color (hex): 
+Apply Custom Tint (bool): 
+Average Albedo (0-1): 
+Elevation Span Ratio (ratio): 
+Show Elevation Map (bool): 
+Exaggerated Terrain (bool): 
+Sea Level (m): 
+Stabilize Temperature (bool): 
+Atmosphere Opacity (%): 
+Hide Atm. on Surface Lock (bool): 
+Cloud Coverage (%): 
+Cloud Opacity (%): 
+Hide Clouds on Surface Lock (bool): 
+Gravitational Lens (BH) (bool): 
+Show Atmosphere (bool): 
+Show Clouds (bool): 
+Liquid Water Layer (bool): 
+Ice Layer (bool): 
+Snow Layer (bool): 
+Vegetation Layer (bool): 
+City Lights (bool): 
+Heat Glow (Blackbody) (bool): 
+Show Trail / Orbit (bool): 
+
+### Simulation Settings
+Target Sim Speed (sec/s): 
+Gravitational Constant (G) (N·m²/kg²): 
+Enable Gravity (bool): 
+Gravity Between Objects (bool): 
+Self-Gravity (bool): 
+Auto Limit Sim Speed (bool): 
+Accuracy Limit Multiplier (x): 
+Detect Collisions (bool): 
+Collision Elasticity (0-1): 
+Pause on Collision (bool): 
+Collision Heating (bool): 
+Create Fragments (bool): 
+Collision Fragmentation (bool): 
+Roche Fragmentation (bool): 
+Friction Fragmentation (bool): 
+Volatiles (bool): 
+Solar Wind Loss (bool): 
+Volatile Acceleration (x): 
+Mass Loss Multiplier (x): 
+Temperature Simulation (bool): 
+Heating and Cooling (bool): 
+Stellar Heating (bool): 
+Supernova Heating (bool): 
+Atmosphere Heating (bool): 
+Gas Drag Heating (bool): 
+Laser Heating (bool): 
+Surface Heat Flow (bool): 
+Tidal Heating Multiplier (x): 
+Phase Changes (bool): 
+Liquid Flow (bool): 
+Gas Flow (bool): 
+Gas Loss (bool): 
+Water Transfer (bool): 
+Volatile Speed Multiplier (x): 
+Stellar Prominences (bool): 
+Prominence Frequency (x): 
+Prominence Duration (x): 
+Show Orbits (bool): 
+Enhance Surface Detail (bool): 
+
+## Star (`star`)
+
+### General
+Name (text): 
+Description (text): 
+Mass (kg): 
+Radius (m): 
+Calculated Radius [Calc] (m): 
+Density (kg/m³): 
+Age (years): 
+Average Temperature (K): 
+Surface Temperature (K): 
+Min Temperature (K): 
+Max Temperature (K): 
+Luminosity (W): 
+Surface Gravity [Calc] (m/s²): 
+Escape Velocity [Calc] (m/s): 
+Volume [Calc] (m³): 
+Earth Similarity (ESI) [Calc] (0-1): 
+
+### Orbit & Rotation
+Position Vector X (m): 
+Position Vector Y (m): 
+Position Vector Z (m): 
+Velocity Vector X (m/s): 
+Velocity Vector Y (m/s): 
+Velocity Vector Z (m/s): 
+Semi-Major Axis (m): 
+Pericenter Distance [Calc] (m): 
+Apocenter Distance [Calc] (m): 
+Eccentricity (0-1+): 
+Inclination (°): 
+Argument of Pericenter (°): 
+Longitude of Asc. Node (°): 
+True Anomaly (°): 
+Mean Anomaly (°): 
+Orbital Period (days): 
+Orbital Speed (m/s): 
+Rotational Period (hours): 
+Obliquity (Axial Tilt) (°): 
+Argument of Obliquity (°): 
+Yaw (°): 
+Tidally Lock (bool): 
+Lock Rotation (bool): 
+
+### Composition
+Iron (%): 
+Silicate (%): 
+Water (H₂O) (%): 
+Hydrogen (H₂) (%): 
+Helium (He) (%): 
+Carbon Dioxide (CO₂) (%): 
+Nitrogen (N₂) (%): 
+Oxygen (O₂) (%): 
+Methane (CH₄) (%): 
+Sulfur Dioxide (SO₂) (%): 
+Argon (Ar) (%): 
+Ammonia (NH₃) (%): 
+
+### Atmosphere & Magnetic
+Atmosphere Density [Calc] (kg/m³): 
+Mass Air Column [Calc] (kg/m²): 
+Scale Height [Calc] (m): 
+Speed of Sound [Calc] (m/s): 
+Greenhouse Effect [Calc] (K): 
+Mean Molecular Weight (g/mol): 
+Degrees of Freedom (int): 
+Specific Heat (Const Press) (J/(kg·K)): 
+Lapse Rate (Dry Adiabatic) (K/m): 
+Atm. Height Multiplier (x): 
+Infrared Emissivity (0-1): 
+Show Magnetosphere (bool): 
+Magnetosphere Size [Calc] (m): 
+Show Magnetic Axis (bool): 
+Magnetic Field (Gauss): 
+Magnetic Pole Angle (°): 
+
+### Visuals & Surface
+Primary Color (hex): 
+Apply Custom Tint (bool): 
+Elevation Span Ratio (ratio): 
+Show Elevation Map (bool): 
+Exaggerated Terrain (bool): 
+Sea Level (m): 
+Stabilize Temperature (bool): 
+Atmosphere Opacity (%): 
+Hide Atm. on Surface Lock (bool): 
+Hide Clouds on Surface Lock (bool): 
+Gravitational Lens (BH) (bool): 
+Heat Glow (Blackbody) (bool): 
+Show Trail / Orbit (bool): 
+
+### Simulation Settings
+Target Sim Speed (sec/s): 
+Gravitational Constant (G) (N·m²/kg²): 
+Enable Gravity (bool): 
+Gravity Between Objects (bool): 
+Self-Gravity (bool): 
+Auto Limit Sim Speed (bool): 
+Accuracy Limit Multiplier (x): 
+Detect Collisions (bool): 
+Collision Elasticity (0-1): 
+Pause on Collision (bool): 
+Collision Heating (bool): 
+Create Fragments (bool): 
+Collision Fragmentation (bool): 
+Roche Fragmentation (bool): 
+Friction Fragmentation (bool): 
+Volatiles (bool): 
+Solar Wind Loss (bool): 
+Volatile Acceleration (x): 
+Mass Loss Multiplier (x): 
+Temperature Simulation (bool): 
+Heating and Cooling (bool): 
+Stellar Heating (bool): 
+Supernova Heating (bool): 
+Atmosphere Heating (bool): 
+Gas Drag Heating (bool): 
+Laser Heating (bool): 
+Surface Heat Flow (bool): 
+Tidal Heating Multiplier (x): 
+Phase Changes (bool): 
+Liquid Flow (bool): 
+Gas Flow (bool): 
+Gas Loss (bool): 
+Water Transfer (bool): 
+Volatile Speed Multiplier (x): 
+Stellar Prominences (bool): 
+Prominence Frequency (x): 
+Prominence Duration (x): 
+Show Orbits (bool): 
+Enhance Surface Detail (bool): 
+
+## Red Dwarf (M-Type) (`red_dwarf`)
+
+### General
+Name (text): 
+Description (text): 
+Mass (kg): 
+Radius (m): 
+Calculated Radius [Calc] (m): 
+Density (kg/m³): 
+Age (years): 
+Average Temperature (K): 
+Surface Temperature (K): 
+Min Temperature (K): 
+Max Temperature (K): 
+Luminosity (W): 
+Surface Gravity [Calc] (m/s²): 
+Escape Velocity [Calc] (m/s): 
+Volume [Calc] (m³): 
+Earth Similarity (ESI) [Calc] (0-1): 
+
+### Orbit & Rotation
+Position Vector X (m): 
+Position Vector Y (m): 
+Position Vector Z (m): 
+Velocity Vector X (m/s): 
+Velocity Vector Y (m/s): 
+Velocity Vector Z (m/s): 
+Semi-Major Axis (m): 
+Pericenter Distance [Calc] (m): 
+Apocenter Distance [Calc] (m): 
+Eccentricity (0-1+): 
+Inclination (°): 
+Argument of Pericenter (°): 
+Longitude of Asc. Node (°): 
+True Anomaly (°): 
+Mean Anomaly (°): 
+Orbital Period (days): 
+Orbital Speed (m/s): 
+Rotational Period (hours): 
+Obliquity (Axial Tilt) (°): 
+Argument of Obliquity (°): 
+Yaw (°): 
+Tidally Lock (bool): 
+Lock Rotation (bool): 
+
+### Composition
+Iron (%): 
+Silicate (%): 
+Water (H₂O) (%): 
+Hydrogen (H₂) (%): 
+Helium (He) (%): 
+Carbon Dioxide (CO₂) (%): 
+Nitrogen (N₂) (%): 
+Oxygen (O₂) (%): 
+Methane (CH₄) (%): 
+Sulfur Dioxide (SO₂) (%): 
+Argon (Ar) (%): 
+Ammonia (NH₃) (%): 
+
+### Atmosphere & Magnetic
+Atmosphere Density [Calc] (kg/m³): 
+Mass Air Column [Calc] (kg/m²): 
+Scale Height [Calc] (m): 
+Speed of Sound [Calc] (m/s): 
+Greenhouse Effect [Calc] (K): 
+Mean Molecular Weight (g/mol): 
+Degrees of Freedom (int): 
+Specific Heat (Const Press) (J/(kg·K)): 
+Lapse Rate (Dry Adiabatic) (K/m): 
+Atm. Height Multiplier (x): 
+Infrared Emissivity (0-1): 
+Show Magnetosphere (bool): 
+Magnetosphere Size [Calc] (m): 
+Show Magnetic Axis (bool): 
+Magnetic Field (Gauss): 
+Magnetic Pole Angle (°): 
+
+### Visuals & Surface
+Primary Color (hex): 
+Apply Custom Tint (bool): 
+Elevation Span Ratio (ratio): 
+Show Elevation Map (bool): 
+Exaggerated Terrain (bool): 
+Sea Level (m): 
+Stabilize Temperature (bool): 
+Atmosphere Opacity (%): 
+Hide Atm. on Surface Lock (bool): 
+Hide Clouds on Surface Lock (bool): 
+Gravitational Lens (BH) (bool): 
+Heat Glow (Blackbody) (bool): 
+Show Trail / Orbit (bool): 
+
+### Simulation Settings
+Target Sim Speed (sec/s): 
+Gravitational Constant (G) (N·m²/kg²): 
+Enable Gravity (bool): 
+Gravity Between Objects (bool): 
+Self-Gravity (bool): 
+Auto Limit Sim Speed (bool): 
+Accuracy Limit Multiplier (x): 
+Detect Collisions (bool): 
+Collision Elasticity (0-1): 
+Pause on Collision (bool): 
+Collision Heating (bool): 
+Create Fragments (bool): 
+Collision Fragmentation (bool): 
+Roche Fragmentation (bool): 
+Friction Fragmentation (bool): 
+Volatiles (bool): 
+Solar Wind Loss (bool): 
+Volatile Acceleration (x): 
+Mass Loss Multiplier (x): 
+Temperature Simulation (bool): 
+Heating and Cooling (bool): 
+Stellar Heating (bool): 
+Supernova Heating (bool): 
+Atmosphere Heating (bool): 
+Gas Drag Heating (bool): 
+Laser Heating (bool): 
+Surface Heat Flow (bool): 
+Tidal Heating Multiplier (x): 
+Phase Changes (bool): 
+Liquid Flow (bool): 
+Gas Flow (bool): 
+Gas Loss (bool): 
+Water Transfer (bool): 
+Volatile Speed Multiplier (x): 
+Stellar Prominences (bool): 
+Prominence Frequency (x): 
+Prominence Duration (x): 
+Show Orbits (bool): 
+Enhance Surface Detail (bool): 
+
+## White Dwarf (`white_dwarf`)
+
+### General
+Name (text): 
+Description (text): 
+Mass (kg): 
+Radius (m): 
+Calculated Radius [Calc] (m): 
+Density (kg/m³): 
+Age (years): 
+Average Temperature (K): 
+Surface Temperature (K): 
+Min Temperature (K): 
+Max Temperature (K): 
+Luminosity (W): 
+Surface Gravity [Calc] (m/s²): 
+Escape Velocity [Calc] (m/s): 
+Volume [Calc] (m³): 
+Earth Similarity (ESI) [Calc] (0-1): 
+
+### Orbit & Rotation
+Position Vector X (m): 
+Position Vector Y (m): 
+Position Vector Z (m): 
+Velocity Vector X (m/s): 
+Velocity Vector Y (m/s): 
+Velocity Vector Z (m/s): 
+Semi-Major Axis (m): 
+Pericenter Distance [Calc] (m): 
+Apocenter Distance [Calc] (m): 
+Eccentricity (0-1+): 
+Inclination (°): 
+Argument of Pericenter (°): 
+Longitude of Asc. Node (°): 
+True Anomaly (°): 
+Mean Anomaly (°): 
+Orbital Period (days): 
+Orbital Speed (m/s): 
+Rotational Period (hours): 
+Obliquity (Axial Tilt) (°): 
+Argument of Obliquity (°): 
+Yaw (°): 
+Tidally Lock (bool): 
+Lock Rotation (bool): 
+
+### Composition
+Iron (%): 
+Silicate (%): 
+Water (H₂O) (%): 
+Hydrogen (H₂) (%): 
+Helium (He) (%): 
+Carbon Dioxide (CO₂) (%): 
+Nitrogen (N₂) (%): 
+Oxygen (O₂) (%): 
+Methane (CH₄) (%): 
+Sulfur Dioxide (SO₂) (%): 
+Argon (Ar) (%): 
+Ammonia (NH₃) (%): 
+
+### Atmosphere & Magnetic
+Atmosphere Density [Calc] (kg/m³): 
+Mass Air Column [Calc] (kg/m²): 
+Scale Height [Calc] (m): 
+Speed of Sound [Calc] (m/s): 
+Greenhouse Effect [Calc] (K): 
+Mean Molecular Weight (g/mol): 
+Degrees of Freedom (int): 
+Specific Heat (Const Press) (J/(kg·K)): 
+Lapse Rate (Dry Adiabatic) (K/m): 
+Atm. Height Multiplier (x): 
+Infrared Emissivity (0-1): 
+Show Magnetosphere (bool): 
+Magnetosphere Size [Calc] (m): 
+Show Magnetic Axis (bool): 
+Magnetic Field (Gauss): 
+Magnetic Pole Angle (°): 
+
+### Visuals & Surface
+Primary Color (hex): 
+Apply Custom Tint (bool): 
+Elevation Span Ratio (ratio): 
+Show Elevation Map (bool): 
+Exaggerated Terrain (bool): 
+Sea Level (m): 
+Stabilize Temperature (bool): 
+Atmosphere Opacity (%): 
+Hide Atm. on Surface Lock (bool): 
+Hide Clouds on Surface Lock (bool): 
+Gravitational Lens (BH) (bool): 
+Heat Glow (Blackbody) (bool): 
+Show Trail / Orbit (bool): 
+
+### Simulation Settings
+Target Sim Speed (sec/s): 
+Gravitational Constant (G) (N·m²/kg²): 
+Enable Gravity (bool): 
+Gravity Between Objects (bool): 
+Self-Gravity (bool): 
+Auto Limit Sim Speed (bool): 
+Accuracy Limit Multiplier (x): 
+Detect Collisions (bool): 
+Collision Elasticity (0-1): 
+Pause on Collision (bool): 
+Collision Heating (bool): 
+Create Fragments (bool): 
+Collision Fragmentation (bool): 
+Roche Fragmentation (bool): 
+Friction Fragmentation (bool): 
+Volatiles (bool): 
+Solar Wind Loss (bool): 
+Volatile Acceleration (x): 
+Mass Loss Multiplier (x): 
+Temperature Simulation (bool): 
+Heating and Cooling (bool): 
+Stellar Heating (bool): 
+Supernova Heating (bool): 
+Atmosphere Heating (bool): 
+Gas Drag Heating (bool): 
+Laser Heating (bool): 
+Surface Heat Flow (bool): 
+Tidal Heating Multiplier (x): 
+Phase Changes (bool): 
+Liquid Flow (bool): 
+Gas Flow (bool): 
+Gas Loss (bool): 
+Water Transfer (bool): 
+Volatile Speed Multiplier (x): 
+Stellar Prominences (bool): 
+Prominence Frequency (x): 
+Prominence Duration (x): 
+Show Orbits (bool): 
+Enhance Surface Detail (bool): 
+
+## Brown Dwarf (`brown_dwarf`)
+
+### General
+Name (text): 
+Description (text): 
+Mass (kg): 
+Radius (m): 
+Calculated Radius [Calc] (m): 
+Density (kg/m³): 
+Age (years): 
+Average Temperature (K): 
+Surface Temperature (K): 
+Min Temperature (K): 
+Max Temperature (K): 
+Luminosity (W): 
+Surface Gravity [Calc] (m/s²): 
+Escape Velocity [Calc] (m/s): 
+Volume [Calc] (m³): 
+Earth Similarity (ESI) [Calc] (0-1): 
+
+### Orbit & Rotation
+Position Vector X (m): 
+Position Vector Y (m): 
+Position Vector Z (m): 
+Velocity Vector X (m/s): 
+Velocity Vector Y (m/s): 
+Velocity Vector Z (m/s): 
+Semi-Major Axis (m): 
+Pericenter Distance [Calc] (m): 
+Apocenter Distance [Calc] (m): 
+Eccentricity (0-1+): 
+Inclination (°): 
+Argument of Pericenter (°): 
+Longitude of Asc. Node (°): 
+True Anomaly (°): 
+Mean Anomaly (°): 
+Orbital Period (days): 
+Orbital Speed (m/s): 
+Rotational Period (hours): 
+Obliquity (Axial Tilt) (°): 
+Argument of Obliquity (°): 
+Yaw (°): 
+Tidally Lock (bool): 
+Lock Rotation (bool): 
+
+### Composition
+Iron (%): 
+Silicate (%): 
+Water (H₂O) (%): 
+Hydrogen (H₂) (%): 
+Helium (He) (%): 
+Carbon Dioxide (CO₂) (%): 
+Nitrogen (N₂) (%): 
+Oxygen (O₂) (%): 
+Methane (CH₄) (%): 
+Sulfur Dioxide (SO₂) (%): 
+Argon (Ar) (%): 
+Ammonia (NH₃) (%): 
+
+### Atmosphere & Magnetic
+Atmosphere Mass (kg): 
+Surface Pressure [Calc] (Pa): 
+Atmosphere Density [Calc] (kg/m³): 
+Mass Air Column [Calc] (kg/m²): 
+Scale Height [Calc] (m): 
+Speed of Sound [Calc] (m/s): 
+Greenhouse Effect [Calc] (K): 
+Mean Molecular Weight (g/mol): 
+Degrees of Freedom (int): 
+Specific Heat (Const Press) (J/(kg·K)): 
+Lapse Rate (Dry Adiabatic) (K/m): 
+Atm. Height Multiplier (x): 
+Infrared Emissivity (0-1): 
+Atmosphere Layers (layers): 
+Show Magnetosphere (bool): 
+Magnetosphere Size [Calc] (m): 
+Show Magnetic Axis (bool): 
+Magnetic Field (Gauss): 
+Magnetic Pole Angle (°): 
+
+### Visuals & Surface
+Primary Color (hex): 
+Apply Custom Tint (bool): 
+Average Albedo (0-1): 
+Elevation Span Ratio (ratio): 
+Show Elevation Map (bool): 
+Exaggerated Terrain (bool): 
+Sea Level (m): 
+Stabilize Temperature (bool): 
+Atmosphere Opacity (%): 
+Hide Atm. on Surface Lock (bool): 
+Cloud Coverage (%): 
+Cloud Opacity (%): 
+Hide Clouds on Surface Lock (bool): 
+Gravitational Lens (BH) (bool): 
+Show Atmosphere (bool): 
+Show Clouds (bool): 
+Heat Glow (Blackbody) (bool): 
+Show Trail / Orbit (bool): 
+
+### Simulation Settings
+Target Sim Speed (sec/s): 
+Gravitational Constant (G) (N·m²/kg²): 
+Enable Gravity (bool): 
+Gravity Between Objects (bool): 
+Self-Gravity (bool): 
+Auto Limit Sim Speed (bool): 
+Accuracy Limit Multiplier (x): 
+Detect Collisions (bool): 
+Collision Elasticity (0-1): 
+Pause on Collision (bool): 
+Collision Heating (bool): 
+Create Fragments (bool): 
+Collision Fragmentation (bool): 
+Roche Fragmentation (bool): 
+Friction Fragmentation (bool): 
+Volatiles (bool): 
+Solar Wind Loss (bool): 
+Volatile Acceleration (x): 
+Mass Loss Multiplier (x): 
+Temperature Simulation (bool): 
+Heating and Cooling (bool): 
+Stellar Heating (bool): 
+Supernova Heating (bool): 
+Atmosphere Heating (bool): 
+Gas Drag Heating (bool): 
+Laser Heating (bool): 
+Surface Heat Flow (bool): 
+Tidal Heating Multiplier (x): 
+Phase Changes (bool): 
+Liquid Flow (bool): 
+Gas Flow (bool): 
+Gas Loss (bool): 
+Water Transfer (bool): 
+Volatile Speed Multiplier (x): 
+Stellar Prominences (bool): 
+Prominence Frequency (x): 
+Prominence Duration (x): 
+Show Orbits (bool): 
+Enhance Surface Detail (bool): 
+
+## Neutron Star / Pulsar (`pulsar`)
+
+### General
+Name (text): 
+Description (text): 
+Mass (kg): 
+Radius (m): 
+Calculated Radius [Calc] (m): 
+Density (kg/m³): 
+Age (years): 
+Average Temperature (K): 
+Surface Temperature (K): 
+Min Temperature (K): 
+Max Temperature (K): 
+Luminosity (W): 
+Surface Gravity [Calc] (m/s²): 
+Escape Velocity [Calc] (m/s): 
+Volume [Calc] (m³): 
+Earth Similarity (ESI) [Calc] (0-1): 
+
+### Orbit & Rotation
+Position Vector X (m): 
+Position Vector Y (m): 
+Position Vector Z (m): 
+Velocity Vector X (m/s): 
+Velocity Vector Y (m/s): 
+Velocity Vector Z (m/s): 
+Semi-Major Axis (m): 
+Pericenter Distance [Calc] (m): 
+Apocenter Distance [Calc] (m): 
+Eccentricity (0-1+): 
+Inclination (°): 
+Argument of Pericenter (°): 
+Longitude of Asc. Node (°): 
+True Anomaly (°): 
+Mean Anomaly (°): 
+Orbital Period (days): 
+Orbital Speed (m/s): 
+Rotational Period (hours): 
+Obliquity (Axial Tilt) (°): 
+Argument of Obliquity (°): 
+Yaw (°): 
+Tidally Lock (bool): 
+Lock Rotation (bool): 
+
+### Composition
+Iron (%): 
+Silicate (%): 
+Water (H₂O) (%): 
+Hydrogen (H₂) (%): 
+Helium (He) (%): 
+Carbon Dioxide (CO₂) (%): 
+Nitrogen (N₂) (%): 
+Oxygen (O₂) (%): 
+Methane (CH₄) (%): 
+Sulfur Dioxide (SO₂) (%): 
+Argon (Ar) (%): 
+Ammonia (NH₃) (%): 
+
+### Atmosphere & Magnetic
+Atmosphere Density [Calc] (kg/m³): 
+Mass Air Column [Calc] (kg/m²): 
+Scale Height [Calc] (m): 
+Speed of Sound [Calc] (m/s): 
+Greenhouse Effect [Calc] (K): 
+Mean Molecular Weight (g/mol): 
+Degrees of Freedom (int): 
+Specific Heat (Const Press) (J/(kg·K)): 
+Lapse Rate (Dry Adiabatic) (K/m): 
+Atm. Height Multiplier (x): 
+Infrared Emissivity (0-1): 
+Show Magnetosphere (bool): 
+Magnetosphere Size [Calc] (m): 
+Show Magnetic Axis (bool): 
+Magnetic Field (Gauss): 
+Magnetic Pole Angle (°): 
+Particle Jets (Pulsar) (bool): 
+
+### Visuals & Surface
+Primary Color (hex): 
+Apply Custom Tint (bool): 
+Elevation Span Ratio (ratio): 
+Show Elevation Map (bool): 
+Exaggerated Terrain (bool): 
+Sea Level (m): 
+Stabilize Temperature (bool): 
+Atmosphere Opacity (%): 
+Hide Atm. on Surface Lock (bool): 
+Hide Clouds on Surface Lock (bool): 
+Gravitational Lens (BH) (bool): 
+Heat Glow (Blackbody) (bool): 
+Show Trail / Orbit (bool): 
+
+### Simulation Settings
+Target Sim Speed (sec/s): 
+Gravitational Constant (G) (N·m²/kg²): 
+Enable Gravity (bool): 
+Gravity Between Objects (bool): 
+Self-Gravity (bool): 
+Auto Limit Sim Speed (bool): 
+Accuracy Limit Multiplier (x): 
+Detect Collisions (bool): 
+Collision Elasticity (0-1): 
+Pause on Collision (bool): 
+Collision Heating (bool): 
+Create Fragments (bool): 
+Collision Fragmentation (bool): 
+Roche Fragmentation (bool): 
+Friction Fragmentation (bool): 
+Volatiles (bool): 
+Solar Wind Loss (bool): 
+Volatile Acceleration (x): 
+Mass Loss Multiplier (x): 
+Temperature Simulation (bool): 
+Heating and Cooling (bool): 
+Stellar Heating (bool): 
+Supernova Heating (bool): 
+Atmosphere Heating (bool): 
+Gas Drag Heating (bool): 
+Laser Heating (bool): 
+Surface Heat Flow (bool): 
+Tidal Heating Multiplier (x): 
+Phase Changes (bool): 
+Liquid Flow (bool): 
+Gas Flow (bool): 
+Gas Loss (bool): 
+Water Transfer (bool): 
+Volatile Speed Multiplier (x): 
+Stellar Prominences (bool): 
+Prominence Frequency (x): 
+Prominence Duration (x): 
+Show Orbits (bool): 
+Enhance Surface Detail (bool): 
+
+## Magnetar (`magnetar`)
+
+### General
+Name (text): 
+Description (text): 
+Mass (kg): 
+Radius (m): 
+Calculated Radius [Calc] (m): 
+Density (kg/m³): 
+Age (years): 
+Average Temperature (K): 
+Surface Temperature (K): 
+Min Temperature (K): 
+Max Temperature (K): 
+Luminosity (W): 
+Surface Gravity [Calc] (m/s²): 
+Escape Velocity [Calc] (m/s): 
+Volume [Calc] (m³): 
+Earth Similarity (ESI) [Calc] (0-1): 
+
+### Orbit & Rotation
+Position Vector X (m): 
+Position Vector Y (m): 
+Position Vector Z (m): 
+Velocity Vector X (m/s): 
+Velocity Vector Y (m/s): 
+Velocity Vector Z (m/s): 
+Semi-Major Axis (m): 
+Pericenter Distance [Calc] (m): 
+Apocenter Distance [Calc] (m): 
+Eccentricity (0-1+): 
+Inclination (°): 
+Argument of Pericenter (°): 
+Longitude of Asc. Node (°): 
+True Anomaly (°): 
+Mean Anomaly (°): 
+Orbital Period (days): 
+Orbital Speed (m/s): 
+Rotational Period (hours): 
+Obliquity (Axial Tilt) (°): 
+Argument of Obliquity (°): 
+Yaw (°): 
+Tidally Lock (bool): 
+Lock Rotation (bool): 
+
+### Composition
+Iron (%): 
+Silicate (%): 
+Water (H₂O) (%): 
+Hydrogen (H₂) (%): 
+Helium (He) (%): 
+Carbon Dioxide (CO₂) (%): 
+Nitrogen (N₂) (%): 
+Oxygen (O₂) (%): 
+Methane (CH₄) (%): 
+Sulfur Dioxide (SO₂) (%): 
+Argon (Ar) (%): 
+Ammonia (NH₃) (%): 
+
+### Atmosphere & Magnetic
+Atmosphere Density [Calc] (kg/m³): 
+Mass Air Column [Calc] (kg/m²): 
+Scale Height [Calc] (m): 
+Speed of Sound [Calc] (m/s): 
+Greenhouse Effect [Calc] (K): 
+Mean Molecular Weight (g/mol): 
+Degrees of Freedom (int): 
+Specific Heat (Const Press) (J/(kg·K)): 
+Lapse Rate (Dry Adiabatic) (K/m): 
+Atm. Height Multiplier (x): 
+Infrared Emissivity (0-1): 
+Show Magnetosphere (bool): 
+Magnetosphere Size [Calc] (m): 
+Show Magnetic Axis (bool): 
+Magnetic Field (Gauss): 
+Magnetic Pole Angle (°): 
+Particle Jets (Pulsar) (bool): 
+
+### Visuals & Surface
+Primary Color (hex): 
+Apply Custom Tint (bool): 
+Elevation Span Ratio (ratio): 
+Show Elevation Map (bool): 
+Exaggerated Terrain (bool): 
+Sea Level (m): 
+Stabilize Temperature (bool): 
+Atmosphere Opacity (%): 
+Hide Atm. on Surface Lock (bool): 
+Hide Clouds on Surface Lock (bool): 
+Gravitational Lens (BH) (bool): 
+Heat Glow (Blackbody) (bool): 
+Show Trail / Orbit (bool): 
+
+### Simulation Settings
+Target Sim Speed (sec/s): 
+Gravitational Constant (G) (N·m²/kg²): 
+Enable Gravity (bool): 
+Gravity Between Objects (bool): 
+Self-Gravity (bool): 
+Auto Limit Sim Speed (bool): 
+Accuracy Limit Multiplier (x): 
+Detect Collisions (bool): 
+Collision Elasticity (0-1): 
+Pause on Collision (bool): 
+Collision Heating (bool): 
+Create Fragments (bool): 
+Collision Fragmentation (bool): 
+Roche Fragmentation (bool): 
+Friction Fragmentation (bool): 
+Volatiles (bool): 
+Solar Wind Loss (bool): 
+Volatile Acceleration (x): 
+Mass Loss Multiplier (x): 
+Temperature Simulation (bool): 
+Heating and Cooling (bool): 
+Stellar Heating (bool): 
+Supernova Heating (bool): 
+Atmosphere Heating (bool): 
+Gas Drag Heating (bool): 
+Laser Heating (bool): 
+Surface Heat Flow (bool): 
+Tidal Heating Multiplier (x): 
+Phase Changes (bool): 
+Liquid Flow (bool): 
+Gas Flow (bool): 
+Gas Loss (bool): 
+Water Transfer (bool): 
+Volatile Speed Multiplier (x): 
+Stellar Prominences (bool): 
+Prominence Frequency (x): 
+Prominence Duration (x): 
+Show Orbits (bool): 
+Enhance Surface Detail (bool): 
+
+## Moon (Natural Satellite) (`moon`)
+
+### General
+Name (text): 
+Description (text): 
+Mass (kg): 
+Radius (m): 
+Calculated Radius [Calc] (m): 
+Density (kg/m³): 
+Age (years): 
+Average Temperature (K): 
+Surface Temperature (K): 
+Min Temperature (K): 
+Max Temperature (K): 
+Surface Gravity [Calc] (m/s²): 
+Escape Velocity [Calc] (m/s): 
+Volume [Calc] (m³): 
+Earth Similarity (ESI) [Calc] (0-1): 
+
+### Orbit & Rotation
+Position Vector X (m): 
+Position Vector Y (m): 
+Position Vector Z (m): 
+Velocity Vector X (m/s): 
+Velocity Vector Y (m/s): 
+Velocity Vector Z (m/s): 
+Semi-Major Axis (m): 
+Pericenter Distance [Calc] (m): 
+Apocenter Distance [Calc] (m): 
+Eccentricity (0-1+): 
+Inclination (°): 
+Argument of Pericenter (°): 
+Longitude of Asc. Node (°): 
+True Anomaly (°): 
+Mean Anomaly (°): 
+Orbital Period (days): 
+Orbital Speed (m/s): 
+Rotational Period (hours): 
+Obliquity (Axial Tilt) (°): 
+Argument of Obliquity (°): 
+Yaw (°): 
+Tidally Lock (bool): 
+Lock Rotation (bool): 
+
+### Composition
+Iron (%): 
+Silicate (%): 
+Water (H₂O) (%): 
+Hydrogen (H₂) (%): 
+Helium (He) (%): 
+Carbon Dioxide (CO₂) (%): 
+Nitrogen (N₂) (%): 
+Oxygen (O₂) (%): 
+Methane (CH₄) (%): 
+Sulfur Dioxide (SO₂) (%): 
+Argon (Ar) (%): 
+Ammonia (NH₃) (%): 
+
+### Atmosphere & Magnetic
+Atmosphere Density [Calc] (kg/m³): 
+Mass Air Column [Calc] (kg/m²): 
+Scale Height [Calc] (m): 
+Speed of Sound [Calc] (m/s): 
+Greenhouse Effect [Calc] (K): 
+Mean Molecular Weight (g/mol): 
+Degrees of Freedom (int): 
+Specific Heat (Const Press) (J/(kg·K)): 
+Lapse Rate (Dry Adiabatic) (K/m): 
+Atm. Height Multiplier (x): 
+Infrared Emissivity (0-1): 
+Show Magnetosphere (bool): 
+Magnetosphere Size [Calc] (m): 
+Show Magnetic Axis (bool): 
+Magnetic Field (Gauss): 
+Magnetic Pole Angle (°): 
+
+### Visuals & Surface
+Primary Color (hex): 
+Apply Custom Tint (bool): 
+Average Albedo (0-1): 
+Elevation Span Ratio (ratio): 
+Show Elevation Map (bool): 
+Exaggerated Terrain (bool): 
+Sea Level (m): 
+Stabilize Temperature (bool): 
+Atmosphere Opacity (%): 
+Hide Atm. on Surface Lock (bool): 
+Cloud Coverage (%): 
+Cloud Opacity (%): 
+Hide Clouds on Surface Lock (bool): 
+Gravitational Lens (BH) (bool): 
+Show Atmosphere (bool): 
+Show Clouds (bool): 
+Liquid Water Layer (bool): 
+Ice Layer (bool): 
+Snow Layer (bool): 
+Vegetation Layer (bool): 
+City Lights (bool): 
+Heat Glow (Blackbody) (bool): 
+Show Trail / Orbit (bool): 
+
+### Simulation Settings
+Target Sim Speed (sec/s): 
+Gravitational Constant (G) (N·m²/kg²): 
+Enable Gravity (bool): 
+Gravity Between Objects (bool): 
+Self-Gravity (bool): 
+Auto Limit Sim Speed (bool): 
+Accuracy Limit Multiplier (x): 
+Detect Collisions (bool): 
+Collision Elasticity (0-1): 
+Pause on Collision (bool): 
+Collision Heating (bool): 
+Create Fragments (bool): 
+Collision Fragmentation (bool): 
+Roche Fragmentation (bool): 
+Friction Fragmentation (bool): 
+Volatiles (bool): 
+Solar Wind Loss (bool): 
+Volatile Acceleration (x): 
+Mass Loss Multiplier (x): 
+Temperature Simulation (bool): 
+Heating and Cooling (bool): 
+Stellar Heating (bool): 
+Supernova Heating (bool): 
+Atmosphere Heating (bool): 
+Gas Drag Heating (bool): 
+Laser Heating (bool): 
+Surface Heat Flow (bool): 
+Tidal Heating Multiplier (x): 
+Phase Changes (bool): 
+Liquid Flow (bool): 
+Gas Flow (bool): 
+Gas Loss (bool): 
+Water Transfer (bool): 
+Volatile Speed Multiplier (x): 
+Stellar Prominences (bool): 
+Prominence Frequency (x): 
+Prominence Duration (x): 
+Show Orbits (bool): 
+Enhance Surface Detail (bool): 
+
+## Asteroid / Minor Planet (`sso`)
+
+### General
+Name (text): 
+Description (text): 
+Mass (kg): 
+Radius (m): 
+Calculated Radius [Calc] (m): 
+Density (kg/m³): 
+Age (years): 
+Average Temperature (K): 
+Surface Temperature (K): 
+Min Temperature (K): 
+Max Temperature (K): 
+Surface Gravity [Calc] (m/s²): 
+Escape Velocity [Calc] (m/s): 
+Volume [Calc] (m³): 
+Earth Similarity (ESI) [Calc] (0-1): 
+
+### Orbit & Rotation
+Position Vector X (m): 
+Position Vector Y (m): 
+Position Vector Z (m): 
+Velocity Vector X (m/s): 
+Velocity Vector Y (m/s): 
+Velocity Vector Z (m/s): 
+Semi-Major Axis (m): 
+Pericenter Distance [Calc] (m): 
+Apocenter Distance [Calc] (m): 
+Eccentricity (0-1+): 
+Inclination (°): 
+Argument of Pericenter (°): 
+Longitude of Asc. Node (°): 
+True Anomaly (°): 
+Mean Anomaly (°): 
+Orbital Period (days): 
+Orbital Speed (m/s): 
+Rotational Period (hours): 
+Obliquity (Axial Tilt) (°): 
+Argument of Obliquity (°): 
+Yaw (°): 
+Tidally Lock (bool): 
+Lock Rotation (bool): 
+
+### Composition
+Iron (%): 
+Silicate (%): 
+Water (H₂O) (%): 
+Hydrogen (H₂) (%): 
+Helium (He) (%): 
+Carbon Dioxide (CO₂) (%): 
+Nitrogen (N₂) (%): 
+Oxygen (O₂) (%): 
+Methane (CH₄) (%): 
+Sulfur Dioxide (SO₂) (%): 
+Argon (Ar) (%): 
+Ammonia (NH₃) (%): 
+
+### Atmosphere & Magnetic
+Atmosphere Mass (kg): 
+Surface Pressure [Calc] (Pa): 
+Atmosphere Density [Calc] (kg/m³): 
+Mass Air Column [Calc] (kg/m²): 
+Scale Height [Calc] (m): 
+Speed of Sound [Calc] (m/s): 
+Greenhouse Effect [Calc] (K): 
+Mean Molecular Weight (g/mol): 
+Degrees of Freedom (int): 
+Specific Heat (Const Press) (J/(kg·K)): 
+Lapse Rate (Dry Adiabatic) (K/m): 
+Atm. Height Multiplier (x): 
+Infrared Emissivity (0-1): 
+Atmosphere Layers (layers): 
+Show Magnetosphere (bool): 
+Magnetosphere Size [Calc] (m): 
+Show Magnetic Axis (bool): 
+Magnetic Field (Gauss): 
+Magnetic Pole Angle (°): 
+
+### Visuals & Surface
+Primary Color (hex): 
+Apply Custom Tint (bool): 
+Average Albedo (0-1): 
+Elevation Span Ratio (ratio): 
+Show Elevation Map (bool): 
+Exaggerated Terrain (bool): 
+Sea Level (m): 
+Stabilize Temperature (bool): 
+Atmosphere Opacity (%): 
+Hide Atm. on Surface Lock (bool): 
+Cloud Coverage (%): 
+Cloud Opacity (%): 
+Hide Clouds on Surface Lock (bool): 
+Gravitational Lens (BH) (bool): 
+Show Atmosphere (bool): 
+Show Clouds (bool): 
+Liquid Water Layer (bool): 
+Ice Layer (bool): 
+Snow Layer (bool): 
+Vegetation Layer (bool): 
+City Lights (bool): 
+Heat Glow (Blackbody) (bool): 
+Show Trail / Orbit (bool): 
+
+### Simulation Settings
+Target Sim Speed (sec/s): 
+Gravitational Constant (G) (N·m²/kg²): 
+Enable Gravity (bool): 
+Gravity Between Objects (bool): 
+Self-Gravity (bool): 
+Auto Limit Sim Speed (bool): 
+Accuracy Limit Multiplier (x): 
+Detect Collisions (bool): 
+Collision Elasticity (0-1): 
+Pause on Collision (bool): 
+Collision Heating (bool): 
+Create Fragments (bool): 
+Collision Fragmentation (bool): 
+Roche Fragmentation (bool): 
+Friction Fragmentation (bool): 
+Volatiles (bool): 
+Solar Wind Loss (bool): 
+Volatile Acceleration (x): 
+Mass Loss Multiplier (x): 
+Temperature Simulation (bool): 
+Heating and Cooling (bool): 
+Stellar Heating (bool): 
+Supernova Heating (bool): 
+Atmosphere Heating (bool): 
+Gas Drag Heating (bool): 
+Laser Heating (bool): 
+Surface Heat Flow (bool): 
+Tidal Heating Multiplier (x): 
+Phase Changes (bool): 
+Liquid Flow (bool): 
+Gas Flow (bool): 
+Gas Loss (bool): 
+Water Transfer (bool): 
+Volatile Speed Multiplier (x): 
+Stellar Prominences (bool): 
+Prominence Frequency (x): 
+Prominence Duration (x): 
+Show Orbits (bool): 
+Enhance Surface Detail (bool): 
+
+## Comet (`comet`)
+
+### General
+Name (text): 
+Description (text): 
+Mass (kg): 
+Radius (m): 
+Calculated Radius [Calc] (m): 
+Density (kg/m³): 
+Age (years): 
+Average Temperature (K): 
+Surface Temperature (K): 
+Min Temperature (K): 
+Max Temperature (K): 
+Surface Gravity [Calc] (m/s²): 
+Escape Velocity [Calc] (m/s): 
+Volume [Calc] (m³): 
+Earth Similarity (ESI) [Calc] (0-1): 
+
+### Orbit & Rotation
+Position Vector X (m): 
+Position Vector Y (m): 
+Position Vector Z (m): 
+Velocity Vector X (m/s): 
+Velocity Vector Y (m/s): 
+Velocity Vector Z (m/s): 
+Semi-Major Axis (m): 
+Pericenter Distance [Calc] (m): 
+Apocenter Distance [Calc] (m): 
+Eccentricity (0-1+): 
+Inclination (°): 
+Argument of Pericenter (°): 
+Longitude of Asc. Node (°): 
+True Anomaly (°): 
+Mean Anomaly (°): 
+Orbital Period (days): 
+Orbital Speed (m/s): 
+Rotational Period (hours): 
+Obliquity (Axial Tilt) (°): 
+Argument of Obliquity (°): 
+Yaw (°): 
+Tidally Lock (bool): 
+Lock Rotation (bool): 
+
+### Composition
+Iron (%): 
+Silicate (%): 
+Water (H₂O) (%): 
+Hydrogen (H₂) (%): 
+Helium (He) (%): 
+Carbon Dioxide (CO₂) (%): 
+Nitrogen (N₂) (%): 
+Oxygen (O₂) (%): 
+Methane (CH₄) (%): 
+Sulfur Dioxide (SO₂) (%): 
+Argon (Ar) (%): 
+Ammonia (NH₃) (%): 
+
+### Atmosphere & Magnetic
+Atmosphere Density [Calc] (kg/m³): 
+Mass Air Column [Calc] (kg/m²): 
+Scale Height [Calc] (m): 
+Speed of Sound [Calc] (m/s): 
+Greenhouse Effect [Calc] (K): 
+Mean Molecular Weight (g/mol): 
+Degrees of Freedom (int): 
+Specific Heat (Const Press) (J/(kg·K)): 
+Lapse Rate (Dry Adiabatic) (K/m): 
+Atm. Height Multiplier (x): 
+Infrared Emissivity (0-1): 
+Show Magnetosphere (bool): 
+Magnetosphere Size [Calc] (m): 
+Show Magnetic Axis (bool): 
+Magnetic Pole Angle (°): 
+
+### Visuals & Surface
+Primary Color (hex): 
+Apply Custom Tint (bool): 
+Average Albedo (0-1): 
+Elevation Span Ratio (ratio): 
+Show Elevation Map (bool): 
+Exaggerated Terrain (bool): 
+Sea Level (m): 
+Stabilize Temperature (bool): 
+Atmosphere Opacity (%): 
+Hide Atm. on Surface Lock (bool): 
+Cloud Coverage (%): 
+Cloud Opacity (%): 
+Hide Clouds on Surface Lock (bool): 
+Gravitational Lens (BH) (bool): 
+Show Atmosphere (bool): 
+Show Clouds (bool): 
+Liquid Water Layer (bool): 
+Ice Layer (bool): 
+Snow Layer (bool): 
+Vegetation Layer (bool): 
+City Lights (bool): 
+Heat Glow (Blackbody) (bool): 
+Show Trail / Orbit (bool): 
+
+### Simulation Settings
+Target Sim Speed (sec/s): 
+Gravitational Constant (G) (N·m²/kg²): 
+Enable Gravity (bool): 
+Gravity Between Objects (bool): 
+Self-Gravity (bool): 
+Auto Limit Sim Speed (bool): 
+Accuracy Limit Multiplier (x): 
+Detect Collisions (bool): 
+Collision Elasticity (0-1): 
+Pause on Collision (bool): 
+Collision Heating (bool): 
+Create Fragments (bool): 
+Collision Fragmentation (bool): 
+Roche Fragmentation (bool): 
+Friction Fragmentation (bool): 
+Volatiles (bool): 
+Solar Wind Loss (bool): 
+Volatile Acceleration (x): 
+Mass Loss Multiplier (x): 
+Temperature Simulation (bool): 
+Heating and Cooling (bool): 
+Stellar Heating (bool): 
+Supernova Heating (bool): 
+Atmosphere Heating (bool): 
+Gas Drag Heating (bool): 
+Laser Heating (bool): 
+Surface Heat Flow (bool): 
+Tidal Heating Multiplier (x): 
+Phase Changes (bool): 
+Liquid Flow (bool): 
+Gas Flow (bool): 
+Gas Loss (bool): 
+Water Transfer (bool): 
+Volatile Speed Multiplier (x): 
+Stellar Prominences (bool): 
+Prominence Frequency (x): 
+Prominence Duration (x): 
+Show Orbits (bool): 
+Enhance Surface Detail (bool): 
+
+## Black Hole (`blackhole`)
+
+### General
+Name (text): 
+Description (text): 
+Mass (kg): 
+Radius (m): 
+Calculated Radius [Calc] (m): 
+Density (kg/m³): 
+Age (years): 
+Average Temperature (K): 
+Surface Temperature (K): 
+Min Temperature (K): 
+Max Temperature (K): 
+Surface Gravity [Calc] (m/s²): 
+Escape Velocity [Calc] (m/s): 
+Volume [Calc] (m³): 
+Earth Similarity (ESI) [Calc] (0-1): 
+
+### Orbit & Rotation
+Position Vector X (m): 
+Position Vector Y (m): 
+Position Vector Z (m): 
+Velocity Vector X (m/s): 
+Velocity Vector Y (m/s): 
+Velocity Vector Z (m/s): 
+Semi-Major Axis (m): 
+Pericenter Distance [Calc] (m): 
+Apocenter Distance [Calc] (m): 
+Eccentricity (0-1+): 
+Inclination (°): 
+Argument of Pericenter (°): 
+Longitude of Asc. Node (°): 
+True Anomaly (°): 
+Mean Anomaly (°): 
+Orbital Period (days): 
+Orbital Speed (m/s): 
+Rotational Period (hours): 
+Obliquity (Axial Tilt) (°): 
+Argument of Obliquity (°): 
+Yaw (°): 
+Tidally Lock (bool): 
+Lock Rotation (bool): 
+
+### Atmosphere & Magnetic
+Show Magnetosphere (bool): 
+Magnetosphere Size [Calc] (m): 
+Show Magnetic Axis (bool): 
+Magnetic Field (Gauss): 
+Magnetic Pole Angle (°): 
+
+### Visuals & Surface
+Primary Color (hex): 
+Apply Custom Tint (bool): 
+Elevation Span Ratio (ratio): 
+Show Elevation Map (bool): 
+Exaggerated Terrain (bool): 
+Sea Level (m): 
+Stabilize Temperature (bool): 
+Gravitational Lens (BH) (bool): 
+Heat Glow (Blackbody) (bool): 
+Show Trail / Orbit (bool): 
+
+### Simulation Settings
+Target Sim Speed (sec/s): 
+Gravitational Constant (G) (N·m²/kg²): 
+Enable Gravity (bool): 
+Gravity Between Objects (bool): 
+Self-Gravity (bool): 
+Auto Limit Sim Speed (bool): 
+Accuracy Limit Multiplier (x): 
+Detect Collisions (bool): 
+Collision Elasticity (0-1): 
+Pause on Collision (bool): 
+Collision Heating (bool): 
+Create Fragments (bool): 
+Collision Fragmentation (bool): 
+Roche Fragmentation (bool): 
+Friction Fragmentation (bool): 
+Volatiles (bool): 
+Solar Wind Loss (bool): 
+Volatile Acceleration (x): 
+Mass Loss Multiplier (x): 
+Temperature Simulation (bool): 
+Heating and Cooling (bool): 
+Stellar Heating (bool): 
+Supernova Heating (bool): 
+Atmosphere Heating (bool): 
+Gas Drag Heating (bool): 
+Laser Heating (bool): 
+Surface Heat Flow (bool): 
+Tidal Heating Multiplier (x): 
+Phase Changes (bool): 
+Liquid Flow (bool): 
+Gas Flow (bool): 
+Gas Loss (bool): 
+Water Transfer (bool): 
+Volatile Speed Multiplier (x): 
+Stellar Prominences (bool): 
+Prominence Frequency (x): 
+Prominence Duration (x): 
+Show Orbits (bool): 
+Enhance Surface Detail (bool): 
+
+## Nebula / Supernova Remnant (`nebula`)
+
+### General
+Name (text): 
+Description (text): 
+Mass (kg): 
+Radius (m): 
+Calculated Radius [Calc] (m): 
+Density (kg/m³): 
+Age (years): 
+Average Temperature (K): 
+Surface Temperature (K): 
+Min Temperature (K): 
+Max Temperature (K): 
+Luminosity (W): 
+Surface Gravity [Calc] (m/s²): 
+Escape Velocity [Calc] (m/s): 
+Volume [Calc] (m³): 
+Earth Similarity (ESI) [Calc] (0-1): 
+
+### Orbit & Rotation
+Position Vector X (m): 
+Position Vector Y (m): 
+Position Vector Z (m): 
+Velocity Vector X (m/s): 
+Velocity Vector Y (m/s): 
+Velocity Vector Z (m/s): 
+Semi-Major Axis (m): 
+Pericenter Distance [Calc] (m): 
+Apocenter Distance [Calc] (m): 
+Eccentricity (0-1+): 
+Inclination (°): 
+Argument of Pericenter (°): 
+Longitude of Asc. Node (°): 
+True Anomaly (°): 
+Mean Anomaly (°): 
+Orbital Period (days): 
+Orbital Speed (m/s): 
+Rotational Period (hours): 
+Obliquity (Axial Tilt) (°): 
+Argument of Obliquity (°): 
+Yaw (°): 
+Tidally Lock (bool): 
+Lock Rotation (bool): 
+
+### Composition
+Iron (%): 
+Silicate (%): 
+Water (H₂O) (%): 
+Hydrogen (H₂) (%): 
+Helium (He) (%): 
+Carbon Dioxide (CO₂) (%): 
+Nitrogen (N₂) (%): 
+Oxygen (O₂) (%): 
+Methane (CH₄) (%): 
+Sulfur Dioxide (SO₂) (%): 
+Argon (Ar) (%): 
+Ammonia (NH₃) (%): 
+
+### Atmosphere & Magnetic
+Atmosphere Density [Calc] (kg/m³): 
+Mass Air Column [Calc] (kg/m²): 
+Scale Height [Calc] (m): 
+Speed of Sound [Calc] (m/s): 
+Greenhouse Effect [Calc] (K): 
+Mean Molecular Weight (g/mol): 
+Degrees of Freedom (int): 
+Specific Heat (Const Press) (J/(kg·K)): 
+Lapse Rate (Dry Adiabatic) (K/m): 
+Atm. Height Multiplier (x): 
+Infrared Emissivity (0-1): 
+Show Magnetosphere (bool): 
+Magnetosphere Size [Calc] (m): 
+Show Magnetic Axis (bool): 
+Magnetic Field (Gauss): 
+Magnetic Pole Angle (°): 
+Particle Jets (Pulsar) (bool): 
+
+### Visuals & Surface
+Primary Color (hex): 
+Apply Custom Tint (bool): 
+Exaggerated Terrain (bool): 
+Stabilize Temperature (bool): 
+Atmosphere Opacity (%): 
+Hide Atm. on Surface Lock (bool): 
+Hide Clouds on Surface Lock (bool): 
+Gravitational Lens (BH) (bool): 
+Heat Glow (Blackbody) (bool): 
+Show Trail / Orbit (bool): 
+
+### Simulation Settings
+Target Sim Speed (sec/s): 
+Gravitational Constant (G) (N·m²/kg²): 
+Enable Gravity (bool): 
+Gravity Between Objects (bool): 
+Self-Gravity (bool): 
+Auto Limit Sim Speed (bool): 
+Accuracy Limit Multiplier (x): 
+Detect Collisions (bool): 
+Collision Elasticity (0-1): 
+Pause on Collision (bool): 
+Collision Heating (bool): 
+Create Fragments (bool): 
+Collision Fragmentation (bool): 
+Roche Fragmentation (bool): 
+Friction Fragmentation (bool): 
+Volatiles (bool): 
+Solar Wind Loss (bool): 
+Volatile Acceleration (x): 
+Mass Loss Multiplier (x): 
+Temperature Simulation (bool): 
+Heating and Cooling (bool): 
+Stellar Heating (bool): 
+Supernova Heating (bool): 
+Atmosphere Heating (bool): 
+Gas Drag Heating (bool): 
+Laser Heating (bool): 
+Surface Heat Flow (bool): 
+Tidal Heating Multiplier (x): 
+Phase Changes (bool): 
+Liquid Flow (bool): 
+Gas Flow (bool): 
+Gas Loss (bool): 
+Water Transfer (bool): 
+Volatile Speed Multiplier (x): 
+Stellar Prominences (bool): 
+Prominence Frequency (x): 
+Prominence Duration (x): 
+Show Orbits (bool): 
+Enhance Surface Detail (bool): 
+
+## Galaxy (`galaxy`)
+
+### General
+Name (text): 
+Description (text): 
+Mass (kg): 
+Radius (m): 
+Calculated Radius [Calc] (m): 
+Density (kg/m³): 
+Age (years): 
+Average Temperature (K): 
+Surface Temperature (K): 
+Min Temperature (K): 
+Max Temperature (K): 
+Luminosity (W): 
+Surface Gravity [Calc] (m/s²): 
+Escape Velocity [Calc] (m/s): 
+Volume [Calc] (m³): 
+Earth Similarity (ESI) [Calc] (0-1): 
+
+### Orbit & Rotation
+Position Vector X (m): 
+Position Vector Y (m): 
+Position Vector Z (m): 
+Velocity Vector X (m/s): 
+Velocity Vector Y (m/s): 
+Velocity Vector Z (m/s): 
+Semi-Major Axis (m): 
+Pericenter Distance [Calc] (m): 
+Apocenter Distance [Calc] (m): 
+Eccentricity (0-1+): 
+Inclination (°): 
+Argument of Pericenter (°): 
+Longitude of Asc. Node (°): 
+True Anomaly (°): 
+Mean Anomaly (°): 
+Orbital Period (days): 
+Orbital Speed (m/s): 
+Rotational Period (hours): 
+Obliquity (Axial Tilt) (°): 
+Argument of Obliquity (°): 
+Yaw (°): 
+Tidally Lock (bool): 
+Lock Rotation (bool): 
+
+### Composition
+Iron (%): 
+Silicate (%): 
+Water (H₂O) (%): 
+Hydrogen (H₂) (%): 
+Helium (He) (%): 
+Carbon Dioxide (CO₂) (%): 
+Nitrogen (N₂) (%): 
+Oxygen (O₂) (%): 
+Methane (CH₄) (%): 
+Sulfur Dioxide (SO₂) (%): 
+Argon (Ar) (%): 
+Ammonia (NH₃) (%): 
+
+### Atmosphere & Magnetic
+Atmosphere Density [Calc] (kg/m³): 
+Mass Air Column [Calc] (kg/m²): 
+Scale Height [Calc] (m): 
+Speed of Sound [Calc] (m/s): 
+Greenhouse Effect [Calc] (K): 
+Mean Molecular Weight (g/mol): 
+Degrees of Freedom (int): 
+Specific Heat (Const Press) (J/(kg·K)): 
+Lapse Rate (Dry Adiabatic) (K/m): 
+Atm. Height Multiplier (x): 
+Infrared Emissivity (0-1): 
+Show Magnetosphere (bool): 
+Magnetosphere Size [Calc] (m): 
+Show Magnetic Axis (bool): 
+Magnetic Field (Gauss): 
+Magnetic Pole Angle (°): 
+Particle Jets (Pulsar) (bool): 
+
+### Visuals & Surface
+Primary Color (hex): 
+Apply Custom Tint (bool): 
+Exaggerated Terrain (bool): 
+Stabilize Temperature (bool): 
+Atmosphere Opacity (%): 
+Hide Atm. on Surface Lock (bool): 
+Hide Clouds on Surface Lock (bool): 
+Gravitational Lens (BH) (bool): 
+Heat Glow (Blackbody) (bool): 
+Show Trail / Orbit (bool): 
+
+### Simulation Settings
+Target Sim Speed (sec/s): 
+Gravitational Constant (G) (N·m²/kg²): 
+Enable Gravity (bool): 
+Gravity Between Objects (bool): 
+Self-Gravity (bool): 
+Auto Limit Sim Speed (bool): 
+Accuracy Limit Multiplier (x): 
+Detect Collisions (bool): 
+Collision Elasticity (0-1): 
+Pause on Collision (bool): 
+Collision Heating (bool): 
+Create Fragments (bool): 
+Collision Fragmentation (bool): 
+Roche Fragmentation (bool): 
+Friction Fragmentation (bool): 
+Volatiles (bool): 
+Solar Wind Loss (bool): 
+Volatile Acceleration (x): 
+Mass Loss Multiplier (x): 
+Temperature Simulation (bool): 
+Heating and Cooling (bool): 
+Stellar Heating (bool): 
+Supernova Heating (bool): 
+Atmosphere Heating (bool): 
+Gas Drag Heating (bool): 
+Laser Heating (bool): 
+Surface Heat Flow (bool): 
+Tidal Heating Multiplier (x): 
+Phase Changes (bool): 
+Liquid Flow (bool): 
+Gas Flow (bool): 
+Gas Loss (bool): 
+Water Transfer (bool): 
+Volatile Speed Multiplier (x): 
+Stellar Prominences (bool): 
+Prominence Frequency (x): 
+Prominence Duration (x): 
+Show Orbits (bool): 
+Enhance Surface Detail (bool): 
+
+## Spacecraft / Telescope (`hso`)
+
+### General
+Name (text): 
+Description (text): 
+Mass (kg): 
+Radius (m): 
+Calculated Radius [Calc] (m): 
+Density (kg/m³): 
+Age (years): 
+Average Temperature (K): 
+Surface Temperature (K): 
+Min Temperature (K): 
+Max Temperature (K): 
+Surface Gravity [Calc] (m/s²): 
+Escape Velocity [Calc] (m/s): 
+Volume [Calc] (m³): 
+Earth Similarity (ESI) [Calc] (0-1): 
+
+### Orbit & Rotation
+Position Vector X (m): 
+Position Vector Y (m): 
+Position Vector Z (m): 
+Velocity Vector X (m/s): 
+Velocity Vector Y (m/s): 
+Velocity Vector Z (m/s): 
+Semi-Major Axis (m): 
+Pericenter Distance [Calc] (m): 
+Apocenter Distance [Calc] (m): 
+Eccentricity (0-1+): 
+Inclination (°): 
+Argument of Pericenter (°): 
+Longitude of Asc. Node (°): 
+True Anomaly (°): 
+Mean Anomaly (°): 
+Orbital Period (days): 
+Orbital Speed (m/s): 
+Rotational Period (hours): 
+Obliquity (Axial Tilt) (°): 
+Argument of Obliquity (°): 
+Yaw (°): 
+Tidally Lock (bool): 
+Lock Rotation (bool): 
+
+### Composition
+Helium (He) (%): 
+Carbon Dioxide (CO₂) (%): 
+Nitrogen (N₂) (%): 
+Oxygen (O₂) (%): 
+Methane (CH₄) (%): 
+Sulfur Dioxide (SO₂) (%): 
+Argon (Ar) (%): 
+Ammonia (NH₃) (%): 
+
+### Atmosphere & Magnetic
+Atmosphere Density [Calc] (kg/m³): 
+Mass Air Column [Calc] (kg/m²): 
+Scale Height [Calc] (m): 
+Speed of Sound [Calc] (m/s): 
+Greenhouse Effect [Calc] (K): 
+Mean Molecular Weight (g/mol): 
+Degrees of Freedom (int): 
+Specific Heat (Const Press) (J/(kg·K)): 
+Lapse Rate (Dry Adiabatic) (K/m): 
+Atm. Height Multiplier (x): 
+Infrared Emissivity (0-1): 
+Show Magnetosphere (bool): 
+Magnetosphere Size [Calc] (m): 
+Show Magnetic Axis (bool): 
+Magnetic Pole Angle (°): 
+
+### Visuals & Surface
+Primary Color (hex): 
+Apply Custom Tint (bool): 
+Average Albedo (0-1): 
+Elevation Span Ratio (ratio): 
+Show Elevation Map (bool): 
+Exaggerated Terrain (bool): 
+Sea Level (m): 
+Stabilize Temperature (bool): 
+Atmosphere Opacity (%): 
+Hide Atm. on Surface Lock (bool): 
+Cloud Coverage (%): 
+Cloud Opacity (%): 
+Hide Clouds on Surface Lock (bool): 
+Gravitational Lens (BH) (bool): 
+Show Atmosphere (bool): 
+Show Clouds (bool): 
+Liquid Water Layer (bool): 
+Ice Layer (bool): 
+Snow Layer (bool): 
+Vegetation Layer (bool): 
+City Lights (bool): 
+Heat Glow (Blackbody) (bool): 
+Show Trail / Orbit (bool): 
+
+### Simulation Settings
+Target Sim Speed (sec/s): 
+Gravitational Constant (G) (N·m²/kg²): 
+Enable Gravity (bool): 
+Gravity Between Objects (bool): 
+Self-Gravity (bool): 
+Auto Limit Sim Speed (bool): 
+Accuracy Limit Multiplier (x): 
+Detect Collisions (bool): 
+Collision Elasticity (0-1): 
+Pause on Collision (bool): 
+Collision Heating (bool): 
+Create Fragments (bool): 
+Collision Fragmentation (bool): 
+Roche Fragmentation (bool): 
+Friction Fragmentation (bool): 
+Volatiles (bool): 
+Solar Wind Loss (bool): 
+Volatile Acceleration (x): 
+Mass Loss Multiplier (x): 
+Temperature Simulation (bool): 
+Heating and Cooling (bool): 
+Stellar Heating (bool): 
+Supernova Heating (bool): 
+Atmosphere Heating (bool): 
+Gas Drag Heating (bool): 
+Laser Heating (bool): 
+Surface Heat Flow (bool): 
+Tidal Heating Multiplier (x): 
+Phase Changes (bool): 
+Liquid Flow (bool): 
+Gas Flow (bool): 
+Gas Loss (bool): 
+Water Transfer (bool): 
+Volatile Speed Multiplier (x): 
+Stellar Prominences (bool): 
+Prominence Frequency (x): 
+Prominence Duration (x): 
+Show Orbits (bool): 
+Enhance Surface Detail (bool): 

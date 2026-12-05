@@ -3,21 +3,22 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Universe Sandbox — Object &amp; Simulation Studio</title>
+<title>Universe Sandbox — Object &amp; System Studio</title>
 <style>
   :root {
     --bg: #070a12;
     --bg-grad: radial-gradient(circle at 18% 12%, #131c33 0%, #070a12 58%);
-    --panel: rgba(17, 24, 39, 0.88);
-    --panel2: rgba(25, 34, 56, 0.92);
-    --card: rgba(20, 28, 46, 0.85);
+    --panel: rgba(17, 24, 39, 0.90);
+    --panel2: rgba(25, 34, 56, 0.94);
+    --card: rgba(20, 28, 46, 0.88);
     --border: rgba(99, 126, 182, 0.22);
-    --border-strong: rgba(99, 126, 182, 0.42);
+    --border-strong: rgba(99, 126, 182, 0.45);
     --text: #eef2ff;
     --muted: #8e9ec0;
     --accent: #4f8cff;
-    --accent-hover: #3a77eb;
     --green: #34d399;
+    --cyan: #38bdf8;
+    --orange: #fb923c;
     --amber: #fbbf24;
     --red: #f87171;
   }
@@ -36,11 +37,12 @@
     background: var(--panel);
     backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--border);
-    padding: 12px 22px;
+    padding: 10px 20px;
     display: flex;
     align-items: center;
-    gap: 18px;
+    gap: 14px;
     justify-content: space-between;
+    flex-wrap: wrap;
   }
   .brand {
     display: flex;
@@ -54,14 +56,14 @@
     font-size: 10.5px;
     padding: 2px 8px;
     border-radius: 999px;
-    background: rgba(79, 140, 255, 0.16);
-    border: 1px solid rgba(79, 140, 255, 0.35);
-    color: #9dc0ff;
+    background: rgba(52, 211, 153, 0.14);
+    border: 1px solid rgba(52, 211, 153, 0.35);
+    color: #86efac;
     font-weight: 600;
   }
   .search-wrap {
     flex: 1;
-    max-width: 780px;
+    max-width: 860px;
     display: flex;
     gap: 8px;
     align-items: center;
@@ -70,12 +72,12 @@
     font-family: inherit;
     font-size: 13px;
   }
-  input[type="text"], select, textarea {
-    background: rgba(8, 12, 22, 0.9);
+  input[type="text"], input[type="number"], select, textarea {
+    background: rgba(8, 12, 22, 0.92);
     color: var(--text);
     border: 1px solid var(--border);
     border-radius: 8px;
-    padding: 8px 12px;
+    padding: 7px 10px;
     outline: none;
     transition: border-color 0.15s, box-shadow 0.15s;
   }
@@ -88,18 +90,18 @@
     color: var(--text);
     border: 1px solid var(--border);
     border-radius: 8px;
-    padding: 8px 13px;
+    padding: 7px 12px;
     cursor: pointer;
     font-weight: 600;
     transition: all 0.15s;
     white-space: nowrap;
   }
   button:hover { border-color: var(--border-strong); background: rgba(36, 48, 78, 0.95); }
+  button:disabled { opacity: 0.6; cursor: wait; }
   button.primary {
     background: linear-gradient(135deg, #4f8cff, #3b72e6);
     border-color: transparent;
     color: #fff;
-    box-shadow: 0 2px 10px rgba(79, 140, 255, 0.25);
   }
   button.primary:hover { filter: brightness(1.08); }
   button.success {
@@ -108,19 +110,51 @@
     color: #fff;
   }
   button.success:hover { filter: brightness(1.08); }
+  button.warn {
+    background: linear-gradient(135deg, #f97316, #ea580c);
+    border-color: transparent;
+    color: #fff;
+  }
 
   .workspace {
     flex: 1;
     display: grid;
-    grid-template-columns: 1fr 370px;
+    grid-template-columns: 1fr 375px;
     min-height: 0;
   }
   .studio-pane {
-    padding: 18px 22px;
+    padding: 14px 20px;
     overflow-y: auto;
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 12px;
+  }
+
+  /* Alert / Plausibility Banner */
+  .alert-banner {
+    display: none;
+    padding: 9px 14px;
+    border-radius: 10px;
+    font-size: 12px;
+    line-height: 1.45;
+  }
+  .alert-banner.warn {
+    display: block;
+    background: rgba(251, 146, 60, 0.12);
+    border: 1px solid rgba(251, 146, 60, 0.5);
+    color: #fed7aa;
+  }
+  .alert-banner.err {
+    display: block;
+    background: rgba(248, 113, 113, 0.14);
+    border: 1px solid rgba(248, 113, 113, 0.5);
+    color: #fecaca;
+  }
+  .alert-banner.info {
+    display: block;
+    background: rgba(56, 189, 248, 0.10);
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    color: #bae6fd;
   }
 
   /* Hero preview card */
@@ -128,19 +162,18 @@
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: 14px;
-    padding: 16px 20px;
+    padding: 14px 18px;
     display: flex;
     align-items: center;
-    gap: 20px;
+    gap: 18px;
   }
   .sphere-preview {
-    width: 72px;
-    height: 72px;
+    width: 68px;
+    height: 68px;
     border-radius: 50%;
     flex-shrink: 0;
     background: radial-gradient(circle at 32% 30%, #7cb8ff, #1f4b99 65%, #091326 100%);
     box-shadow: 0 0 24px rgba(79, 140, 255, 0.35), inset -10px -10px 18px rgba(0,0,0,0.6);
-    position: relative;
   }
   .hero-info { flex: 1; min-width: 0; }
   .hero-top {
@@ -148,15 +181,15 @@
     align-items: center;
     gap: 10px;
     flex-wrap: wrap;
-    margin-bottom: 6px;
+    margin-bottom: 5px;
   }
   .hero-title {
-    font-size: 20px;
+    font-size: 19px;
     font-weight: 700;
     margin: 0;
   }
   .type-pill {
-    font-size: 12px;
+    font-size: 11.5px;
     padding: 3px 10px;
     border-radius: 999px;
     background: rgba(79, 140, 255, 0.14);
@@ -167,7 +200,7 @@
   .hero-summary {
     font-size: 12.5px;
     color: var(--muted);
-    line-height: 1.45;
+    line-height: 1.4;
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
@@ -176,9 +209,10 @@
   .hero-stats {
     display: flex;
     gap: 14px;
-    margin-top: 8px;
+    margin-top: 7px;
     font-size: 12px;
     color: var(--muted);
+    flex-wrap: wrap;
   }
   .hero-stats b { color: var(--text); }
 
@@ -189,21 +223,21 @@
     justify-content: space-between;
     gap: 10px;
     border-bottom: 1px solid var(--border);
-    padding-bottom: 10px;
+    padding-bottom: 9px;
     flex-wrap: wrap;
   }
   .tabs {
     display: flex;
-    gap: 6px;
+    gap: 5px;
     flex-wrap: wrap;
   }
   .tab-btn {
     background: transparent;
     border: 1px solid transparent;
     color: var(--muted);
-    padding: 7px 14px;
+    padding: 6px 11px;
     border-radius: 8px;
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 600;
   }
   .tab-btn:hover { color: var(--text); background: rgba(255,255,255,0.04); }
@@ -212,29 +246,54 @@
     border-color: var(--border-strong);
     color: var(--text);
   }
-  .tab-actions { display: flex; gap: 8px; }
+  .tab-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 
-  /* 2-column clean parameter grid */
+  /* Parameter Cards & Trust Tier Styling */
   .param-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-    gap: 12px;
+    gap: 11px;
   }
   .p-card {
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: 10px;
-    padding: 11px 13px;
+    padding: 10px 12px;
     display: flex;
     flex-direction: column;
-    gap: 7px;
+    gap: 6px;
   }
   .p-card:hover { border-color: var(--border-strong); }
+
+  /* CRITICAL VISUAL DISTINCTION FOR ASSUMED VALUES */
+  .p-card.trust-assumed {
+    border: 1px dashed rgba(251, 146, 60, 0.55);
+    background: rgba(251, 146, 60, 0.05);
+  }
+  .p-card.trust-assumed input[type="text"],
+  .p-card.trust-assumed input[type="number"],
+  .p-card.trust-assumed .toggle-val-text {
+    color: var(--orange) !important;
+    font-style: italic !important;
+    border-color: rgba(251, 146, 60, 0.45);
+  }
+  .p-card.trust-unverified {
+    border: 1px solid rgba(248, 113, 113, 0.65);
+    background: rgba(248, 113, 113, 0.06);
+  }
+  .p-card.trust-unverified input[type="text"] {
+    color: #fca5a5;
+    border-color: rgba(248, 113, 113, 0.55);
+  }
+  .p-card.trust-user {
+    border-color: rgba(79, 140, 255, 0.45);
+  }
+
   .p-head {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
   }
   .p-label {
     font-size: 12.5px;
@@ -244,27 +303,41 @@
     align-items: center;
     gap: 5px;
   }
-  .star-badge {
-    color: var(--amber);
-    font-weight: 800;
-    font-size: 14px;
-    cursor: help;
-  }
-  .src-pill {
-    font-size: 10.5px;
+  .trust-badge {
+    font-size: 10px;
     padding: 2px 7px;
     border-radius: 999px;
-    font-weight: 600;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
   }
-  .src-real { background: rgba(52, 211, 153, 0.14); color: var(--green); }
-  .src-est { background: rgba(251, 191, 36, 0.14); color: var(--amber); }
+  .badge-verified { background: rgba(52, 211, 153, 0.16); color: var(--green); border: 1px solid rgba(52, 211, 153, 0.35); }
+  .badge-user { background: rgba(79, 140, 255, 0.18); color: #93c5fd; border: 1px solid rgba(79, 140, 255, 0.4); }
+  .badge-calc { background: rgba(56, 189, 248, 0.14); color: var(--cyan); border: 1px solid rgba(56, 189, 248, 0.32); }
+  .badge-assumed { background: rgba(251, 146, 60, 0.20); color: var(--orange); border: 1px solid rgba(251, 146, 60, 0.55); font-style: italic; }
+  .badge-unverified { background: rgba(248, 113, 113, 0.20); color: var(--red); border: 1px solid rgba(248, 113, 113, 0.55); }
+
   .p-controls {
     display: flex;
     gap: 6px;
     align-items: center;
   }
   .p-controls input { flex: 1; min-width: 0; }
-  .p-controls select { width: 92px; padding: 8px 6px; }
+  .p-controls select { width: 92px; padding: 7px 6px; }
+  .p-subnote {
+    font-size: 11px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    gap: 6px;
+    align-items: center;
+  }
+  .p-subnote a { color: #7dd3fc; text-decoration: none; }
+  .p-subnote a:hover { text-decoration: underline; }
+  .p-warn-note {
+    font-size: 11px;
+    color: #fca5a5;
+  }
 
   /* Quick examples strip */
   .quick-strip {
@@ -286,6 +359,74 @@
   }
   .chip:hover { color: var(--text); border-color: var(--border-strong); }
 
+  /* Sources & Trust Table View */
+  .trust-panel, .system-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .trust-toolbar {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--card);
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+  .data-table-wrap {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: auto;
+    background: rgba(11, 16, 28, 0.85);
+  }
+  table.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+  }
+  table.data-table th {
+    text-align: left;
+    padding: 9px 10px;
+    background: rgba(25, 34, 56, 0.95);
+    color: var(--muted);
+    font-weight: 600;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+  }
+  table.data-table td {
+    padding: 8px 10px;
+    border-bottom: 1px solid rgba(99, 126, 182, 0.12);
+    vertical-align: middle;
+  }
+  table.data-table tr:hover td { background: rgba(255,255,255,0.025); }
+  .val-assumed { color: var(--orange); font-style: italic; font-weight: 600; }
+
+  /* System Builder Cards */
+  .sys-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .sys-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .sys-table input[type="text"], .sys-table input[type="number"], .sys-table select {
+    padding: 4px 6px;
+    font-size: 12px;
+    width: 100%;
+  }
+
   /* Right dock: Chat + Save */
   .right-dock {
     background: var(--panel);
@@ -295,7 +436,7 @@
     min-height: 0;
   }
   .dock-header {
-    padding: 12px 16px;
+    padding: 10px 14px;
     border-bottom: 1px solid var(--border);
     font-weight: 700;
     font-size: 13px;
@@ -306,60 +447,48 @@
   .chat-log {
     flex: 1;
     overflow-y: auto;
-    padding: 14px;
+    padding: 12px;
     display: flex;
     flex-direction: column;
-    gap: 9px;
+    gap: 8px;
   }
   .msg {
-    padding: 9px 12px;
+    padding: 8px 11px;
     border-radius: 10px;
     font-size: 12.5px;
     line-height: 1.45;
     white-space: pre-wrap;
-    max-width: 92%;
+    max-width: 93%;
   }
-  .msg.user {
-    align-self: flex-end;
-    background: var(--accent);
-    color: #fff;
-  }
-  .msg.bot {
-    align-self: flex-start;
-    background: var(--panel2);
-    border: 1px solid var(--border);
-  }
+  .msg.user { align-self: flex-end; background: var(--accent); color: #fff; }
+  .msg.bot { align-self: flex-start; background: var(--panel2); border: 1px solid var(--border); }
   .chat-input-bar {
-    padding: 10px 12px;
+    padding: 9px 12px;
     border-top: 1px solid var(--border);
     display: flex;
     gap: 6px;
   }
-  .chat-input-bar input { flex: 1; }
+  .chat-input-bar textarea { flex: 1; }
 
   .save-dock {
-    padding: 14px 16px;
+    padding: 12px 14px;
     background: var(--panel2);
     border-top: 1px solid var(--border);
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 8px;
   }
-  .path-status {
-    font-size: 11.5px;
-    color: var(--muted);
-    line-height: 1.4;
-  }
+  .path-status { font-size: 11px; color: var(--muted); line-height: 1.35; }
   .ok-dot { color: var(--green); }
   .err-dot { color: var(--red); }
   .save-btns {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 8px;
+    gap: 6px;
   }
   .toast {
-    font-size: 12px;
-    padding: 8px 10px;
+    font-size: 11.5px;
+    padding: 7px 10px;
     border-radius: 8px;
     display: none;
     word-break: break-all;
@@ -382,7 +511,7 @@
     background: #121a2d;
     border: 1px solid var(--border-strong);
     border-radius: 12px;
-    width: min(600px, 92vw);
+    width: min(620px, 92vw);
     padding: 18px;
     display: flex;
     flex-direction: column;
@@ -396,50 +525,69 @@
 <header>
   <div class="brand">
     <span>🪐 Universe Sandbox Studio</span>
-    <span class="brand-badge">Free • Auto-Research</span>
+    <span class="brand-badge">Live-First • US 36.1</span>
   </div>
   <div class="search-wrap">
-    <input type="text" id="searchName" placeholder="Object name OR paste https://... link (e.g. Kepler-22b, Sagittarius A*, Wikipedia URL)..." style="flex:1;" />
-    <button class="primary" id="btnResearch">🔍 Research / Fetch Link</button>
-    <button id="btnOpenFiles">📂 Load File</button>
-    <button id="btnOpenPaste">📋 Paste Info</button>
+    <input type="text" id="searchName" placeholder="Object name OR https://... link (e.g. Crab Pulsar, TRAPPIST-1e, Betelgeuse, Ceres)..." style="flex:1;" />
+    <label style="font-size:11.5px;color:var(--muted);display:flex;align-items:center;gap:4px;white-space:nowrap;" title="Keep values you manually edited when researching">
+      <input type="checkbox" id="chkPreserveUser" checked /> Keep edits
+    </label>
+    <button class="primary" id="btnResearch">🔍 Research Live</button>
+    <button id="btnOpenFiles">📂 Load .ubox</button>
+    <button id="btnOpenPaste">📋 Paste Data</button>
   </div>
 </header>
 
 <div class="workspace">
   <div class="studio-pane">
     <div class="quick-strip">
-      <span>Try:</span>
+      <span>Objects:</span>
       <span class="chip" data-q="Kepler-22b">Kepler-22b</span>
       <span class="chip" data-q="TRAPPIST-1e">TRAPPIST-1e</span>
       <span class="chip" data-q="Betelgeuse">Betelgeuse</span>
       <span class="chip" data-q="Crab Pulsar">Crab Pulsar</span>
       <span class="chip" data-q="Sagittarius A*">Sagittarius A*</span>
+      <span class="chip" data-q="1P/Halley">1P/Halley</span>
       <span class="chip" data-q="Ceres">Ceres</span>
+      <span style="margin-left:8px;">Systems:</span>
+      <span class="chip" data-sys="TRAPPIST-1">TRAPPIST-1 System</span>
+      <span class="chip" data-sys="Inner Solar System">Inner Solar System</span>
+      <span class="chip" data-sys="Earth-Moon">Earth-Moon</span>
     </div>
 
-    <div id="processBar" style="display:none;background:rgba(79,140,255,0.1);border:1px solid rgba(79,140,255,0.35);border-radius:10px;padding:9px 14px;font-size:12px;line-height:1.5;color:#cfe0ff;"></div>
+    <div id="processBar" style="display:none;background:rgba(79,140,255,0.1);border:1px solid rgba(79,140,255,0.35);border-radius:10px;padding:8px 13px;font-size:12px;line-height:1.45;color:#cfe0ff;"></div>
+    <div id="alertBanner" class="alert-banner"></div>
 
     <div class="hero-card">
       <div class="sphere-preview" id="spherePreview"></div>
       <div class="hero-info">
         <div class="hero-top">
           <h2 class="hero-title" id="heroTitle">New Planet</h2>
-          <span class="type-pill" id="detectedBadge">Auto-detected: Planet</span>
-          <select id="objectType" title="Optional: override auto-detected type" style="font-size:11.5px;padding:3px 8px;">
+          <span class="type-pill" id="detectedBadge">Type: Planet</span>
+          <select id="objectType" title="Override object type" style="font-size:11.5px;padding:3px 8px;">
             <option value="planet">Planet (Rocky)</option>
-            <option value="gas_giant">Gas / Ice Giant</option>
-            <option value="star">Star</option>
+            <option value="ocean_planet">Ocean Planet</option>
+            <option value="lava_planet">Lava Planet</option>
+            <option value="gas_giant">Gas Giant</option>
+            <option value="ice_giant">Ice Giant</option>
+            <option value="dwarf_planet">Dwarf Planet</option>
+            <option value="star">Star (Main Sequence)</option>
+            <option value="red_dwarf">Red Dwarf</option>
+            <option value="white_dwarf">White Dwarf</option>
+            <option value="brown_dwarf">Brown Dwarf</option>
             <option value="pulsar">Neutron Star / Pulsar</option>
             <option value="magnetar">Magnetar</option>
             <option value="moon">Moon</option>
-            <option value="sso">Dwarf Planet / Asteroid</option>
+            <option value="sso">Asteroid / SSO</option>
             <option value="comet">Comet</option>
             <option value="blackhole">Black Hole</option>
+            <option value="nebula">Nebula</option>
+            <option value="galaxy">Galaxy</option>
             <option value="hso">Spacecraft (Prefab)</option>
           </select>
+          <span class="trust-badge badge-verified" id="fetchModeBadge" style="display:none;">LIVE</span>
         </div>
-        <div class="hero-summary" id="summaryBox">Search an object above or chat on the right to auto-populate real NASA/Wikipedia parameters. Missing fields are estimated and marked with *.</div>
+        <div class="hero-summary" id="summaryBox">Search an object above or open the Whole System tab. Orange italic fields are ASSUMED estimates — never real verified data.</div>
         <div class="hero-stats" id="heroStats"></div>
       </div>
     </div>
@@ -447,29 +595,32 @@
     <div class="tabs-bar">
       <div class="tabs" id="tabsContainer"></div>
       <div class="tab-actions">
+        <label style="font-size:11.5px;color:var(--muted);display:flex;align-items:center;gap:4px;" title="Show parameters normally hidden for this object type">
+          <input type="checkbox" id="chkShowHidden" /> Show hidden
+        </label>
         <button id="btnRecalc">⚡ Recalculate</button>
-        <button class="primary" id="btnCopyTable">📄 Copy Entire Object</button>
+        <button class="primary" id="btnCopyTable">📄 Copy All</button>
       </div>
     </div>
 
-    <div class="param-grid" id="paramsContainer"></div>
+    <div id="mainContentArea"></div>
   </div>
 
   <div class="right-dock">
     <div class="dock-header">
       <span>💬 Smart Assistant</span>
-      <span style="font-size:11px;color:var(--muted);font-weight:400;">Natural Hinglish / English</span>
+      <span style="font-size:11px;color:var(--muted);font-weight:400;">English / Hinglish</span>
     </div>
     <div class="chat-log" id="chatLog">
-      <div class="msg bot">Hi! Mujhe bas object ka naam batao (e.g. <b>Kepler-22b ye planet banao</b>, <b>Crab Pulsar bana do</b>) ya parameters edit karo (e.g. <b>mass 3 earths karo</b>).</div>
+      <div class="msg bot">Hi! Enter any astronomical body (e.g. <b>Crab Pulsar banao</b>, <b>system TRAPPIST-1</b>, <b>imaginary ocean planet</b>) or edit parameters directly (<b>set mass to 2 earths</b>, <b>set rotation to 33 ms</b>).</div>
     </div>
     <div class="chat-input-bar">
-      <textarea id="chatInput" rows="2" placeholder="Chat, paste data, or paste https://... link (Enter to send, Shift+Enter for new line)..." style="flex:1;resize:none;"></textarea>
+      <textarea id="chatInput" rows="2" placeholder="Ask, create systems/objects, or paste https://... URL (Enter to send)..." style="resize:none;"></textarea>
       <button class="primary" id="btnSendChat">Send</button>
     </div>
 
     <div class="save-dock">
-      <div style="font-weight:700;font-size:13px;">🚀 Save to Universe Sandbox</div>
+      <div style="font-weight:700;font-size:13px;">🚀 Export to Universe Sandbox</div>
       <div class="path-status" id="pathStatus">Checking E:\Universe Sandbox\UserData...</div>
       <div style="display:flex;gap:6px;align-items:center;">
         <input type="text" id="saveFilename" style="flex:1;" placeholder="Filename" />
@@ -478,6 +629,8 @@
       <div class="save-btns">
         <button class="success" id="btnSaveObject">💾 Save Object</button>
         <button class="primary" id="btnSaveSim">🌌 Save Simulation</button>
+        <button id="btnDownloadObject">⬇ Download Object</button>
+        <button id="btnDownloadSim">⬇ Download Sim</button>
       </div>
       <div id="saveToast" class="toast"></div>
     </div>
@@ -487,7 +640,7 @@
 <div class="modal-backdrop" id="filesModal">
   <div class="modal" style="width:min(680px, 94vw);">
     <div style="font-weight:700;font-size:15px;">📂 Load Existing Object or Simulation (.ubox)</div>
-    <div style="font-size:12px;color:var(--muted);">Select any file from <code>E:\Universe Sandbox\UserData\</code> to load its parameters (read-only; original file is never modified).</div>
+    <div style="font-size:12px;color:var(--muted);">Select a file from <code>E:\Universe Sandbox\UserData\</code> (read-only; original file is untouched).</div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;max-height:300px;overflow-y:auto;">
       <div>
         <div style="font-size:12px;font-weight:700;margin-bottom:6px;color:var(--green);">Objects\</div>
@@ -507,70 +660,73 @@
 <div class="modal-backdrop" id="pasteModal">
   <div class="modal">
     <div style="font-weight:700;font-size:15px;">📋 Paste Raw Object Information</div>
-    <div style="font-size:12px;color:var(--muted);">Paste Wikipedia/NASA text or lines like <code>Mass: 2.4 Earths</code>, <code>Radius: 1.8 Earths</code>, <code>Temperature: 280 K</code>.</div>
+    <div style="font-size:12px;color:var(--muted);">Paste Wikipedia/NASA text or lines like <code>Mass: 1.4 Suns</code>, <code>Period: 33 ms</code>, <code>Temperature: 1.6e6 K</code>. Parsed values get top <b>USER</b> priority.</div>
     <textarea id="pasteText" placeholder="Paste text here..."></textarea>
     <div style="display:flex;justify-content:flex-end;gap:8px;">
       <button id="btnClosePaste">Cancel</button>
-      <button class="primary" id="btnRunParse">Parse &amp; Fill</button>
+      <button class="primary" id="btnRunParse">Parse &amp; Apply</button>
     </div>
   </div>
 </div>
 
 <script>
+const AU_M = 1.495978707e11;
+const EARTH_MASS_KG = 5.9722e24;
+const EARTH_RADIUS_M = 6.371e6;
+const SOLAR_MASS_KG = 1.98847e30;
+const SOLAR_RADIUS_M = 6.957e8;
+
 const UNIT_FACTORS = {
   mass_kg: { "kg": 1, "Moons": 7.342e22, "Earths": 5.9722e24, "Jupiters": 1.89813e27, "Suns": 1.98847e30 },
+  host_mass_kg: { "kg": 1, "Earths": 5.9722e24, "Jupiters": 1.89813e27, "Suns": 1.98847e30 },
   atmosphere_mass_kg: { "kg": 1, "Mars Atm": 2.5e16, "Earth Atm": 5.148e18, "Earths": 5.9722e24 },
-  radius_m: { "m": 1, "km": 1000, "Earths": 6.371e6, "Jupiters": 6.9911e7, "Suns": 6.957e8, "AU": 1.495978707e11 },
-  calculated_radius_m: { "m": 1, "km": 1000, "Earths": 6.371e6, "Suns": 6.957e8 },
-  magnetosphere_size_m: { "m": 1, "km": 1000, "Earths": 6.371e6 },
+  radius_m: { "m": 1, "km": 1000, "Earths": 6.371e6, "Jupiters": 6.9911e7, "Suns": 6.957e8, "AU": AU_M },
+  calc_radius_m: { "m": 1, "km": 1000, "Earths": 6.371e6, "Jupiters": 6.9911e7, "Suns": 6.957e8, "AU": AU_M },
   sea_level_m: { "m": 1, "km": 1000 },
+  magnetosphere_size_m: { "m": 1, "km": 1000, "Earths": 6.371e6 },
   volume_m3: { "m³": 1, "km³": 1e9 },
   atmosphere_scale_height_m: { "m": 1, "km": 1000 },
-  semi_major_axis_m: { "m": 1, "km": 1000, "AU": 1.495978707e11 },
-  pericenter_m: { "m": 1, "km": 1000, "AU": 1.495978707e11 },
-  apocenter_m: { "m": 1, "km": 1000, "AU": 1.495978707e11 },
-  pos_x_m: { "m": 1, "km": 1000, "AU": 1.495978707e11 },
-  pos_y_m: { "m": 1, "km": 1000, "AU": 1.495978707e11 },
-  pos_z_m: { "m": 1, "km": 1000, "AU": 1.495978707e11 },
+  semi_major_axis_m: { "m": 1, "km": 1000, "AU": AU_M },
+  pericenter_m: { "m": 1, "km": 1000, "AU": AU_M },
+  apocenter_m: { "m": 1, "km": 1000, "AU": AU_M },
+  pos_x_m: { "m": 1, "km": 1000, "AU": AU_M },
+  pos_y_m: { "m": 1, "km": 1000, "AU": AU_M },
+  pos_z_m: { "m": 1, "km": 1000, "AU": AU_M },
   orbital_velocity_m_s: { "m/s": 1, "km/s": 1000 },
   vel_x_m_s: { "m/s": 1, "km/s": 1000 },
   vel_y_m_s: { "m/s": 1, "km/s": 1000 },
   vel_z_m_s: { "m/s": 1, "km/s": 1000 },
   escape_velocity_m_s: { "m/s": 1, "km/s": 1000 },
   surface_gravity_m_s2: { "m/s²": 1, "g": 9.80665 },
-  surface_pressure_pa: { "Pa": 1, "mbar": 100, "kPa": 1000, "bar": 1e5, "atm": 101325 },
+  surface_pressure_pa: { "Pa": 1, "kPa": 1000, "mbar": 100, "bar": 1e5, "atm": 101325 },
   magnetic_field_gauss: { "Gauss": 1, "Tesla": 10000 },
   density_kg_m3: { "kg/m³": 1, "g/cm³": 1000 },
   luminosity_w: { "W": 1, "L☉": 3.828e26 },
-  rotation_period_hours: { "hours": 1, "seconds": 1/3600, "days": 24 },
-  orbital_period_days: { "days": 1, "hours": 1/24, "years": 365.25 },
-  age_years: { "years": 1, "Myr": 1e6, "Gyr": 1e9 },
+  rotation_period_hours: { "hours": 1, "ms": 1 / 3600000, "seconds": 1 / 3600, "days": 24 },
+  orbital_period_days: { "days": 1, "hours": 1 / 24, "years": 365.25 },
+  age_years: { "years": 1, "kyr": 1e3, "Myr": 1e6, "Gyr": 1e9 },
 };
 
 const TYPE_LABELS = {
   planet: "Planet (Rocky)",
-  gas_giant: "Gas / Ice Giant",
-  star: "Star",
+  ocean_planet: "Ocean Planet",
+  lava_planet: "Lava Planet",
+  gas_giant: "Gas Giant",
+  ice_giant: "Ice Giant",
+  dwarf_planet: "Dwarf Planet",
+  star: "Star (Main Sequence)",
+  red_dwarf: "Red Dwarf",
+  white_dwarf: "White Dwarf",
+  brown_dwarf: "Brown Dwarf",
   pulsar: "Neutron Star / Pulsar",
   magnetar: "Magnetar",
   moon: "Moon",
-  sso: "Dwarf Planet / Asteroid",
+  sso: "Asteroid / SSO",
   comet: "Comet",
   blackhole: "Black Hole",
+  nebula: "Nebula",
+  galaxy: "Galaxy",
   hso: "Spacecraft",
-};
-
-const HIDDEN_BY_TYPE = {
-  blackhole: new Set(["albedo", "atmosphere_mass_kg", "surface_pressure_pa", "emissivity_ir", "atmosphere_layers", "luminosity_w", "comp_iron_pct", "comp_silicate_pct", "comp_water_pct", "comp_gas_pct", "use_water", "use_ice", "use_snow", "show_atmosphere", "show_clouds", "cloud_coverage", "cloud_opacity", "particle_jets"]),
-  star: new Set(["albedo", "atmosphere_mass_kg", "surface_pressure_pa", "atmosphere_layers", "use_water", "use_ice", "use_snow", "show_atmosphere", "show_clouds", "cloud_coverage", "cloud_opacity", "particle_jets"]),
-  pulsar: new Set(["albedo", "atmosphere_mass_kg", "surface_pressure_pa", "atmosphere_layers", "use_water", "use_ice", "use_snow", "show_atmosphere", "show_clouds", "cloud_coverage", "cloud_opacity"]),
-  magnetar: new Set(["albedo", "atmosphere_mass_kg", "surface_pressure_pa", "atmosphere_layers", "use_water", "use_ice", "use_snow", "show_atmosphere", "show_clouds", "cloud_coverage", "cloud_opacity"]),
-  moon: new Set(["luminosity_w", "atmosphere_mass_kg", "surface_pressure_pa", "atmosphere_layers", "particle_jets"]),
-  comet: new Set(["luminosity_w", "atmosphere_mass_kg", "surface_pressure_pa", "atmosphere_layers", "magnetic_field_gauss", "particle_jets"]),
-  hso: new Set(["luminosity_w", "atmosphere_mass_kg", "surface_pressure_pa", "atmosphere_layers", "magnetic_field_gauss", "comp_iron_pct", "comp_silicate_pct", "comp_water_pct", "comp_gas_pct", "particle_jets"]),
-  planet: new Set(["luminosity_w", "particle_jets"]),
-  gas_giant: new Set(["luminosity_w", "use_water", "use_ice", "use_snow", "particle_jets"]),
-  sso: new Set(["luminosity_w", "particle_jets"]),
 };
 
 const TABS = [
@@ -579,36 +735,96 @@ const TABS = [
   { id: "comp", label: "Composition", groups: ["Composition"] },
   { id: "atmmag", label: "Atmosphere & Magnetic", groups: ["Atmosphere & Magnetic"] },
   { id: "visuals", label: "Visuals & Surface", groups: ["Visuals & Surface"] },
-  { id: "sim", label: "Simulation Settings", groups: ["Simulation Settings"] },
-  { id: "all", label: "All Parameters", groups: ["General", "Orbit & Rotation", "Composition", "Atmosphere & Magnetic", "Visuals & Surface", "Simulation Settings"] },
+  { id: "sim", label: "Simulation", groups: ["Simulation Settings"] },
+  { id: "sources", label: "🔍 Sources & Trust", special: true },
+  { id: "system", label: "🌌 Whole System", special: true },
+  { id: "all", label: "All Fields", groups: ["General", "Orbit & Rotation", "Composition", "Atmosphere & Magnetic", "Visuals & Surface", "Simulation Settings"] },
 ];
 
 let schema = [];
-let state = { object_type: "planet", params: {}, meta: {} };
+let hiddenByType = {};
+let state = { object_type: "planet", params: {}, meta: {}, hidden_keys: [], plausibility_warnings: [], fetch_mode: "default" };
+let currentSystem = null;
+let editingSystemBodyId = null;
 let selectedUnits = {};
 let activeTab = "general";
+let trustFilter = "all";
+let trustSearch = "";
+
+function escapeHtml(s) {
+  return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+function getTrust(m) {
+  if (!m) return "assumed";
+  if (m.trust) return m.trust;
+  return m.estimated ? "assumed" : "verified";
+}
+
+function trustBadgeInfo(m) {
+  const t = getTrust(m);
+  if (t === "user") return { cls: "badge-user", label: "USER", cardCls: "trust-user" };
+  if (t === "verified") return { cls: "badge-verified", label: "VERIFIED (Live)", cardCls: "" };
+  if (t === "unverified_live") return { cls: "badge-unverified", label: "UNVERIFIED", cardCls: "trust-unverified" };
+  if (t === "calculated") {
+    if (m && m.derived_from_assumed) {
+      return { cls: "badge-assumed", label: "CALC (Assumed Input)", cardCls: "trust-assumed" };
+    }
+    return { cls: "badge-calc", label: "CALCULATED", cardCls: "" };
+  }
+  return { cls: "badge-assumed", label: "ASSUMED", cardCls: "trust-assumed" };
+}
+
+function autoPickDisplayUnits(st) {
+  const p = st.params || {};
+  const t = st.object_type || "planet";
+  const m = p.mass_kg || 0;
+  const r = p.radius_m || 0;
+  selectedUnits = {};
+  if (["star", "red_dwarf", "white_dwarf", "pulsar", "magnetar", "blackhole", "nebula", "galaxy"].includes(t) || m > 0.05 * SOLAR_MASS_KG) selectedUnits.mass_kg = "Suns";
+  else if (["gas_giant", "ice_giant", "brown_dwarf"].includes(t) || m > 20 * EARTH_MASS_KG) selectedUnits.mass_kg = "Jupiters";
+  else if (m > 0.005 * EARTH_MASS_KG) selectedUnits.mass_kg = "Earths";
+
+  if (t === "nebula" || t === "galaxy" || r > 0.1 * AU_M) selectedUnits.radius_m = "AU";
+  else if (r > 0.05 * SOLAR_RADIUS_M) selectedUnits.radius_m = "Suns";
+  else if (r > 0 && r < 200000) selectedUnits.radius_m = "km";
+  else if (r >= 200000) selectedUnits.radius_m = "Earths";
+  if (selectedUnits.radius_m) selectedUnits.calc_radius_m = selectedUnits.radius_m;
+
+  if ((p.host_mass_kg || 0) > 0.01 * SOLAR_MASS_KG) selectedUnits.host_mass_kg = "Suns";
+  if ((p.semi_major_axis_m || 0) > 0.01 * AU_M) selectedUnits.semi_major_axis_m = "AU";
+  else if ((p.semi_major_axis_m || 0) > 1e5) selectedUnits.semi_major_axis_m = "km";
+  if (Math.abs(p.rotation_period_hours || 0) > 0 && Math.abs(p.rotation_period_hours) < 0.005) {
+    selectedUnits.rotation_period_hours = "ms";
+  } else if (Math.abs(p.rotation_period_hours || 0) >= 48) {
+    selectedUnits.rotation_period_hours = "days";
+  }
+  if ((p.luminosity_w || 0) > 1e22) selectedUnits.luminosity_w = "L☉";
+  if ((p.age_years || 0) >= 1e8) selectedUnits.age_years = "Gyr";
+  else if ((p.age_years || 0) >= 1e6) selectedUnits.age_years = "Myr";
+}
+
+const TEMP_KEYS = new Set(["surface_temp_k", "avg_temp_k", "min_temp_k", "max_temp_k"]);
 
 function toDisplayVal(key, baseVal) {
-  if (key === "surface_temp_k") {
+  if (baseVal === null || baseVal === undefined || baseVal === "") return "";
+  if (TEMP_KEYS.has(key)) {
     if (selectedUnits[key] === "°C") return (Number(baseVal) - 273.15).toFixed(2);
     if (selectedUnits[key] === "°F") return ((Number(baseVal) - 273.15) * 9 / 5 + 32).toFixed(2);
   }
   const factors = UNIT_FACTORS[key];
   const u = selectedUnits[key];
-  if (factors && u && factors[u]) {
-    const v = Number(baseVal) / factors[u];
-    return Math.abs(v) >= 1e5 || (Math.abs(v) > 0 && Math.abs(v) < 1e-3) ? v.toExponential(4) : Number(v.toPrecision(6));
-  }
-  if (typeof baseVal === "number") {
-    return Math.abs(baseVal) >= 1e6 || (Math.abs(baseVal) > 0 && Math.abs(baseVal) < 1e-3) ? baseVal.toExponential(4) : Number(baseVal.toPrecision(6));
-  }
-  return baseVal ?? "";
+  let v = Number(baseVal);
+  if (factors && u && factors[u]) v = v / factors[u];
+  if (Number.isNaN(v)) return baseVal;
+  if (v === 0) return "0";
+  return Math.abs(v) >= 1e6 || Math.abs(v) < 1e-3 ? v.toExponential(4) : Number(v.toPrecision(6));
 }
 
 function fromDisplayVal(key, dispVal) {
   const num = Number(dispVal);
   if (Number.isNaN(num)) return 0;
-  if (key === "surface_temp_k") {
+  if (TEMP_KEYS.has(key)) {
     if (selectedUnits[key] === "°C") return num + 273.15;
     if (selectedUnits[key] === "°F") return (num - 32) * 5 / 9 + 273.15;
   }
@@ -622,27 +838,65 @@ function updateHero() {
   const curType = state.object_type || "planet";
   const p = state.params || {};
   document.getElementById("heroTitle").textContent = p.name || "Custom Object";
-  document.getElementById("detectedBadge").textContent = `Auto-detected: ${TYPE_LABELS[curType] || curType}`;
+  document.getElementById("detectedBadge").textContent = `Type: ${TYPE_LABELS[curType] || curType}`;
   document.getElementById("objectType").value = curType;
   if (p.name) document.getElementById("saveFilename").value = p.name.replace(/[<>:"/\\|?*]+/g, "_");
 
-  const realCount = Object.values(state.meta || {}).filter(m => !m.estimated).length;
-  const estCount = Object.values(state.meta || {}).filter(m => m.estimated).length;
-  const mEarth = ((p.mass_kg || 0) / 5.9722e24);
-  const rEarth = ((p.radius_m || 0) / 6.371e6);
+  const badge = document.getElementById("fetchModeBadge");
+  const fm = (state.fetch_mode || "default").toLowerCase();
+  badge.style.display = "inline-block";
+  if (fm === "live") { badge.className = "trust-badge badge-verified"; badge.textContent = "LIVE RESEARCH"; }
+  else if (fm === "offline") { badge.className = "trust-badge badge-assumed"; badge.textContent = "OFFLINE FALLBACK"; }
+  else if (fm === "user") { badge.className = "trust-badge badge-user"; badge.textContent = "USER / FILE"; }
+  else { badge.className = "trust-badge badge-assumed"; badge.textContent = "DEFAULT / ASSUMED"; }
+
+  const metas = Object.values(state.meta || {});
+  const cVer = metas.filter(m => getTrust(m) === "verified").length;
+  const cUsr = metas.filter(m => getTrust(m) === "user").length;
+  const cUnv = metas.filter(m => getTrust(m) === "unverified_live").length;
+  const cAss = metas.filter(m => getTrust(m) === "assumed").length;
+
+  const mEarth = (p.mass_kg || 0) / EARTH_MASS_KG;
+  const rKm = (p.radius_m || 0) / 1000;
+  let rStr = `${rKm.toFixed(1)} km`;
+  if (p.radius_m >= 0.05 * SOLAR_RADIUS_M) rStr = `${(p.radius_m / SOLAR_RADIUS_M).toFixed(2)} Suns`;
+  else if (p.radius_m >= 0.2 * EARTH_RADIUS_M) rStr = `${(p.radius_m / EARTH_RADIUS_M).toPrecision(3)} Earths`;
+
+  const mStr = mEarth >= 5000 ? `${((p.mass_kg || 0) / SOLAR_MASS_KG).toPrecision(3)} Suns` : `${mEarth.toPrecision(3)} Earths`;
   document.getElementById("heroStats").innerHTML = `
-    <span>Mass: <b>${mEarth >= 1000 ? ((p.mass_kg||0)/1.98847e30).toFixed(2)+' Suns' : mEarth.toPrecision(3)+' Earths'}</b></span>
-    <span>Radius: <b>${rEarth >= 20 ? ((p.radius_m||0)/6.957e8).toFixed(2)+' Suns' : rEarth.toPrecision(3)+' Earths'}</b></span>
+    <span>Mass: <b>${mStr}</b></span>
+    <span>Radius: <b>${rStr}</b></span>
     <span>Temp: <b>${Math.round(p.surface_temp_k || 0)} K</b></span>
-    <span>Data: <b style="color:var(--green)">${realCount} Real</b> / <b style="color:var(--amber)">${estCount} Est*</b></span>
+    <span>Trust: <b style="color:var(--green)">${cVer} Verified</b> · <b style="color:#93c5fd">${cUsr} User</b> · ${cUnv ? `<b style="color:var(--red)">${cUnv} Unverified</b> · ` : ""}<b style="color:var(--orange)">${cAss} Assumed</b></span>
   `;
+
+  // Alert / Plausibility Banner
+  const banner = document.getElementById("alertBanner");
+  const warns = state.plausibility_warnings || [];
+  const msgs = [];
+  if (fm === "offline") {
+    msgs.push("⚠️ <b>Offline Fallback Active:</b> Live APIs failed or returned no hit. Fallback values are marked <b>ASSUMED</b> (orange italic), NOT Verified.");
+  }
+  if (warns.length) {
+    msgs.push(`⚠️ <b>Plausibility Check Warning (${warns.length}):</b> ${escapeHtml(warns.slice(0, 3).join(" | "))}`);
+  }
+  if (curType === "pulsar" || curType === "magnetar") {
+    msgs.push("ℹ️ <b>Neutron Star / Pulsar Export:</b> Realistic=False, CanBeRealistic=False, LuminanceMode=1, NeedsStabilization=True, SimulateRadius=OFF, LockedProperties=[Mass,Density,Age], Degenerate Matter 100%, spin, and tilted dipole field are set. Note: exact internal US 36.1 volumetric pulsar jet beam flags require a real-game Neutron Star .ubox reference.");
+  }
+  if (msgs.length) {
+    banner.className = warns.length ? "alert-banner err" : (fm === "offline" ? "alert-banner warn" : "alert-banner info");
+    banner.innerHTML = msgs.join("<br>");
+  } else {
+    banner.className = "alert-banner";
+    banner.innerHTML = "";
+  }
 
   const sph = document.getElementById("spherePreview");
   const col = p.color_hex || "#4A90E2";
   if (curType === "blackhole") {
     sph.style.background = "#000";
     sph.style.boxShadow = `0 0 22px 4px ${col}, inset 0 0 12px rgba(255,140,66,0.5)`;
-  } else if (curType === "star" || curType === "pulsar" || curType === "magnetar") {
+  } else if (["star", "red_dwarf", "white_dwarf", "brown_dwarf", "pulsar", "magnetar", "nebula", "galaxy"].includes(curType)) {
     sph.style.background = `radial-gradient(circle at 35% 35%, #fff, ${col} 65%, #3a1d00 100%)`;
     sph.style.boxShadow = `0 0 32px ${col}`;
   } else {
@@ -657,45 +911,73 @@ function renderTabs() {
   for (const t of TABS) {
     const btn = document.createElement("button");
     btn.className = `tab-btn ${activeTab === t.id ? "active" : ""}`;
-    btn.textContent = t.label;
-    btn.onclick = () => { activeTab = t.id; renderParams(); };
+    if (t.id === "system" && currentSystem) {
+      btn.textContent = `${t.label} (${currentSystem.bodies.length})`;
+    } else {
+      btn.textContent = t.label;
+    }
+    btn.onclick = () => { activeTab = t.id; renderMain(); };
     bar.appendChild(btn);
   }
 }
 
-function renderParams() {
+function renderMain() {
   updateHero();
   renderTabs();
-  const container = document.getElementById("paramsContainer");
-  container.innerHTML = "";
+  const root = document.getElementById("mainContentArea");
+  root.innerHTML = "";
+  if (activeTab === "sources") {
+    renderSourcesAndTrust(root);
+    return;
+  }
+  if (activeTab === "system") {
+    renderWholeSystemBuilder(root);
+    return;
+  }
+  renderParamCards(root);
+}
+
+function renderParamCards(root) {
+  const container = document.createElement("div");
+  container.className = "param-grid";
+  root.appendChild(container);
+
   const tabObj = TABS.find(t => t.id === activeTab) || TABS[0];
-  const items = activeTab === "all" ? schema : schema.filter(p => tabObj.groups.includes(p.group));
+  const showHidden = document.getElementById("chkShowHidden").checked;
+  const hiddenSet = new Set(state.hidden_keys || hiddenByType[state.object_type] || []);
+
+  let items = activeTab === "all" ? schema : schema.filter(p => tabObj.groups.includes(p.group));
+  if (!showHidden) {
+    items = items.filter(p => !hiddenSet.has(p.key));
+  }
+
+  if (items.length === 0) {
+    container.innerHTML = `<div style="grid-column:1/-1;padding:24px;text-align:center;color:var(--muted);background:var(--card);border-radius:10px;border:1px solid var(--border);">All parameters in this category are hidden for <b>${escapeHtml(TYPE_LABELS[state.object_type] || state.object_type)}</b>. Toggle <i>Show hidden</i> above to inspect.</div>`;
+    return;
+  }
 
   for (const p of items) {
-    const m = state.meta[p.key] || { estimated: true, source: "Estimated*" };
+    const m = state.meta[p.key] || { trust: "assumed", estimated: true, source: "Type Default (Assumed)" };
+    const tb = trustBadgeInfo(m);
     if (!selectedUnits[p.key]) selectedUnits[p.key] = p.unit;
 
     const card = document.createElement("div");
-    card.className = "p-card";
-
-    const starHtml = m.estimated ? `<span class="star-badge" title="Not real data — ${m.source}">*</span>` : "";
-    const pillClass = m.estimated ? "src-est" : "src-real";
-    const pillText = m.estimated ? m.source : `✓ ${m.source}`;
+    card.className = `p-card ${tb.cardCls}`;
 
     let inputHtml = "";
-    const ro = p.calculated ? "disabled style='opacity:0.75;cursor:not-allowed;'" : "";
+    const ro = p.calculated ? "disabled style='opacity:0.78;cursor:not-allowed;'" : "";
     if (p.type === "toggle") {
       const checked = state.params[p.key] ? "checked" : "";
-      inputHtml = `<label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:12.5px;"><input type="checkbox" data-key="${p.key}" ${checked} style="width:16px;height:16px;accent-color:var(--accent);" /> ${state.params[p.key] ? "ON" : "OFF"}</label>`;
+      inputHtml = `<label class="toggle-val-text" style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:12.5px;flex:1;"><input type="checkbox" data-key="${p.key}" ${checked} style="width:16px;height:16px;accent-color:var(--accent);" /> ${state.params[p.key] ? "ON" : "OFF"}</label>`;
     } else if (p.type === "color") {
-      inputHtml = `<input type="color" data-key="${p.key}" value="${state.params[p.key] || '#4A90E2'}" style="height:34px;padding:2px;background:var(--bg);border:1px solid var(--border);border-radius:8px;" />`;
+      inputHtml = `<input type="color" data-key="${p.key}" value="${state.params[p.key] || '#4A90E2'}" style="height:32px;padding:2px;background:var(--bg);border:1px solid var(--border);border-radius:8px;width:64px;" /> <span style="font-size:12px;color:var(--muted);">${escapeHtml(state.params[p.key] || '')}</span>`;
     } else if (p.type === "text") {
-      inputHtml = `<input type="text" data-key="${p.key}" value="${String(state.params[p.key] ?? '').replace(/"/g, '&quot;')}" />`;
+      inputHtml = `<input type="text" data-key="${p.key}" value="${escapeHtml(state.params[p.key] ?? '')}" />`;
     } else {
-      inputHtml = `<input type="text" data-key="${p.key}" ${ro} value="${toDisplayVal(p.key, state.params[p.key] ?? 0)}" />`;
+      inputHtml = `<input type="text" data-key="${p.key}" ${ro} value="${escapeHtml(toDisplayVal(p.key, state.params[p.key] ?? 0))}" />`;
     }
 
-    let unitHtml = p.type === "toggle" ? "" : `<span style="font-size:12px;color:var(--muted);padding:0 6px;">${p.unit}</span>`;
+    let unitHtml = p.type === "toggle" || p.type === "color" ? "" : `<span style="font-size:11.5px;color:var(--muted);padding:0 5px;">${p.unit}</span>`;
     if (p.alts && p.alts.length > 0) {
       const allUnits = [p.unit, ...p.alts];
       unitHtml = `<select data-unit-key="${p.key}">` +
@@ -703,12 +985,20 @@ function renderParams() {
         `</select>`;
     }
 
+    const srcLink = m.source_url ? `<a href="${escapeHtml(m.source_url)}" target="_blank" rel="noopener">Source ↗</a>` : "";
+    const warnLine = m.plausibility_note && !m.plausible ? `<div class="p-warn-note">⚠ ${escapeHtml(m.plausibility_note)}</div>` : "";
+
     card.innerHTML = `
       <div class="p-head">
-        <div class="p-label" title="${p.desc}">${p.label} ${starHtml}</div>
-        <span class="src-pill ${pillClass}">${pillText}</span>
+        <div class="p-label" title="${escapeHtml(p.desc)}">${escapeHtml(p.label)}</div>
+        <span class="trust-badge ${tb.cls}" title="${escapeHtml(m.source || '')}">${tb.label}</span>
       </div>
       <div class="p-controls">${inputHtml}${unitHtml}</div>
+      <div class="p-subnote">
+        <span>${escapeHtml(m.source || "Assumed")}</span>
+        ${srcLink}
+      </div>
+      ${warnLine}
     `;
     container.appendChild(card);
   }
@@ -717,22 +1007,407 @@ function renderParams() {
     el.addEventListener("change", () => {
       const k = el.dataset.key;
       const p = schema.find(x => x.key === k);
-      if (p.type === "toggle") {
-        state.params[k] = el.checked;
-      } else {
-        state.params[k] = p.type === "number" ? fromDisplayVal(k, el.value) : el.value;
-      }
-      state.meta[k] = { estimated: false, source: "User Edited" };
-      renderParams();
+      if (p.type === "toggle") state.params[k] = el.checked;
+      else if (p.type === "number") state.params[k] = fromDisplayVal(k, el.value);
+      else state.params[k] = el.value;
+
+      state.meta[k] = {
+        trust: "user",
+        estimated: false,
+        derived_from_assumed: false,
+        source: "User Edited",
+        source_url: "",
+        fetch_mode: "user",
+        plausible: true,
+        plausibility_note: "",
+      };
+      recalcCurrentState();
     });
   });
 
   container.querySelectorAll("select[data-unit-key]").forEach(sel => {
     sel.addEventListener("change", () => {
       selectedUnits[sel.dataset.unitKey] = sel.value;
-      renderParams();
+      renderMain();
     });
   });
+}
+
+function renderSourcesAndTrust(root) {
+  const wrap = document.createElement("div");
+  wrap.className = "trust-panel";
+
+  const hiddenSet = new Set(state.hidden_keys || hiddenByType[state.object_type] || []);
+  const showHidden = document.getElementById("chkShowHidden").checked;
+  const rows = schema.filter(p => showHidden || !hiddenSet.has(p.key)).filter(p => {
+    const m = state.meta[p.key] || { trust: "assumed" };
+    const t = getTrust(m);
+    if (trustFilter === "verified" && t !== "verified") return false;
+    if (trustFilter === "user" && t !== "user") return false;
+    if (trustFilter === "assumed" && !(t === "assumed" || m.derived_from_assumed)) return false;
+    if (trustFilter === "calculated" && t !== "calculated") return false;
+    if (trustFilter === "warnings" && m.plausible !== false && t !== "unverified_live") return false;
+    if (trustSearch && !`${p.label} ${p.key} ${m.source || ""}`.toLowerCase().includes(trustSearch.toLowerCase())) return false;
+    return true;
+  });
+
+  wrap.innerHTML = `
+    <div class="trust-toolbar">
+      <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+        <button class="chip" data-tf="all" style="${trustFilter==='all'?'border-color:var(--accent);color:var(--text);':''}">All</button>
+        <button class="chip" data-tf="verified" style="${trustFilter==='verified'?'border-color:var(--green);color:var(--green);':''}">Verified Live</button>
+        <button class="chip" data-tf="user" style="${trustFilter==='user'?'border-color:var(--accent);color:#93c5fd;':''}">User Set</button>
+        <button class="chip" data-tf="calculated" style="${trustFilter==='calculated'?'border-color:var(--cyan);color:var(--cyan);':''}">Calculated</button>
+        <button class="chip" data-tf="assumed" style="${trustFilter==='assumed'?'border-color:var(--orange);color:var(--orange);':''}">Assumed (Fake)</button>
+        <button class="chip" data-tf="warnings" style="${trustFilter==='warnings'?'border-color:var(--red);color:var(--red);':''}">Warnings</button>
+      </div>
+      <input type="text" id="trustSearchInput" placeholder="Filter parameter or source..." value="${escapeHtml(trustSearch)}" style="width:220px;" />
+    </div>
+    <div class="data-table-wrap" style="max-height:520px;">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Parameter</th>
+            <th>Value</th>
+            <th>Trust Tier</th>
+            <th>Origin / Source</th>
+            <th>Live Link</th>
+            <th>Plausibility</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${rows.map(p => {
+            const m = state.meta[p.key] || { trust: "assumed", source: "Assumed", plausible: true };
+            const tb = trustBadgeInfo(m);
+            const raw = state.params[p.key];
+            const valStr = p.type === "toggle" ? (raw ? "ON" : "OFF") : (p.type === "number" ? `${toDisplayVal(p.key, raw)} ${selectedUnits[p.key] || p.unit}` : String(raw ?? ""));
+            const isAssumed = getTrust(m) === "assumed" || m.derived_from_assumed;
+            const linkCell = m.source_url ? `<a href="${escapeHtml(m.source_url)}" target="_blank" rel="noopener" style="color:#7dd3fc;">Open ↗</a>` : `<span style="color:var(--muted);">—</span>`;
+            const plausCell = m.plausible === false
+              ? `<span style="color:var(--red);">⚠ ${escapeHtml(m.plausibility_note || "Implausible")}</span>`
+              : `<span style="color:var(--green);">✔ OK</span>`;
+            return `
+              <tr>
+                <td><b>${escapeHtml(p.label)}</b><br><span style="font-size:10.5px;color:var(--muted);">${escapeHtml(p.key)}</span></td>
+                <td class="${isAssumed ? 'val-assumed' : ''}">${escapeHtml(valStr)}</td>
+                <td><span class="trust-badge ${tb.cls}">${tb.label}</span></td>
+                <td>${escapeHtml(m.source || "Default")}</td>
+                <td>${linkCell}</td>
+                <td>${plausCell}</td>
+              </tr>
+            `;
+          }).join("")}
+        </tbody>
+      </table>
+    </div>
+  `;
+  root.appendChild(wrap);
+
+  wrap.querySelectorAll("[data-tf]").forEach(b => {
+    b.onclick = () => { trustFilter = b.dataset.tf; renderMain(); };
+  });
+  const sInp = document.getElementById("trustSearchInput");
+  sInp.oninput = () => { trustSearch = sInp.value; renderMain(); document.getElementById("trustSearchInput").focus(); };
+}
+
+function renderWholeSystemBuilder(root) {
+  const wrap = document.createElement("div");
+  wrap.className = "system-panel";
+
+  const ctrlBox = document.createElement("div");
+  ctrlBox.className = "sys-box";
+  ctrlBox.innerHTML = `
+    <div style="font-weight:700;font-size:13.5px;">🌌 Whole System Research &amp; Natural-Language Orbit Builder</div>
+    <div class="sys-row">
+      <input type="text" id="sysSearchInput" placeholder="Real system OR orbit request (e.g. Earth orbiting a black hole, Mars and Earth orbiting each other, TRAPPIST-1)..." style="flex:1;min-width:220px;" />
+      <button class="primary" id="btnResearchSys">🔍 Build / Research System</button>
+    </div>
+    <div class="quick-strip">
+      <span>Quick Sim:</span>
+      <span class="chip sys-qchip" data-sysq="Earth orbiting a black hole">Earth orbiting Black Hole</span>
+      <span class="chip sys-qchip" data-sysq="Mars and Earth orbiting each other">Mars &amp; Earth Binary</span>
+      <span class="chip sys-qchip" data-sysq="binary star with a planet">Binary Star + Planet</span>
+      <span class="chip sys-qchip" data-sysq="Sun with 8 planets">Sun with 8 Planets</span>
+    </div>
+    <div class="sys-row">
+      <input type="text" id="imagPromptInput" placeholder="Imaginary prompt (e.g. habitable red dwarf system, pulsar planet system, lava world)..." style="flex:1;min-width:220px;" />
+      <button id="btnGenImagObj">✨ Imaginary Object</button>
+      <button class="warn" id="btnGenImagSys">✨ Imaginary System</button>
+    </div>
+  `;
+  wrap.appendChild(ctrlBox);
+  ctrlBox.querySelectorAll(".sys-qchip").forEach(c => {
+    c.onclick = () => {
+      document.getElementById("sysSearchInput").value = c.dataset.sysq;
+      doResearchSystem(c.dataset.sysq);
+    };
+  });
+
+  if (!currentSystem) {
+    const empty = document.createElement("div");
+    empty.className = "sys-box";
+    empty.innerHTML = `
+      <div style="color:var(--muted);font-size:13px;">No multi-body system loaded yet. Search a real system like <b>TRAPPIST-1</b> / <b>Solar System</b> or click <b>Imaginary System</b> above, or start one from your current object:</div>
+      <div><button class="primary" id="btnStartSysFromCur">+ Start System with "${escapeHtml(state.params.name || "Current Object")}"</button></div>
+    `;
+    wrap.appendChild(empty);
+    root.appendChild(wrap);
+    document.getElementById("btnStartSysFromCur").onclick = () => {
+      currentSystem = {
+        name: `${state.params.name || "Custom"} System`,
+        description: state.params.description || "",
+        sim_settings: {},
+        bodies: [{
+          id: "body_1",
+          parent_id: null,
+          object_type: state.object_type,
+          params: JSON.parse(JSON.stringify(state.params)),
+          meta: JSON.parse(JSON.stringify(state.meta)),
+        }],
+        stability_notes: [],
+      };
+      renderMain();
+    };
+  } else {
+    const sysBox = document.createElement("div");
+    sysBox.className = "sys-box";
+    const notes = currentSystem.stability_notes || [];
+    const stabHtml = notes.length
+      ? `<div class="alert-banner warn" style="display:block;">⚠ <b>Orbital / Roche Diagnostics:</b> ${notes.map(escapeHtml).join(" | ")}</div>`
+      : `<div class="alert-banner info" style="display:block;">✔ <b>Orbital Stability Check:</b> All bound bodies clear their parent's fluid Roche limit and mutual Hill-sphere spacing thresholds.</div>`;
+
+    const bodyOptions = currentSystem.bodies.map(b => `<option value="${escapeHtml(b.id)}">${escapeHtml(b.params.name)}</option>`).join("");
+
+    sysBox.innerHTML = `
+      <div class="sys-row" style="justify-content:space-between;">
+        <div style="display:flex;gap:8px;flex:1;align-items:center;">
+          <input type="text" id="sysNameEdit" value="${escapeHtml(currentSystem.name)}" style="font-weight:700;width:240px;" />
+          <input type="text" id="sysDescEdit" value="${escapeHtml(currentSystem.description)}" placeholder="Clean system description..." style="flex:1;" />
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button id="btnAddSysBody">+ Add Body</button>
+          <button id="btnRecheckSys">⚡ Recheck Orbits</button>
+          <button class="success" id="btnSaveSys">💾 Save System .ubox</button>
+          <button class="primary" id="btnDlSys">⬇ Download System .ubox</button>
+        </div>
+      </div>
+      ${stabHtml}
+      <div class="data-table-wrap sys-table" style="max-height:360px;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Body</th>
+              <th>Type</th>
+              <th>Parent</th>
+              <th>Mass (kg)</th>
+              <th>Radius (km)</th>
+              <th>a (AU)</th>
+              <th>e</th>
+              <th>i (°)</th>
+              <th>ν (°)</th>
+              <th>Temp (K)</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${currentSystem.bodies.map((b, idx) => {
+              const mStr = Number(b.params.mass_kg || 0).toExponential(6);
+              const rStr = ((b.params.radius_m || 0) / 1000).toPrecision(6);
+              const aStr = ((b.params.semi_major_axis_m || 0) / AU_M).toPrecision(6);
+              const eStr = Number(b.params.eccentricity || 0).toPrecision(4);
+              const iStr = Number(b.params.inclination_deg || 0).toPrecision(4);
+              const nuStr = Number(b.params.true_anomaly_deg || 0).toPrecision(5);
+              const tStr = Number(b.params.surface_temp_k || 0).toPrecision(5);
+              return `
+              <tr data-bidx="${idx}">
+                <td><input type="text" class="sb-name" value="${escapeHtml(b.params.name)}" style="width:120px;" /></td>
+                <td>
+                  <select class="sb-type" style="width:110px;">
+                    ${Object.entries(TYPE_LABELS).map(([k, v]) => `<option value="${k}" ${b.object_type === k ? "selected" : ""}>${escapeHtml(v)}</option>`).join("")}
+                  </select>
+                </td>
+                <td>
+                  <select class="sb-parent" data-orig="${escapeHtml(b.parent_id || "")}" style="width:110px;">
+                    <option value="">(Root / Unbound)</option>
+                    ${currentSystem.bodies.filter(o => o.id !== b.id).map(o => `<option value="${escapeHtml(o.id)}" ${b.parent_id === o.id ? "selected" : ""}>${escapeHtml(o.params.name)}</option>`).join("")}
+                  </select>
+                </td>
+                <td><input type="text" class="sb-mass" data-orig="${mStr}" value="${mStr}" style="width:95px;" /></td>
+                <td><input type="text" class="sb-rad" data-orig="${rStr}" value="${rStr}" style="width:86px;" /></td>
+                <td><input type="text" class="sb-a" data-orig="${aStr}" value="${aStr}" style="width:80px;" /></td>
+                <td><input type="text" class="sb-e" data-orig="${eStr}" value="${eStr}" style="width:60px;" /></td>
+                <td><input type="text" class="sb-i" data-orig="${iStr}" value="${iStr}" style="width:58px;" /></td>
+                <td><input type="text" class="sb-nu" data-orig="${nuStr}" value="${nuStr}" style="width:60px;" /></td>
+                <td><input type="text" class="sb-temp" data-orig="${tStr}" value="${tStr}" style="width:72px;" /></td>
+                <td style="white-space:nowrap;">
+                  <button class="sb-edit" style="padding:3px 7px;font-size:11px;" title="Load into main parameter editor">Edit</button>
+                  ${editingSystemBodyId === b.id ? `<button class="sb-apply primary" style="padding:3px 7px;font-size:11px;" title="Write main editor params back to this body">Apply</button>` : ""}
+                  ${currentSystem.bodies.length > 1 ? `<button class="sb-del" style="padding:3px 7px;font-size:11px;color:var(--red);">✕</button>` : ""}
+                </td>
+              </tr>`;
+            }).join("")}
+          </tbody>
+        </table>
+      </div>
+    `;
+    wrap.appendChild(sysBox);
+    root.appendChild(wrap);
+
+    const syncTableToSystem = () => {
+      currentSystem.name = document.getElementById("sysNameEdit").value.trim() || "Custom System";
+      currentSystem.description = document.getElementById("sysDescEdit").value.trim();
+      sysBox.querySelectorAll("tbody tr").forEach(tr => {
+        const i = Number(tr.dataset.bidx);
+        const b = currentSystem.bodies[i];
+        b.params.name = tr.querySelector(".sb-name").value;
+        b.object_type = tr.querySelector(".sb-type").value;
+        const pSel = tr.querySelector(".sb-parent");
+        const newParent = pSel.value || null;
+        if (pSel.value !== pSel.dataset.orig) {
+          b.parent_id = newParent;
+          delete b.circumbinary_of;
+        }
+        const upd = (sel, key, mult = 1) => {
+          const inp = tr.querySelector(sel);
+          if (inp && inp.value !== inp.dataset.orig) {
+            const num = Number(inp.value);
+            if (!Number.isNaN(num)) b.params[key] = num * mult;
+          }
+        };
+        upd(".sb-mass", "mass_kg", 1);
+        upd(".sb-rad", "radius_m", 1000.0);
+        upd(".sb-a", "semi_major_axis_m", AU_M);
+        upd(".sb-e", "eccentricity", 1);
+        upd(".sb-i", "inclination_deg", 1);
+        upd(".sb-nu", "true_anomaly_deg", 1);
+        upd(".sb-temp", "surface_temp_k", 1);
+      });
+    };
+
+    document.getElementById("btnRecheckSys").onclick = async () => {
+      syncTableToSystem();
+      const res = await fetch("/api/recheck-system", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ system: currentSystem })
+      });
+      const data = await res.json();
+      if (data.system) { currentSystem = data.system; renderMain(); }
+    };
+
+    document.getElementById("btnAddSysBody").onclick = async () => {
+      syncTableToSystem();
+      const rootBody = currentSystem.bodies[0];
+      const maxA = Math.max(0.4 * AU_M, ...currentSystem.bodies.map(b => b.params.semi_major_axis_m || 0));
+      const newA = maxA * 1.65;
+      const newIdx = currentSystem.bodies.length;
+      const newId = `body_${Date.now()}`;
+      const newParams = {
+        name: `${rootBody.params.name} Companion ${newIdx}`,
+        description: "Additional orbiting planetary body.",
+        mass_kg: EARTH_MASS_KG,
+        radius_m: EARTH_RADIUS_M,
+        host_mass_kg: rootBody.params.mass_kg || SOLAR_MASS_KG,
+        semi_major_axis_m: newA,
+        eccentricity: 0.02,
+        true_anomaly_deg: (newIdx * 75) % 360,
+      };
+      currentSystem.bodies.push({
+        id: newId,
+        parent_id: rootBody.id,
+        object_type: "planet",
+        params: newParams,
+        meta: { name: { trust: "user", source: "User Added" } },
+      });
+      const res = await fetch("/api/recheck-system", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ system: currentSystem })
+      });
+      const data = await res.json();
+      if (data.system) currentSystem = data.system;
+      renderMain();
+    };
+
+    sysBox.querySelectorAll(".sb-edit").forEach(btn => {
+      btn.onclick = () => {
+        syncTableToSystem();
+        const i = Number(btn.closest("tr").dataset.bidx);
+        const b = currentSystem.bodies[i];
+        editingSystemBodyId = b.id;
+        const hasVerified = Object.values(b.meta || {}).some(m => getTrust(m) === "verified");
+        state = {
+          object_type: b.object_type,
+          params: JSON.parse(JSON.stringify(b.params)),
+          meta: JSON.parse(JSON.stringify(b.meta || {})),
+          hidden_keys: hiddenByType[b.object_type] || [],
+          plausibility_warnings: [],
+          fetch_mode: hasVerified ? "live" : "default",
+          summary: b.params.description || "",
+        };
+        autoPickDisplayUnits(state);
+        activeTab = "general";
+        renderMain();
+      };
+    });
+
+    sysBox.querySelectorAll(".sb-apply").forEach(btn => {
+      btn.onclick = async () => {
+        const i = Number(btn.closest("tr").dataset.bidx);
+        currentSystem.bodies[i].object_type = state.object_type;
+        currentSystem.bodies[i].params = JSON.parse(JSON.stringify(state.params));
+        currentSystem.bodies[i].meta = JSON.parse(JSON.stringify(state.meta));
+        const res = await fetch("/api/recheck-system", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ system: currentSystem })
+        });
+        const data = await res.json();
+        if (data.system) currentSystem = data.system;
+        renderMain();
+      };
+    });
+
+    sysBox.querySelectorAll(".sb-del").forEach(btn => {
+      btn.onclick = () => {
+        syncTableToSystem();
+        const i = Number(btn.closest("tr").dataset.bidx);
+        const removedId = currentSystem.bodies[i].id;
+        currentSystem.bodies.splice(i, 1);
+        currentSystem.bodies.forEach(b => { if (b.parent_id === removedId) b.parent_id = null; });
+        renderMain();
+      };
+    });
+
+    document.getElementById("btnSaveSys").onclick = async () => {
+      syncTableToSystem();
+      const toast = document.getElementById("saveToast");
+      toast.className = "toast";
+      const res = await fetch("/api/save-system", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ system: currentSystem, filename: currentSystem.name })
+      });
+      const data = await res.json();
+      if (data.ok) {
+        toast.className = "toast ok";
+        toast.textContent = `System saved! ${data.path}`;
+        addChat(`Saved system simulation: ${data.filename}`, "bot");
+      } else {
+        toast.className = "toast err";
+        toast.textContent = data.error || "System save failed.";
+      }
+    };
+
+    document.getElementById("btnDlSys").onclick = async () => {
+      syncTableToSystem();
+      await triggerDownload("/api/download-system", { system: currentSystem, filename: currentSystem.name }, `${currentSystem.name}.ubox`);
+    };
+  }
+
+  document.getElementById("btnResearchSys").onclick = () => doResearchSystem(document.getElementById("sysSearchInput").value.trim());
+  document.getElementById("btnGenImagObj").onclick = () => doGenerateImaginary(document.getElementById("imagPromptInput").value.trim(), "object");
+  document.getElementById("btnGenImagSys").onclick = () => doGenerateImaginary(document.getElementById("imagPromptInput").value.trim(), "system");
 }
 
 function addChat(text, who) {
@@ -746,15 +1421,32 @@ function addChat(text, who) {
 
 function updatePathStatus(paths) {
   const el = document.getElementById("pathStatus");
-  const objOk = paths.objects_exists ? `<span class="ok-dot">● Objects\\ ready</span>` : `<span class="err-dot">● Objects\\ missing</span>`;
-  const simOk = paths.simulations_exists ? `<span class="ok-dot">● Simulations\\ ready</span>` : `<span class="err-dot">● Simulations\\ missing</span>`;
-  el.innerHTML = `${objOk} &nbsp;|&nbsp; ${simOk}<br><span style="font-size:10.5px;">${paths.userdata_dir}</span>`;
+  const objOk = paths.objects_exists ? `<span class="ok-dot">● Objects\\ ready</span>` : `<span class="err-dot">● Objects\\ missing (use Download buttons)</span>`;
+  const simOk = paths.simulations_exists ? `<span class="ok-dot">● Simulations\\ ready</span>` : `<span class="err-dot">● Simulations\\ missing (use Download buttons)</span>`;
+  el.innerHTML = `${objOk} &nbsp;|&nbsp; ${simOk}<br><span style="font-size:10px;">${escapeHtml(paths.userdata_dir)}</span>`;
 }
 
 function setProcess(steps) {
   const bar = document.getElementById("processBar");
   bar.style.display = "block";
   bar.innerHTML = steps.join(" &nbsp;→&nbsp; ");
+}
+
+async function recalcCurrentState(newType = null) {
+  const res = await fetch("/api/switch-type", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      object_type: newType || state.object_type,
+      state,
+    })
+  });
+  const data = await res.json();
+  if (data.state) {
+    state = data.state;
+    if (newType) autoPickDisplayUnits(state);
+    renderMain();
+  }
 }
 
 async function doResearch(name) {
@@ -764,80 +1456,190 @@ async function doResearch(name) {
   btn.textContent = "⏳ Researching...";
   btn.disabled = true;
   setProcess([
-    `<b>1.</b> Searching "${name}"`,
-    `<b>2.</b> Querying Catalog / NASA / JPL / Wikipedia...`,
-    `<b>3.</b> Detecting object type...`
+    `<b>1.</b> Querying live NASA / JPL / Wikipedia for "${escapeHtml(name)}"...`,
+    `<b>2.</b> Validating physical plausibility...`,
+    `<b>3.</b> Applying type-specific physics...`
   ]);
   try {
+    const preserve = document.getElementById("chkPreserveUser").checked;
     const res = await fetch("/api/research", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name, preserve_user: preserve, params: state.params, meta: state.meta })
+    });
+    const data = await res.json();
+    if (!res.ok || data.error) {
+      setProcess([`<span style="color:var(--red);">❌ ${escapeHtml(data.error || "Research failed")}</span>`]);
+      return;
+    }
+    if (data.state) {
+      state = data.state;
+      editingSystemBodyId = null;
+      autoPickDisplayUnits(state);
+      const metas = Object.values(state.meta || {});
+      const vN = metas.filter(m => getTrust(m) === "verified").length;
+      const aN = metas.filter(m => getTrust(m) === "assumed").length;
+      const uN = metas.filter(m => getTrust(m) === "unverified_live").length;
+      setProcess([
+        `✅ <b>${escapeHtml(state.params.name)}</b> (${escapeHtml(TYPE_LABELS[state.object_type] || state.object_type)})`,
+        `Fetch: <b>${(state.fetch_mode || "live").toUpperCase()}</b>`,
+        `<b>${vN} Verified Live</b> · ${uN ? `<b style="color:var(--red);">${uN} Unverified</b> · ` : ""}<b style="color:var(--orange);">${aN} Assumed</b>`
+      ]);
+      document.getElementById("summaryBox").textContent = state.summary || state.params.description || "";
+      if (activeTab === "system") activeTab = "general";
+      renderMain();
+      addChat(`Loaded "${state.params.name}" (${state.object_type}) — ${vN} Verified Live, ${aN} Assumed.`, "bot");
+    }
+  } catch (err) {
+    setProcess([`<span style="color:var(--red);">❌ Network/server error: ${escapeHtml(err.message)}</span>`]);
+  } finally {
+    btn.textContent = "🔍 Research Live";
+    btn.disabled = false;
+  }
+}
+
+async function doResearchSystem(name) {
+  if (!name) return;
+  setProcess([`<b>1.</b> Researching multi-body system "${escapeHtml(name)}" (NASA Exoplanet Archive / Wikipedia)...`]);
+  try {
+    const res = await fetch("/api/research-system", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ name })
     });
     const data = await res.json();
-    if (data.state) {
-      state = data.state;
-      const realN = Object.values(state.meta || {}).filter(m => !m.estimated).length;
-      const estN = Object.values(state.meta || {}).filter(m => m.estimated).length;
-      setProcess([
-        `✅ <b>1.</b> Found "${state.params.name}"`,
-        `✅ <b>2.</b> Auto-detected: <b>${TYPE_LABELS[state.object_type] || state.object_type}</b>`,
-        `✅ <b>3.</b> Populated <b>${realN} Real</b> + <b>${estN} Estimated*</b> (${schema.length} total parameters)`
-      ]);
-      document.getElementById("summaryBox").textContent = state.summary || "Loaded parameters. Fields marked with * are estimated.";
-      renderParams();
-      addChat(`Loaded "${state.params.name}" (${state.object_type}) — ${realN} real, ${estN} estimated*.`, "bot");
+    if (!res.ok || data.error) {
+      setProcess([`<span style="color:var(--red);">❌ ${escapeHtml(data.error || "System research failed")}</span>`]);
+      return;
     }
-  } finally {
-    btn.textContent = "🔍 Research / Fetch Link";
-    btn.disabled = false;
+    if (data.system) {
+      currentSystem = data.system;
+      const b0 = currentSystem.bodies[0];
+      if (b0) {
+        state = {
+          object_type: b0.object_type,
+          params: b0.params,
+          meta: b0.meta,
+          hidden_keys: hiddenByType[b0.object_type] || [],
+          plausibility_warnings: [],
+          fetch_mode: "live",
+          summary: currentSystem.description,
+        };
+        autoPickDisplayUnits(state);
+      }
+      activeTab = "system";
+      setProcess([`✅ Loaded system <b>${escapeHtml(currentSystem.name)}</b> with <b>${currentSystem.bodies.length}</b> bodies.`]);
+      renderMain();
+      addChat(`Loaded system "${currentSystem.name}" (${currentSystem.bodies.length} bodies). Switch to the Whole System tab to edit or export.`, "bot");
+    }
+  } catch (err) {
+    setProcess([`<span style="color:var(--red);">❌ ${escapeHtml(err.message)}</span>`]);
+  }
+}
+
+async function doGenerateImaginary(prompt, mode) {
+  setProcess([`✨ Generating scientifically consistent imaginary ${mode}...`]);
+  try {
+    const res = await fetch("/api/generate-imaginary", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ prompt: prompt || (mode === "system" ? "habitable system" : "ocean planet"), mode })
+    });
+    const data = await res.json();
+    if (data.system) {
+      currentSystem = data.system;
+      const b0 = currentSystem.bodies[0];
+      if (b0) {
+        state = {
+          object_type: b0.object_type, params: b0.params, meta: b0.meta,
+          hidden_keys: hiddenByType[b0.object_type] || [], plausibility_warnings: [],
+          fetch_mode: "default", summary: currentSystem.description,
+        };
+        autoPickDisplayUnits(state);
+      }
+      activeTab = "system";
+      renderMain();
+      setProcess([`✨ Generated imaginary system <b>${escapeHtml(currentSystem.name)}</b> (${currentSystem.bodies.length} bodies, all ASSUMED).`]);
+    } else if (data.state) {
+      state = data.state;
+      autoPickDisplayUnits(state);
+      activeTab = "general";
+      renderMain();
+      setProcess([`✨ Generated imaginary object <b>${escapeHtml(state.params.name)}</b> (all values marked ASSUMED).`]);
+    }
+  } catch (err) {
+    setProcess([`<span style="color:var(--red);">❌ ${escapeHtml(err.message)}</span>`]);
+  }
+}
+
+async function triggerDownload(endpoint, payload, fallbackName) {
+  const toast = document.getElementById("saveToast");
+  toast.className = "toast";
+  try {
+    const res = await fetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    if (!res.ok) {
+      const errData = await res.json().catch(() => ({ error: "Download failed" }));
+      toast.className = "toast err";
+      toast.textContent = errData.error || "Download failed";
+      return;
+    }
+    const blob = await res.blob();
+    const disp = res.headers.get("Content-Disposition") || "";
+    const m = disp.match(/filename="([^"]+)"/);
+    const fname = m ? m[1] : fallbackName;
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = fname;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    toast.className = "toast ok";
+    toast.textContent = `Downloaded ${fname}`;
+  } catch (err) {
+    toast.className = "toast err";
+    toast.textContent = `Download error: ${err.message}`;
   }
 }
 
 document.getElementById("btnResearch").addEventListener("click", () => doResearch(document.getElementById("searchName").value.trim()));
 document.querySelectorAll(".chip[data-q]").forEach(c => c.addEventListener("click", () => doResearch(c.dataset.q)));
+document.querySelectorAll(".chip[data-sys]").forEach(c => c.addEventListener("click", () => doResearchSystem(c.dataset.sys)));
 document.getElementById("searchName").addEventListener("keydown", e => { if (e.key === "Enter") document.getElementById("btnResearch").click(); });
-
-document.getElementById("objectType").addEventListener("change", async (e) => {
-  const res = await fetch("/api/switch-type", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ object_type: e.target.value, params: state.params, meta: state.meta })
-  });
-  const data = await res.json();
-  if (data.state) { state = data.state; renderParams(); }
-});
-
-document.getElementById("btnRecalc").addEventListener("click", async () => {
-  const res = await fetch("/api/switch-type", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ object_type: state.object_type, params: state.params, meta: state.meta })
-  });
-  const data = await res.json();
-  if (data.state) { state = data.state; renderParams(); }
-});
+document.getElementById("chkShowHidden").addEventListener("change", renderMain);
+document.getElementById("objectType").addEventListener("change", e => recalcCurrentState(e.target.value));
+document.getElementById("btnRecalc").addEventListener("click", () => recalcCurrentState(null));
 
 document.getElementById("btnCopyTable").addEventListener("click", async () => {
+  const hiddenSet = new Set(state.hidden_keys || hiddenByType[state.object_type] || []);
   const lines = [
     `=== UNIVERSE SANDBOX OBJECT / SIMULATION ===`,
     `Name: ${state.params.name || "Custom"}`,
     `Object Type: ${TYPE_LABELS[state.object_type] || state.object_type}`,
+    `Fetch Mode: ${(state.fetch_mode || "default").toUpperCase()}`,
     `Description: ${state.params.description || ""}`,
-    `--- ALL PARAMETERS (* = Estimated / Not Real Data) ---`,
+    `--- ACTIVE PARAMETERS ---`,
   ];
   for (const p of schema) {
+    if (hiddenSet.has(p.key)) continue;
     const raw = state.params[p.key];
     const val = p.type === "number" ? toDisplayVal(p.key, raw ?? 0) : (p.type === "toggle" ? (raw ? "ON" : "OFF") : (raw ?? ""));
     const u = selectedUnits[p.key] || p.unit;
     const unitStr = (u === "text" || u === "hex" || u === "bool") ? "" : ` ${u}`;
-    const tag = state.meta[p.key]?.estimated ? " * [ESTIMATED / NOT REAL]" : ` [REAL: ${state.meta[p.key]?.source || "User"}]`;
-    lines.push(`${p.label}: ${val}${unitStr}${tag}`);
+    const m = state.meta[p.key] || {};
+    const t = getTrust(m);
+    const tag = `[${t.toUpperCase()}: ${m.source || "Default"}]`;
+    lines.push(`${p.label}: ${val}${unitStr} ${tag}`);
   }
   await navigator.clipboard.writeText(lines.join("\n"));
   const btn = document.getElementById("btnCopyTable");
-  btn.textContent = "✅ Copied All!";
-  setTimeout(() => btn.textContent = "📄 Copy Entire Object", 1800);
+  btn.textContent = "✅ Copied!";
+  setTimeout(() => btn.textContent = "📄 Copy All", 1800);
 });
 
 async function sendChat() {
@@ -846,32 +1648,31 @@ async function sendChat() {
   if (!msg) return;
   inp.value = "";
   addChat(msg, "user");
-  const res = await fetch("/api/chat", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ message: msg, state })
-  });
-  const data = await res.json();
-  if (data.state) {
-    state = data.state;
-    const realN = Object.values(state.meta || {}).filter(m => !m.estimated).length;
-    const estN = Object.values(state.meta || {}).filter(m => m.estimated).length;
-    setProcess([
-      `✅ <b>Chat Action:</b> "${state.params.name}"`,
-      `✅ <b>Type:</b> ${TYPE_LABELS[state.object_type] || state.object_type}`,
-      `✅ <b>Params:</b> ${realN} Real + ${estN} Estimated* (${schema.length} total)`
-    ]);
-    renderParams();
+  try {
+    const res = await fetch("/api/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message: msg, state })
+    });
+    const data = await res.json();
+    if (data.system) {
+      currentSystem = data.system;
+      activeTab = "system";
+    }
+    if (data.state) {
+      state = data.state;
+      autoPickDisplayUnits(state);
+      renderMain();
+    }
+    addChat(data.reply || "Done.", "bot");
+  } catch (err) {
+    addChat(`Error: ${err.message}`, "bot");
   }
-  addChat(data.reply, "bot");
 }
 
 document.getElementById("btnSendChat").addEventListener("click", sendChat);
 document.getElementById("chatInput").addEventListener("keydown", e => {
-  if (e.key === "Enter" && !e.shiftKey) {
-    e.preventDefault();
-    sendChat();
-  }
+  if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendChat(); }
 });
 
 document.getElementById("btnOpenFiles").addEventListener("click", async () => {
@@ -895,8 +1696,10 @@ document.getElementById("btnOpenFiles").addEventListener("click", async () => {
         const ld = await lr.json();
         if (ld.state) {
           state = ld.state;
+          autoPickDisplayUnits(state);
+          if (ld.system) currentSystem = ld.system;
           document.getElementById("summaryBox").textContent = state.summary || "";
-          renderParams();
+          renderMain();
           document.getElementById("filesModal").classList.remove("open");
           addChat(`Loaded ${folder}: ${fn}`, "bot");
         }
@@ -916,14 +1719,15 @@ document.getElementById("btnRunParse").addEventListener("click", async () => {
   const res = await fetch("/api/parse", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ text, object_type: state.object_type })
+    body: JSON.stringify({ text, object_type: state.object_type, params: state.params, meta: state.meta, merge: true })
   });
   const data = await res.json();
   if (data.state) {
     state = data.state;
-    renderParams();
+    autoPickDisplayUnits(state);
+    renderMain();
     document.getElementById("pasteModal").classList.remove("open");
-    addChat(`Parsed ${data.parsed_count} parameter(s) from pasted text.`, "bot");
+    addChat(`Parsed ${data.parsed_count} parameter(s) with top USER priority.`, "bot");
   }
 });
 
@@ -943,20 +1747,30 @@ async function saveUbox(mode) {
     addChat(`Saved ${mode}: ${data.filename}`, "bot");
   } else {
     toast.className = "toast err";
-    toast.textContent = data.error || "Save failed.";
+    toast.textContent = (data.error || "Save failed.") + " Use Download Object/Sim button below.";
   }
 }
 
 document.getElementById("btnSaveObject").addEventListener("click", () => saveUbox("object"));
 document.getElementById("btnSaveSim").addEventListener("click", () => saveUbox("simulation"));
+document.getElementById("btnDownloadObject").addEventListener("click", () => {
+  const fn = document.getElementById("saveFilename").value.trim() || state.params.name || "object";
+  triggerDownload("/api/download", { mode: "object", filename: fn, object_type: state.object_type, params: state.params }, `${fn}.ubox`);
+});
+document.getElementById("btnDownloadSim").addEventListener("click", () => {
+  const fn = document.getElementById("saveFilename").value.trim() || state.params.name || "simulation";
+  triggerDownload("/api/download", { mode: "simulation", filename: fn, object_type: state.object_type, params: state.params }, `${fn}.ubox`);
+});
 
 (async function init() {
   const res = await fetch("/api/init");
   const data = await res.json();
   schema = data.schema;
+  hiddenByType = data.hidden_by_type || {};
   state = data.state;
+  autoPickDisplayUnits(state);
   updatePathStatus(data.paths);
-  renderParams();
+  renderMain();
 })();
 </script>
 </body>
