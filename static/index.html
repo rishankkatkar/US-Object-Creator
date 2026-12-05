@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Universe Sandbox — Object &amp; Simulation Studio</title>
+<style>
+  :root {
+    --bg: #070a12;
+    --bg-grad: radial-gradient(circle at 18% 12%, #131c33 0%, #070a12 58%);
+    --panel: rgba(17, 24, 39, 0.88);
+    --panel2: rgba(25, 34, 56, 0.92);
+    --card: rgba(20, 28, 46, 0.85);
+    --border: rgba(99, 126, 182, 0.22);
+    --border-strong: rgba(99, 126, 182, 0.42);
+    --text: #eef2ff;
+    --muted: #8e9ec0;
+    --accent: #4f8cff;
+    --accent-hover: #3a77eb;
+    --green: #34d399;
+    --amber: #fbbf24;
+    --red: #f87171;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg-grad);
+    color: var(--text);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  header {
+    background: var(--panel);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 22px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    justify-content: space-between;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 15px;
+    white-space: nowrap;
+  }
+  .brand-badge {
+    font-size: 10.5px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(79, 140, 255, 0.16);
+    border: 1px solid rgba(79, 140, 255, 0.35);
+    color: #9dc0ff;
+    font-weight: 600;
+  }
+  .search-wrap {
+    flex: 1;
+    max-width: 780px;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  input, select, textarea, button {
+    font-family: inherit;
+    font-size: 13px;
+  }
+  input[type="text"], select, textarea {
+    background: rgba(8, 12, 22, 0.9);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 12px;
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(79, 140, 255, 0.15);
+  }
+  button {
+    background: var(--panel2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 13px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+  button:hover { border-color: var(--border-strong); background: rgba(36, 48, 78, 0.95); }
+  button.primary {
+    background: linear-gradient(135deg, #4f8cff, #3b72e6);
+    border-color: transparent;
+    color: #fff;
+    box-shadow: 0 2px 10px rgba(79, 140, 255, 0.25);
+  }
+  button.primary:hover { filter: brightness(1.08); }
+  button.success {
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+    border-color: transparent;
+    color: #fff;
+  }
+  button.success:hover { filter: brightness(1.08); }
+
+  .workspace {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 370px;
+    min-height: 0;
+  }
+  .studio-pane {
+    padding: 18px 22px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  /* Hero preview card */
+  .hero-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .sphere-preview {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    background: radial-gradient(circle at 32% 30%, #7cb8ff, #1f4b99 65%, #091326 100%);
+    box-shadow: 0 0 24px rgba(79, 140, 255, 0.35), inset -10px -10px 18px rgba(0,0,0,0.6);
+    position: relative;
+  }
+  .hero-info { flex: 1; min-width: 0; }
+  .hero-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+  }
+  .hero-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0;
+  }
+  .type-pill {
+    font-size: 12px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgba(79, 140, 255, 0.14);
+    border: 1px solid rgba(79, 140, 255, 0.32);
+    color: #b7d2ff;
+    font-weight: 600;
+  }
+  .hero-summary {
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.45;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .hero-stats {
+    display: flex;
+    gap: 14px;
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .hero-stats b { color: var(--text); }
+
+  /* Tabs & actions */
+  .tabs-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+    flex-wrap: wrap;
+  }
+  .tabs {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--muted);
+    padding: 7px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .tab-btn:hover { color: var(--text); background: rgba(255,255,255,0.04); }
+  .tab-btn.active {
+    background: var(--panel2);
+    border-color: var(--border-strong);
+    color: var(--text);
+  }
+  .tab-actions { display: flex; gap: 8px; }
+
+  /* 2-column clean parameter grid */
+  .param-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+    gap: 12px;
+  }
+  .p-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 11px 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .p-card:hover { border-color: var(--border-strong); }
+  .p-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .p-label {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .star-badge {
+    color: var(--amber);
+    font-weight: 800;
+    font-size: 14px;
+    cursor: help;
+  }
+  .src-pill {
+    font-size: 10.5px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+  .src-real { background: rgba(52, 211, 153, 0.14); color: var(--green); }
+  .src-est { background: rgba(251, 191, 36, 0.14); color: var(--amber); }
+  .p-controls {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+  .p-controls input { flex: 1; min-width: 0; }
+  .p-controls select { width: 92px; padding: 8px 6px; }
+
+  /* Quick examples strip */
+  .quick-strip {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+    color: var(--muted);
+    flex-wrap: wrap;
+  }
+  .chip {
+    font-size: 11.5px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .chip:hover { color: var(--text); border-color: var(--border-strong); }
+
+  /* Right dock: Chat + Save */
+  .right-dock {
+    background: var(--panel);
+    border-left: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .dock-header {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    font-weight: 700;
+    font-size: 13px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .chat-log {
+    flex: 1;
+    overflow-y: auto;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .msg {
+    padding: 9px 12px;
+    border-radius: 10px;
+    font-size: 12.5px;
+    line-height: 1.45;
+    white-space: pre-wrap;
+    max-width: 92%;
+  }
+  .msg.user {
+    align-self: flex-end;
+    background: var(--accent);
+    color: #fff;
+  }
+  .msg.bot {
+    align-self: flex-start;
+    background: var(--panel2);
+    border: 1px solid var(--border);
+  }
+  .chat-input-bar {
+    padding: 10px 12px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    gap: 6px;
+  }
+  .chat-input-bar input { flex: 1; }
+
+  .save-dock {
+    padding: 14px 16px;
+    background: var(--panel2);
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .path-status {
+    font-size: 11.5px;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+  .ok-dot { color: var(--green); }
+  .err-dot { color: var(--red); }
+  .save-btns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .toast {
+    font-size: 12px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    display: none;
+    word-break: break-all;
+  }
+  .toast.ok { display: block; background: rgba(52, 211, 153, 0.14); border: 1px solid var(--green); color: #bbf7d0; }
+  .toast.err { display: block; background: rgba(248, 113, 113, 0.14); border: 1px solid var(--red); color: #fecaca; }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.72);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 50;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: #121a2d;
+    border: 1px solid var(--border-strong);
+    border-radius: 12px;
+    width: min(600px, 92vw);
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .modal textarea { width: 100%; height: 190px; resize: vertical; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <span>🪐 Universe Sandbox Studio</span>
+    <span class="brand-badge">Free • Auto-Research</span>
+  </div>
+  <div class="search-wrap">
+    <input type="text" id="searchName" placeholder="Object name OR paste https://... link (e.g. Kepler-22b, Sagittarius A*, Wikipedia URL)..." style="flex:1;" />
+    <button class="primary" id="btnResearch">🔍 Research / Fetch Link</button>
+    <button id="btnOpenFiles">📂 Load File</button>
+    <button id="btnOpenPaste">📋 Paste Info</button>
+  </div>
+</header>
+
+<div class="workspace">
+  <div class="studio-pane">
+    <div class="quick-strip">
+      <span>Try:</span>
+      <span class="chip" data-q="Kepler-22b">Kepler-22b</span>
+      <span class="chip" data-q="TRAPPIST-1e">TRAPPIST-1e</span>
+      <span class="chip" data-q="Betelgeuse">Betelgeuse</span>
+      <span class="chip" data-q="Crab Pulsar">Crab Pulsar</span>
+      <span class="chip" data-q="Sagittarius A*">Sagittarius A*</span>
+      <span class="chip" data-q="Ceres">Ceres</span>
+    </div>
+
+    <div id="processBar" style="display:none;background:rgba(79,140,255,0.1);border:1px solid rgba(79,140,255,0.35);border-radius:10px;padding:9px 14px;font-size:12px;line-height:1.5;color:#cfe0ff;"></div>
+
+    <div class="hero-card">
+      <div class="sphere-preview" id="spherePreview"></div>
+      <div class="hero-info">
+        <div class="hero-top">
+          <h2 class="hero-title" id="heroTitle">New Planet</h2>
+          <span class="type-pill" id="detectedBadge">Auto-detected: Planet</span>
+          <select id="objectType" title="Optional: override auto-detected type" style="font-size:11.5px;padding:3px 8px;">
+            <option value="planet">Planet (Rocky)</option>
+            <option value="gas_giant">Gas / Ice Giant</option>
+            <option value="star">Star</option>
+            <option value="pulsar">Neutron Star / Pulsar</option>
+            <option value="magnetar">Magnetar</option>
+            <option value="moon">Moon</option>
+            <option value="sso">Dwarf Planet / Asteroid</option>
+            <option value="comet">Comet</option>
+            <option value="blackhole">Black Hole</option>
+            <option value="hso">Spacecraft (Prefab)</option>
+          </select>
+        </div>
+        <div class="hero-summary" id="summaryBox">Search an object above or chat on the right to auto-populate real NASA/Wikipedia parameters. Missing fields are estimated and marked with *.</div>
+        <div class="hero-stats" id="heroStats"></div>
+      </div>
+    </div>
+
+    <div class="tabs-bar">
+      <div class="tabs" id="tabsContainer"></div>
+      <div class="tab-actions">
+        <button id="btnRecalc">⚡ Recalculate</button>
+        <button class="primary" id="btnCopyTable">📄 Copy Entire Object</button>
+      </div>
+    </div>
+
+    <div class="param-grid" id="paramsContainer"></div>
+  </div>
+
+  <div class="right-dock">
+    <div class="dock-header">
+      <span>💬 Smart Assistant</span>
+      <span style="font-size:11px;color:var(--muted);font-weight:400;">Natural Hinglish / English</span>
+    </div>
+    <div class="chat-log" id="chatLog">
+      <div class="msg bot">Hi! Mujhe bas object ka naam batao (e.g. <b>Kepler-22b ye planet banao</b>, <b>Crab Pulsar bana do</b>) ya parameters edit karo (e.g. <b>mass 3 earths karo</b>).</div>
+    </div>
+    <div class="chat-input-bar">
+      <textarea id="chatInput" rows="2" placeholder="Chat, paste data, or paste https://... link (Enter to send, Shift+Enter for new line)..." style="flex:1;resize:none;"></textarea>
+      <button class="primary" id="btnSendChat">Send</button>
+    </div>
+
+    <div class="save-dock">
+      <div style="font-weight:700;font-size:13px;">🚀 Save to Universe Sandbox</div>
+      <div class="path-status" id="pathStatus">Checking E:\Universe Sandbox\UserData...</div>
+      <div style="display:flex;gap:6px;align-items:center;">
+        <input type="text" id="saveFilename" style="flex:1;" placeholder="Filename" />
+        <span style="font-size:12px;color:var(--muted);">.ubox</span>
+      </div>
+      <div class="save-btns">
+        <button class="success" id="btnSaveObject">💾 Save Object</button>
+        <button class="primary" id="btnSaveSim">🌌 Save Simulation</button>
+      </div>
+      <div id="saveToast" class="toast"></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="filesModal">
+  <div class="modal" style="width:min(680px, 94vw);">
+    <div style="font-weight:700;font-size:15px;">📂 Load Existing Object or Simulation (.ubox)</div>
+    <div style="font-size:12px;color:var(--muted);">Select any file from <code>E:\Universe Sandbox\UserData\</code> to load its parameters (read-only; original file is never modified).</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;max-height:300px;overflow-y:auto;">
+      <div>
+        <div style="font-size:12px;font-weight:700;margin-bottom:6px;color:var(--green);">Objects\</div>
+        <div id="objectsFileList" style="display:flex;flex-direction:column;gap:5px;"></div>
+      </div>
+      <div>
+        <div style="font-size:12px;font-weight:700;margin-bottom:6px;color:var(--accent);">Simulations\</div>
+        <div id="simsFileList" style="display:flex;flex-direction:column;gap:5px;"></div>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:flex-end;">
+      <button id="btnCloseFiles">Close</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="pasteModal">
+  <div class="modal">
+    <div style="font-weight:700;font-size:15px;">📋 Paste Raw Object Information</div>
+    <div style="font-size:12px;color:var(--muted);">Paste Wikipedia/NASA text or lines like <code>Mass: 2.4 Earths</code>, <code>Radius: 1.8 Earths</code>, <code>Temperature: 280 K</code>.</div>
+    <textarea id="pasteText" placeholder="Paste text here..."></textarea>
+    <div style="display:flex;justify-content:flex-end;gap:8px;">
+      <button id="btnClosePaste">Cancel</button>
+      <button class="primary" id="btnRunParse">Parse &amp; Fill</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const UNIT_FACTORS = {
+  mass_kg: { "kg": 1, "Moons": 7.342e22, "Earths": 5.9722e24, "Jupiters": 1.89813e27, "Suns": 1.98847e30 },
+  atmosphere_mass_kg: { "kg": 1, "Mars Atm": 2.5e16, "Earth Atm": 5.148e18, "Earths": 5.9722e24 },
+  radius_m: { "m": 1, "km": 1000, "Earths": 6.371e6, "Jupiters": 6.9911e7, "Suns": 6.957e8, "AU": 1.495978707e11 },
+  calculated_radius_m: { "m": 1, "km": 1000, "Earths": 6.371e6, "Suns": 6.957e8 },
+  magnetosphere_size_m: { "m": 1, "km": 1000, "Earths": 6.371e6 },
+  sea_level_m: { "m": 1, "km": 1000 },
+  volume_m3: { "m³": 1, "km³": 1e9 },
+  atmosphere_scale_height_m: { "m": 1, "km": 1000 },
+  semi_major_axis_m: { "m": 1, "km": 1000, "AU": 1.495978707e11 },
+  pericenter_m: { "m": 1, "km": 1000, "AU": 1.495978707e11 },
+  apocenter_m: { "m": 1, "km": 1000, "AU": 1.495978707e11 },
+  pos_x_m: { "m": 1, "km": 1000, "AU": 1.495978707e11 },
+  pos_y_m: { "m": 1, "km": 1000, "AU": 1.495978707e11 },
+  pos_z_m: { "m": 1, "km": 1000, "AU": 1.495978707e11 },
+  orbital_velocity_m_s: { "m/s": 1, "km/s": 1000 },
+  vel_x_m_s: { "m/s": 1, "km/s": 1000 },
+  vel_y_m_s: { "m/s": 1, "km/s": 1000 },
+  vel_z_m_s: { "m/s": 1, "km/s": 1000 },
+  escape_velocity_m_s: { "m/s": 1, "km/s": 1000 },
+  surface_gravity_m_s2: { "m/s²": 1, "g": 9.80665 },
+  surface_pressure_pa: { "Pa": 1, "mbar": 100, "kPa": 1000, "bar": 1e5, "atm": 101325 },
+  magnetic_field_gauss: { "Gauss": 1, "Tesla": 10000 },
+  density_kg_m3: { "kg/m³": 1, "g/cm³": 1000 },
+  luminosity_w: { "W": 1, "L☉": 3.828e26 },
+  rotation_period_hours: { "hours": 1, "seconds": 1/3600, "days": 24 },
+  orbital_period_days: { "days": 1, "hours": 1/24, "years": 365.25 },
+  age_years: { "years": 1, "Myr": 1e6, "Gyr": 1e9 },
+};
+
+const TYPE_LABELS = {
+  planet: "Planet (Rocky)",
+  gas_giant: "Gas / Ice Giant",
+  star: "Star",
+  pulsar: "Neutron Star / Pulsar",
+  magnetar: "Magnetar",
+  moon: "Moon",
+  sso: "Dwarf Planet / Asteroid",
+  comet: "Comet",
+  blackhole: "Black Hole",
+  hso: "Spacecraft",
+};
+
+const HIDDEN_BY_TYPE = {
+  blackhole: new Set(["albedo", "atmosphere_mass_kg", "surface_pressure_pa", "emissivity_ir", "atmosphere_layers", "luminosity_w", "comp_iron_pct", "comp_silicate_pct", "comp_water_pct", "comp_gas_pct", "use_water", "use_ice", "use_snow", "show_atmosphere", "show_clouds", "cloud_coverage", "cloud_opacity", "particle_jets"]),
+  star: new Set(["albedo", "atmosphere_mass_kg", "surface_pressure_pa", "atmosphere_layers", "use_water", "use_ice", "use_snow", "show_atmosphere", "show_clouds", "cloud_coverage", "cloud_opacity", "particle_jets"]),
+  pulsar: new Set(["albedo", "atmosphere_mass_kg", "surface_pressure_pa", "atmosphere_layers", "use_water", "use_ice", "use_snow", "show_atmosphere", "show_clouds", "cloud_coverage", "cloud_opacity"]),
+  magnetar: new Set(["albedo", "atmosphere_mass_kg", "surface_pressure_pa", "atmosphere_layers", "use_water", "use_ice", "use_snow", "show_atmosphere", "show_clouds", "cloud_coverage", "cloud_opacity"]),
+  moon: new Set(["luminosity_w", "atmosphere_mass_kg", "surface_pressure_pa", "atmosphere_layers", "particle_jets"]),
+  comet: new Set(["luminosity_w", "atmosphere_mass_kg", "surface_pressure_pa", "atmosphere_layers", "magnetic_field_gauss", "particle_jets"]),
+  hso: new Set(["luminosity_w", "atmosphere_mass_kg", "surface_pressure_pa", "atmosphere_layers", "magnetic_field_gauss", "comp_iron_pct", "comp_silicate_pct", "comp_water_pct", "comp_gas_pct", "particle_jets"]),
+  planet: new Set(["luminosity_w", "particle_jets"]),
+  gas_giant: new Set(["luminosity_w", "use_water", "use_ice", "use_snow", "particle_jets"]),
+  sso: new Set(["luminosity_w", "particle_jets"]),
+};
+
+const TABS = [
+  { id: "general", label: "General", groups: ["General"] },
+  { id: "orbit", label: "Orbit & Rotation", groups: ["Orbit & Rotation"] },
+  { id: "comp", label: "Composition", groups: ["Composition"] },
+  { id: "atmmag", label: "Atmosphere & Magnetic", groups: ["Atmosphere & Magnetic"] },
+  { id: "visuals", label: "Visuals & Surface", groups: ["Visuals & Surface"] },
+  { id: "sim", label: "Simulation Settings", groups: ["Simulation Settings"] },
+  { id: "all", label: "All Parameters", groups: ["General", "Orbit & Rotation", "Composition", "Atmosphere & Magnetic", "Visuals & Surface", "Simulation Settings"] },
+];
+
+let schema = [];
+let state = { object_type: "planet", params: {}, meta: {} };
+let selectedUnits = {};
+let activeTab = "general";
+
+function toDisplayVal(key, baseVal) {
+  if (key === "surface_temp_k") {
+    if (selectedUnits[key] === "°C") return (Number(baseVal) - 273.15).toFixed(2);
+    if (selectedUnits[key] === "°F") return ((Number(baseVal) - 273.15) * 9 / 5 + 32).toFixed(2);
+  }
+  const factors = UNIT_FACTORS[key];
+  const u = selectedUnits[key];
+  if (factors && u && factors[u]) {
+    const v = Number(baseVal) / factors[u];
+    return Math.abs(v) >= 1e5 || (Math.abs(v) > 0 && Math.abs(v) < 1e-3) ? v.toExponential(4) : Number(v.toPrecision(6));
+  }
+  if (typeof baseVal === "number") {
+    return Math.abs(baseVal) >= 1e6 || (Math.abs(baseVal) > 0 && Math.abs(baseVal) < 1e-3) ? baseVal.toExponential(4) : Number(baseVal.toPrecision(6));
+  }
+  return baseVal ?? "";
+}
+
+function fromDisplayVal(key, dispVal) {
+  const num = Number(dispVal);
+  if (Number.isNaN(num)) return 0;
+  if (key === "surface_temp_k") {
+    if (selectedUnits[key] === "°C") return num + 273.15;
+    if (selectedUnits[key] === "°F") return (num - 32) * 5 / 9 + 273.15;
+  }
+  const factors = UNIT_FACTORS[key];
+  const u = selectedUnits[key];
+  if (factors && u && factors[u]) return num * factors[u];
+  return num;
+}
+
+function updateHero() {
+  const curType = state.object_type || "planet";
+  const p = state.params || {};
+  document.getElementById("heroTitle").textContent = p.name || "Custom Object";
+  document.getElementById("detectedBadge").textContent = `Auto-detected: ${TYPE_LABELS[curType] || curType}`;
+  document.getElementById("objectType").value = curType;
+  if (p.name) document.getElementById("saveFilename").value = p.name.replace(/[<>:"/\\|?*]+/g, "_");
+
+  const realCount = Object.values(state.meta || {}).filter(m => !m.estimated).length;
+  const estCount = Object.values(state.meta || {}).filter(m => m.estimated).length;
+  const mEarth = ((p.mass_kg || 0) / 5.9722e24);
+  const rEarth = ((p.radius_m || 0) / 6.371e6);
+  document.getElementById("heroStats").innerHTML = `
+    <span>Mass: <b>${mEarth >= 1000 ? ((p.mass_kg||0)/1.98847e30).toFixed(2)+' Suns' : mEarth.toPrecision(3)+' Earths'}</b></span>
+    <span>Radius: <b>${rEarth >= 20 ? ((p.radius_m||0)/6.957e8).toFixed(2)+' Suns' : rEarth.toPrecision(3)+' Earths'}</b></span>
+    <span>Temp: <b>${Math.round(p.surface_temp_k || 0)} K</b></span>
+    <span>Data: <b style="color:var(--green)">${realCount} Real</b> / <b style="color:var(--amber)">${estCount} Est*</b></span>
+  `;
+
+  const sph = document.getElementById("spherePreview");
+  const col = p.color_hex || "#4A90E2";
+  if (curType === "blackhole") {
+    sph.style.background = "#000";
+    sph.style.boxShadow = `0 0 22px 4px ${col}, inset 0 0 12px rgba(255,140,66,0.5)`;
+  } else if (curType === "star" || curType === "pulsar" || curType === "magnetar") {
+    sph.style.background = `radial-gradient(circle at 35% 35%, #fff, ${col} 65%, #3a1d00 100%)`;
+    sph.style.boxShadow = `0 0 32px ${col}`;
+  } else {
+    sph.style.background = `radial-gradient(circle at 30% 28%, ${col}, #0c1424 88%)`;
+    sph.style.boxShadow = (p.atmosphere_mass_kg || 0) > 1e14 ? `0 0 18px rgba(90,165,255,0.45), inset -10px -10px 18px rgba(0,0,0,0.6)` : `inset -10px -10px 18px rgba(0,0,0,0.65)`;
+  }
+}
+
+function renderTabs() {
+  const bar = document.getElementById("tabsContainer");
+  bar.innerHTML = "";
+  for (const t of TABS) {
+    const btn = document.createElement("button");
+    btn.className = `tab-btn ${activeTab === t.id ? "active" : ""}`;
+    btn.textContent = t.label;
+    btn.onclick = () => { activeTab = t.id; renderParams(); };
+    bar.appendChild(btn);
+  }
+}
+
+function renderParams() {
+  updateHero();
+  renderTabs();
+  const container = document.getElementById("paramsContainer");
+  container.innerHTML = "";
+  const tabObj = TABS.find(t => t.id === activeTab) || TABS[0];
+  const items = activeTab === "all" ? schema : schema.filter(p => tabObj.groups.includes(p.group));
+
+  for (const p of items) {
+    const m = state.meta[p.key] || { estimated: true, source: "Estimated*" };
+    if (!selectedUnits[p.key]) selectedUnits[p.key] = p.unit;
+
+    const card = document.createElement("div");
+    card.className = "p-card";
+
+    const starHtml = m.estimated ? `<span class="star-badge" title="Not real data — ${m.source}">*</span>` : "";
+    const pillClass = m.estimated ? "src-est" : "src-real";
+    const pillText = m.estimated ? m.source : `✓ ${m.source}`;
+
+    let inputHtml = "";
+    const ro = p.calculated ? "disabled style='opacity:0.75;cursor:not-allowed;'" : "";
+    if (p.type === "toggle") {
+      const checked = state.params[p.key] ? "checked" : "";
+      inputHtml = `<label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:12.5px;"><input type="checkbox" data-key="${p.key}" ${checked} style="width:16px;height:16px;accent-color:var(--accent);" /> ${state.params[p.key] ? "ON" : "OFF"}</label>`;
+    } else if (p.type === "color") {
+      inputHtml = `<input type="color" data-key="${p.key}" value="${state.params[p.key] || '#4A90E2'}" style="height:34px;padding:2px;background:var(--bg);border:1px solid var(--border);border-radius:8px;" />`;
+    } else if (p.type === "text") {
+      inputHtml = `<input type="text" data-key="${p.key}" value="${String(state.params[p.key] ?? '').replace(/"/g, '&quot;')}" />`;
+    } else {
+      inputHtml = `<input type="text" data-key="${p.key}" ${ro} value="${toDisplayVal(p.key, state.params[p.key] ?? 0)}" />`;
+    }
+
+    let unitHtml = p.type === "toggle" ? "" : `<span style="font-size:12px;color:var(--muted);padding:0 6px;">${p.unit}</span>`;
+    if (p.alts && p.alts.length > 0) {
+      const allUnits = [p.unit, ...p.alts];
+      unitHtml = `<select data-unit-key="${p.key}">` +
+        allUnits.map(u => `<option value="${u}" ${selectedUnits[p.key] === u ? "selected" : ""}>${u}</option>`).join("") +
+        `</select>`;
+    }
+
+    card.innerHTML = `
+      <div class="p-head">
+        <div class="p-label" title="${p.desc}">${p.label} ${starHtml}</div>
+        <span class="src-pill ${pillClass}">${pillText}</span>
+      </div>
+      <div class="p-controls">${inputHtml}${unitHtml}</div>
+    `;
+    container.appendChild(card);
+  }
+
+  container.querySelectorAll("input[data-key]").forEach(el => {
+    el.addEventListener("change", () => {
+      const k = el.dataset.key;
+      const p = schema.find(x => x.key === k);
+      if (p.type === "toggle") {
+        state.params[k] = el.checked;
+      } else {
+        state.params[k] = p.type === "number" ? fromDisplayVal(k, el.value) : el.value;
+      }
+      state.meta[k] = { estimated: false, source: "User Edited" };
+      renderParams();
+    });
+  });
+
+  container.querySelectorAll("select[data-unit-key]").forEach(sel => {
+    sel.addEventListener("change", () => {
+      selectedUnits[sel.dataset.unitKey] = sel.value;
+      renderParams();
+    });
+  });
+}
+
+function addChat(text, who) {
+  const log = document.getElementById("chatLog");
+  const div = document.createElement("div");
+  div.className = `msg ${who}`;
+  div.textContent = text;
+  log.appendChild(div);
+  log.scrollTop = log.scrollHeight;
+}
+
+function updatePathStatus(paths) {
+  const el = document.getElementById("pathStatus");
+  const objOk = paths.objects_exists ? `<span class="ok-dot">● Objects\\ ready</span>` : `<span class="err-dot">● Objects\\ missing</span>`;
+  const simOk = paths.simulations_exists ? `<span class="ok-dot">● Simulations\\ ready</span>` : `<span class="err-dot">● Simulations\\ missing</span>`;
+  el.innerHTML = `${objOk} &nbsp;|&nbsp; ${simOk}<br><span style="font-size:10.5px;">${paths.userdata_dir}</span>`;
+}
+
+function setProcess(steps) {
+  const bar = document.getElementById("processBar");
+  bar.style.display = "block";
+  bar.innerHTML = steps.join(" &nbsp;→&nbsp; ");
+}
+
+async function doResearch(name) {
+  if (!name) return;
+  document.getElementById("searchName").value = name;
+  const btn = document.getElementById("btnResearch");
+  btn.textContent = "⏳ Researching...";
+  btn.disabled = true;
+  setProcess([
+    `<b>1.</b> Searching "${name}"`,
+    `<b>2.</b> Querying Catalog / NASA / JPL / Wikipedia...`,
+    `<b>3.</b> Detecting object type...`
+  ]);
+  try {
+    const res = await fetch("/api/research", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name })
+    });
+    const data = await res.json();
+    if (data.state) {
+      state = data.state;
+      const realN = Object.values(state.meta || {}).filter(m => !m.estimated).length;
+      const estN = Object.values(state.meta || {}).filter(m => m.estimated).length;
+      setProcess([
+        `✅ <b>1.</b> Found "${state.params.name}"`,
+        `✅ <b>2.</b> Auto-detected: <b>${TYPE_LABELS[state.object_type] || state.object_type}</b>`,
+        `✅ <b>3.</b> Populated <b>${realN} Real</b> + <b>${estN} Estimated*</b> (${schema.length} total parameters)`
+      ]);
+      document.getElementById("summaryBox").textContent = state.summary || "Loaded parameters. Fields marked with * are estimated.";
+      renderParams();
+      addChat(`Loaded "${state.params.name}" (${state.object_type}) — ${realN} real, ${estN} estimated*.`, "bot");
+    }
+  } finally {
+    btn.textContent = "🔍 Research / Fetch Link";
+    btn.disabled = false;
+  }
+}
+
+document.getElementById("btnResearch").addEventListener("click", () => doResearch(document.getElementById("searchName").value.trim()));
+document.querySelectorAll(".chip[data-q]").forEach(c => c.addEventListener("click", () => doResearch(c.dataset.q)));
+document.getElementById("searchName").addEventListener("keydown", e => { if (e.key === "Enter") document.getElementById("btnResearch").click(); });
+
+document.getElementById("objectType").addEventListener("change", async (e) => {
+  const res = await fetch("/api/switch-type", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ object_type: e.target.value, params: state.params, meta: state.meta })
+  });
+  const data = await res.json();
+  if (data.state) { state = data.state; renderParams(); }
+});
+
+document.getElementById("btnRecalc").addEventListener("click", async () => {
+  const res = await fetch("/api/switch-type", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ object_type: state.object_type, params: state.params, meta: state.meta })
+  });
+  const data = await res.json();
+  if (data.state) { state = data.state; renderParams(); }
+});
+
+document.getElementById("btnCopyTable").addEventListener("click", async () => {
+  const lines = [
+    `=== UNIVERSE SANDBOX OBJECT / SIMULATION ===`,
+    `Name: ${state.params.name || "Custom"}`,
+    `Object Type: ${TYPE_LABELS[state.object_type] || state.object_type}`,
+    `Description: ${state.params.description || ""}`,
+    `--- ALL PARAMETERS (* = Estimated / Not Real Data) ---`,
+  ];
+  for (const p of schema) {
+    const raw = state.params[p.key];
+    const val = p.type === "number" ? toDisplayVal(p.key, raw ?? 0) : (p.type === "toggle" ? (raw ? "ON" : "OFF") : (raw ?? ""));
+    const u = selectedUnits[p.key] || p.unit;
+    const unitStr = (u === "text" || u === "hex" || u === "bool") ? "" : ` ${u}`;
+    const tag = state.meta[p.key]?.estimated ? " * [ESTIMATED / NOT REAL]" : ` [REAL: ${state.meta[p.key]?.source || "User"}]`;
+    lines.push(`${p.label}: ${val}${unitStr}${tag}`);
+  }
+  await navigator.clipboard.writeText(lines.join("\n"));
+  const btn = document.getElementById("btnCopyTable");
+  btn.textContent = "✅ Copied All!";
+  setTimeout(() => btn.textContent = "📄 Copy Entire Object", 1800);
+});
+
+async function sendChat() {
+  const inp = document.getElementById("chatInput");
+  const msg = inp.value.trim();
+  if (!msg) return;
+  inp.value = "";
+  addChat(msg, "user");
+  const res = await fetch("/api/chat", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ message: msg, state })
+  });
+  const data = await res.json();
+  if (data.state) {
+    state = data.state;
+    const realN = Object.values(state.meta || {}).filter(m => !m.estimated).length;
+    const estN = Object.values(state.meta || {}).filter(m => m.estimated).length;
+    setProcess([
+      `✅ <b>Chat Action:</b> "${state.params.name}"`,
+      `✅ <b>Type:</b> ${TYPE_LABELS[state.object_type] || state.object_type}`,
+      `✅ <b>Params:</b> ${realN} Real + ${estN} Estimated* (${schema.length} total)`
+    ]);
+    renderParams();
+  }
+  addChat(data.reply, "bot");
+}
+
+document.getElementById("btnSendChat").addEventListener("click", sendChat);
+document.getElementById("chatInput").addEventListener("keydown", e => {
+  if (e.key === "Enter" && !e.shiftKey) {
+    e.preventDefault();
+    sendChat();
+  }
+});
+
+document.getElementById("btnOpenFiles").addEventListener("click", async () => {
+  document.getElementById("filesModal").classList.add("open");
+  const res = await fetch("/api/list-files");
+  const data = await res.json();
+  const renderList = (elId, files, folder) => {
+    const el = document.getElementById(elId);
+    el.innerHTML = files.length ? "" : `<span style="font-size:12px;color:var(--muted);">No .ubox files found</span>`;
+    for (const fn of files) {
+      const b = document.createElement("button");
+      b.style.textAlign = "left";
+      b.style.fontSize = "12px";
+      b.textContent = fn;
+      b.onclick = async () => {
+        const lr = await fetch("/api/load-file", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ folder, filename: fn })
+        });
+        const ld = await lr.json();
+        if (ld.state) {
+          state = ld.state;
+          document.getElementById("summaryBox").textContent = state.summary || "";
+          renderParams();
+          document.getElementById("filesModal").classList.remove("open");
+          addChat(`Loaded ${folder}: ${fn}`, "bot");
+        }
+      };
+      el.appendChild(b);
+    }
+  };
+  renderList("objectsFileList", data.objects || [], "objects");
+  renderList("simsFileList", data.simulations || [], "simulations");
+});
+document.getElementById("btnCloseFiles").addEventListener("click", () => document.getElementById("filesModal").classList.remove("open"));
+
+document.getElementById("btnOpenPaste").addEventListener("click", () => document.getElementById("pasteModal").classList.add("open"));
+document.getElementById("btnClosePaste").addEventListener("click", () => document.getElementById("pasteModal").classList.remove("open"));
+document.getElementById("btnRunParse").addEventListener("click", async () => {
+  const text = document.getElementById("pasteText").value;
+  const res = await fetch("/api/parse", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ text, object_type: state.object_type })
+  });
+  const data = await res.json();
+  if (data.state) {
+    state = data.state;
+    renderParams();
+    document.getElementById("pasteModal").classList.remove("open");
+    addChat(`Parsed ${data.parsed_count} parameter(s) from pasted text.`, "bot");
+  }
+});
+
+async function saveUbox(mode) {
+  const toast = document.getElementById("saveToast");
+  toast.className = "toast";
+  const filename = document.getElementById("saveFilename").value.trim() || state.params.name;
+  const res = await fetch("/api/save", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ mode, filename, object_type: state.object_type, params: state.params })
+  });
+  const data = await res.json();
+  if (data.ok) {
+    toast.className = "toast ok";
+    toast.textContent = `Saved! ${data.path}`;
+    addChat(`Saved ${mode}: ${data.filename}`, "bot");
+  } else {
+    toast.className = "toast err";
+    toast.textContent = data.error || "Save failed.";
+  }
+}
+
+document.getElementById("btnSaveObject").addEventListener("click", () => saveUbox("object"));
+document.getElementById("btnSaveSim").addEventListener("click", () => saveUbox("simulation"));
+
+(async function init() {
+  const res = await fetch("/api/init");
+  const data = await res.json();
+  schema = data.schema;
+  state = data.state;
+  updatePathStatus(data.paths);
+  renderParams();
+})();
+</script>
+</body>
+</html>

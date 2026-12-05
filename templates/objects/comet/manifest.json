@@ -1,0 +1,73 @@
+{
+"Header":{
+"BuildRevision":47557,
+"BuildName":"Universe Sandbox Update 36.1",
+"LastModifiedUTC":"2026-12-05 11:42:06",
+"EntryPoints":[
+"ZnWTgzOC9E-J0fY4hHNYgw"],
+"EntryPoint":"ZnWTgzOC9E-J0fY4hHNYgw"
+},
+"Entries":[
+{
+"Name":"1P/Halley",
+"AssetType":"JSON",
+"BaseType":"Object",
+"TypeName":"body.json",
+"BuildRevision":47557,
+"LastModifiedUTC":"2026-12-05 11:42:06",
+"Path":"object-1P_Halley.json",
+"ID":"ZnWTgzOC9E-J0fY4hHNYgw",
+"Dependencies":[
+{
+"$v":"wSO0qw2U40OKuoowDKwQVg"
+},{
+"$v":"Plcmb5iTSEKqaRKrObh5pw"
+},{
+"$v":"tbi5VheiQUy1D7diTqmqHA"
+},{
+"$v":"rWJR7-zLQEOh_vHbVxqEFg"
+}]
+},{
+"AssetType":"Thumbnail",
+"TypeName":"thumbnail.png",
+"BuildRevision":47557,
+"LastModifiedUTC":"2026-12-05 11:42:06",
+"Path":"object-1P_Halley.png",
+"ID":"wSO0qw2U40OKuoowDKwQVg",
+"Dependencies":[
+]
+},{
+"Name":"object-1P_Halley-surface",
+"AssetType":"JSON",
+"BaseType":"SurfaceData",
+"TypeName":"surface.json",
+"BuildRevision":47557,
+"LastModifiedUTC":"2026-12-05 11:42:06",
+"Path":"object-1P_Halley-surface.json",
+"ID":"Plcmb5iTSEKqaRKrObh5pw",
+"Dependencies":[
+]
+},{
+"Name":"object-1P_Halley-data",
+"AssetType":"Texture",
+"BaseType":"SurfaceData",
+"TypeName":"data.surface",
+"BuildRevision":47557,
+"LastModifiedUTC":"2026-12-05 11:42:06",
+"Path":"object-1P_Halley-data.surface",
+"ID":"tbi5VheiQUy1D7diTqmqHA",
+"Dependencies":[
+]
+},{
+"Name":"object-1P_Halley-Water",
+"AssetType":"Texture",
+"BaseType":"SurfaceData",
+"TypeName":"Water.surface",
+"BuildRevision":47557,
+"LastModifiedUTC":"2026-12-05 11:42:06",
+"Path":"object-1P_Halley-Water.surface",
+"ID":"rWJR7-zLQEOh_vHbVxqEFg",
+"Dependencies":[
+]
+}]
+}

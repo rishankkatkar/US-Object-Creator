@@ -1,0 +1,60 @@
+{
+"Header":{
+"BuildRevision":47557,
+"BuildName":"Universe Sandbox Update 36.1",
+"LastModifiedUTC":"2026-12-05 11:41:08",
+"EntryPoints":[
+"6zedWbnRfECrMa2HYrs3pg"],
+"EntryPoint":"6zedWbnRfECrMa2HYrs3pg"
+},
+"Entries":[
+{
+"Name":"Moon",
+"AssetType":"JSON",
+"BaseType":"Object",
+"TypeName":"body.json",
+"BuildRevision":47557,
+"LastModifiedUTC":"2026-12-05 11:41:08",
+"Path":"object-Moon.json",
+"ID":"6zedWbnRfECrMa2HYrs3pg",
+"Dependencies":[
+{
+"$v":"9Pfn3dYcTkChTXBQIITUnw"
+},{
+"$v":"53-GdiXCd0CBAJgCkHmqjg"
+},{
+"$v":"lcXPN18lrECnYkwEQCIGSw"
+}]
+},{
+"AssetType":"Thumbnail",
+"TypeName":"thumbnail.png",
+"BuildRevision":47557,
+"LastModifiedUTC":"2026-12-05 11:41:08",
+"Path":"object-Moon.png",
+"ID":"9Pfn3dYcTkChTXBQIITUnw",
+"Dependencies":[
+]
+},{
+"Name":"object-Moon-surface",
+"AssetType":"JSON",
+"BaseType":"SurfaceData",
+"TypeName":"surface.json",
+"BuildRevision":47557,
+"LastModifiedUTC":"2026-12-05 11:41:08",
+"Path":"object-Moon-surface.json",
+"ID":"53-GdiXCd0CBAJgCkHmqjg",
+"Dependencies":[
+]
+},{
+"Name":"object-Moon-data",
+"AssetType":"Texture",
+"BaseType":"SurfaceData",
+"TypeName":"data.surface",
+"BuildRevision":47557,
+"LastModifiedUTC":"2026-12-05 11:41:08",
+"Path":"object-Moon-data.surface",
+"ID":"lcXPN18lrECnYkwEQCIGSw",
+"Dependencies":[
+]
+}]
+}

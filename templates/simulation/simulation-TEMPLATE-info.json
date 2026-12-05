@@ -1,0 +1,29 @@
+{
+"Header":{
+"BaseType":"WorkshopItem",
+"AssetType":"JSON",
+"TypeName":"info.json",
+"BuildRevision":"47557",
+"LastModifiedUTC":"2026-12-05 11:27:54"
+},
+"Name":"sun test",
+"Description":"",
+"Metadata":"oQCmHH5C00erQ-zo0I6AFw",
+"IconPath":"",
+"ContentPath":"",
+"ChangeNote":"",
+"PublishedFileId":"0",
+"CreatorSteamId":"0",
+"PackageURL":"",
+"ImageURL":"",
+"InstalledSizeOnDisk":"0",
+"InstalledTimestamp":"/Date(-62135596800000+0530)/",
+"IsOwned":"True",
+"Flags":"None",
+"Visibility":"k_ERemoteStoragePublishedFileVisibilityPublic",
+"Tags":[
+{
+"$v":"Simulations"
+}],
+"TimeUpdated":"1796470074"
+}

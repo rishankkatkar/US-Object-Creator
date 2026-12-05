@@ -1,0 +1,60 @@
+{
+"Header":{
+"BuildRevision":47557,
+"BuildName":"Universe Sandbox Update 36.1",
+"LastModifiedUTC":"2026-12-05 11:42:31",
+"EntryPoints":[
+"hU4Tzd3e5EmXAzEpYyXHag"],
+"EntryPoint":"hU4Tzd3e5EmXAzEpYyXHag"
+},
+"Entries":[
+{
+"Name":"Hubble Space Telescope",
+"AssetType":"JSON",
+"BaseType":"Object",
+"TypeName":"body.json",
+"BuildRevision":47557,
+"LastModifiedUTC":"2026-12-05 11:42:31",
+"Path":"object-Hubble Space Telescope.json",
+"ID":"hU4Tzd3e5EmXAzEpYyXHag",
+"Dependencies":[
+{
+"$v":"BQLywa0vvkGY7EuUa8ofSQ"
+},{
+"$v":"EQDJttFjQ06HLvuFpKqi_A"
+},{
+"$v":"QG8FIUigrEeF06ZyQ2gGtQ"
+}]
+},{
+"AssetType":"Thumbnail",
+"TypeName":"thumbnail.png",
+"BuildRevision":47557,
+"LastModifiedUTC":"2026-12-05 11:42:31",
+"Path":"object-Hubble Space Telescope.png",
+"ID":"BQLywa0vvkGY7EuUa8ofSQ",
+"Dependencies":[
+]
+},{
+"Name":"object-Hubble Space Telescope-surface",
+"AssetType":"JSON",
+"BaseType":"SurfaceData",
+"TypeName":"surface.json",
+"BuildRevision":47557,
+"LastModifiedUTC":"2026-12-05 11:42:31",
+"Path":"object-Hubble Space Telescope-surface.json",
+"ID":"EQDJttFjQ06HLvuFpKqi_A",
+"Dependencies":[
+]
+},{
+"Name":"object-Hubble Space Telescope-data",
+"AssetType":"Texture",
+"BaseType":"SurfaceData",
+"TypeName":"data.surface",
+"BuildRevision":47557,
+"LastModifiedUTC":"2026-12-05 11:42:31",
+"Path":"object-Hubble Space Telescope-data.surface",
+"ID":"QG8FIUigrEeF06ZyQ2gGtQ",
+"Dependencies":[
+]
+}]
+}

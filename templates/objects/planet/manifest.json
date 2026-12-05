@@ -1,0 +1,112 @@
+{
+"Header":{
+"BuildRevision":47557,
+"BuildName":"Universe Sandbox Update 36.1",
+"LastModifiedUTC":"2026-12-05 11:40:23",
+"EntryPoints":[
+"JXcnLXwyqU-J6tH2g0e8HQ"],
+"EntryPoint":"JXcnLXwyqU-J6tH2g0e8HQ"
+},
+"Entries":[
+{
+"Name":"Earth",
+"AssetType":"JSON",
+"BaseType":"Object",
+"TypeName":"body.json",
+"BuildRevision":47557,
+"LastModifiedUTC":"2026-12-05 11:40:23",
+"Path":"object-Earth.json",
+"ID":"JXcnLXwyqU-J6tH2g0e8HQ",
+"Dependencies":[
+{
+"$v":"6_VelIfgBkm4GhVh84HzFg"
+},{
+"$v":"nVt236i96U255litX31K_g"
+},{
+"$v":"gRtNHPe_bkSePMvrOCyQHQ"
+},{
+"$v":"Knot0Nsy-kG6RHzvh67_Dw"
+},{
+"$v":"JSL1gNk3f0-oNq3c0tq3YA"
+},{
+"$v":"IK-m4RWLpEuaq960gq3Gcw"
+},{
+"$v":"KlabyNPSM06LpNM78jTdmw"
+}]
+},{
+"AssetType":"Thumbnail",
+"TypeName":"thumbnail.png",
+"BuildRevision":47557,
+"LastModifiedUTC":"2026-12-05 11:40:23",
+"Path":"object-Earth.png",
+"ID":"6_VelIfgBkm4GhVh84HzFg",
+"Dependencies":[
+]
+},{
+"Name":"object-Earth-surface",
+"AssetType":"JSON",
+"BaseType":"SurfaceData",
+"TypeName":"surface.json",
+"BuildRevision":47557,
+"LastModifiedUTC":"2026-12-05 11:40:23",
+"Path":"object-Earth-surface.json",
+"ID":"nVt236i96U255litX31K_g",
+"Dependencies":[
+]
+},{
+"Name":"object-Earth-data",
+"AssetType":"Texture",
+"BaseType":"SurfaceData",
+"TypeName":"data.surface",
+"BuildRevision":47557,
+"LastModifiedUTC":"2026-12-05 11:40:24",
+"Path":"object-Earth-data.surface",
+"ID":"gRtNHPe_bkSePMvrOCyQHQ",
+"Dependencies":[
+]
+},{
+"Name":"object-Earth-Water",
+"AssetType":"Texture",
+"BaseType":"SurfaceData",
+"TypeName":"Water.surface",
+"BuildRevision":47557,
+"LastModifiedUTC":"2026-12-05 11:40:24",
+"Path":"object-Earth-Water.surface",
+"ID":"Knot0Nsy-kG6RHzvh67_Dw",
+"Dependencies":[
+]
+},{
+"Name":"object-Earth-Nitrogen",
+"AssetType":"Texture",
+"BaseType":"SurfaceData",
+"TypeName":"Nitrogen.surface",
+"BuildRevision":47557,
+"LastModifiedUTC":"2026-12-05 11:40:24",
+"Path":"object-Earth-Nitrogen.surface",
+"ID":"JSL1gNk3f0-oNq3c0tq3YA",
+"Dependencies":[
+]
+},{
+"Name":"object-Earth-Oxygen",
+"AssetType":"Texture",
+"BaseType":"SurfaceData",
+"TypeName":"Oxygen.surface",
+"BuildRevision":47557,
+"LastModifiedUTC":"2026-12-05 11:40:24",
+"Path":"object-Earth-Oxygen.surface",
+"ID":"IK-m4RWLpEuaq960gq3Gcw",
+"Dependencies":[
+]
+},{
+"Name":"object-Earth-Argon",
+"AssetType":"Texture",
+"BaseType":"SurfaceData",
+"TypeName":"Argon.surface",
+"BuildRevision":47557,
+"LastModifiedUTC":"2026-12-05 11:40:25",
+"Path":"object-Earth-Argon.surface",
+"ID":"KlabyNPSM06LpNM78jTdmw",
+"Dependencies":[
+]
+}]
+}

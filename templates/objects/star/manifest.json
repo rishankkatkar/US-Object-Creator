@@ -1,0 +1,60 @@
+{
+"Header":{
+"BuildRevision":47557,
+"BuildName":"Universe Sandbox Update 36.1",
+"LastModifiedUTC":"2026-12-05 11:39:31",
+"EntryPoints":[
+"MHajON5RyUWi7P-g3GYC9Q"],
+"EntryPoint":"MHajON5RyUWi7P-g3GYC9Q"
+},
+"Entries":[
+{
+"Name":"Sun",
+"AssetType":"JSON",
+"BaseType":"Object",
+"TypeName":"body.json",
+"BuildRevision":47557,
+"LastModifiedUTC":"2026-12-05 11:39:31",
+"Path":"object-Sun.json",
+"ID":"MHajON5RyUWi7P-g3GYC9Q",
+"Dependencies":[
+{
+"$v":"ESE_9Zk-r0OsxYnr_4a-Ng"
+},{
+"$v":"Irv3w9-Gg0em1WHGE5qdCA"
+},{
+"$v":"RmmYLZQSD0G70K7z89MxKA"
+}]
+},{
+"AssetType":"Thumbnail",
+"TypeName":"thumbnail.png",
+"BuildRevision":47557,
+"LastModifiedUTC":"2026-12-05 11:39:31",
+"Path":"object-Sun.png",
+"ID":"ESE_9Zk-r0OsxYnr_4a-Ng",
+"Dependencies":[
+]
+},{
+"Name":"object-Sun-surface",
+"AssetType":"JSON",
+"BaseType":"SurfaceData",
+"TypeName":"surface.json",
+"BuildRevision":47557,
+"LastModifiedUTC":"2026-12-05 11:39:31",
+"Path":"object-Sun-surface.json",
+"ID":"Irv3w9-Gg0em1WHGE5qdCA",
+"Dependencies":[
+]
+},{
+"Name":"object-Sun-data",
+"AssetType":"Texture",
+"BaseType":"SurfaceData",
+"TypeName":"data.surface",
+"BuildRevision":47557,
+"LastModifiedUTC":"2026-12-05 11:39:31",
+"Path":"object-Sun-data.surface",
+"ID":"RmmYLZQSD0G70K7z89MxKA",
+"Dependencies":[
+]
+}]
+}

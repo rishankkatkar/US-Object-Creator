@@ -1,0 +1,23 @@
+{
+"Header":{
+"BaseType":"UIState",
+"AssetType":"JSON",
+"TypeName":"ui-state.json",
+"BuildRevision":"47557",
+"LastModifiedUTC":"2026-12-05 11:27:48"
+},
+"Selector":{
+},
+"DockPanelLeft":{
+"views":[
+],
+"containerSize":0,
+"scrollPos":0,
+"minimized":false
+},
+"Windows":{
+},
+"ActiveTool":{
+"$type":1
+}
+}

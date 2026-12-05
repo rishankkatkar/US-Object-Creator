@@ -1,0 +1,82 @@
+{
+"Header":{
+"BuildRevision":47557,
+"BuildName":"Universe Sandbox Update 36.1",
+"LastModifiedUTC":"2026-12-05 11:27:48",
+"EntryPoints":[
+"ibQmpJQuZ0-pF15PfST0tA"],
+"EntryPoint":"ibQmpJQuZ0-pF15PfST0tA"
+},
+"Entries":[
+{
+"Name":"sun test",
+"AssetType":"JSON",
+"BaseType":"Simulation",
+"TypeName":"simulation.json",
+"BuildRevision":47557,
+"LastModifiedUTC":"2026-12-05 11:27:49",
+"Path":"simulation-sun test.json",
+"ID":"ibQmpJQuZ0-pF15PfST0tA",
+"Dependencies":[
+{
+"$v":"UwIJsM1Qj06p0KqvhTloQQ"
+},{
+"$v":"oMNIQnLXvEO6vQdsTZ4XfQ"
+},{
+"$v":"tM5qg0Na_kGVw5bJfBvxKg"
+},{
+"$v":"PgDhJ65LfUi3b1xr94MO1Q"
+},{
+"$v":"DexsCTyKEEqQVAzVMW-3yA"
+}]
+},{
+"AssetType":"Thumbnail",
+"TypeName":"thumbnail.png",
+"BuildRevision":47557,
+"LastModifiedUTC":"2026-12-05 11:27:49",
+"Path":"simulation-sun test-thumbnail.png",
+"ID":"UwIJsM1Qj06p0KqvhTloQQ",
+"Dependencies":[
+]
+},{
+"AssetType":"Preview",
+"TypeName":"large.jpg",
+"BuildRevision":47557,
+"LastModifiedUTC":"2026-12-05 11:27:50",
+"Path":"simulation-sun test-large.jpg",
+"ID":"oMNIQnLXvEO6vQdsTZ4XfQ",
+"Dependencies":[
+]
+},{
+"AssetType":"Ubox",
+"BaseType":"SurfaceData",
+"TypeName":"surface.zip",
+"BuildRevision":47557,
+"LastModifiedUTC":"2026-12-05 11:27:54",
+"Path":"simulation-sun test-surface.zip",
+"ID":"tM5qg0Na_kGVw5bJfBvxKg",
+"Dependencies":[
+]
+},{
+"AssetType":"JSON",
+"BaseType":"UIState",
+"TypeName":"ui-state.json",
+"BuildRevision":47557,
+"LastModifiedUTC":"2026-12-05 11:27:54",
+"Path":"simulation-sun test-ui-state.json",
+"ID":"PgDhJ65LfUi3b1xr94MO1Q",
+"Dependencies":[
+]
+},{
+"Name":"simulation-sun test-info",
+"AssetType":"JSON",
+"BaseType":"WorkshopItem",
+"TypeName":"info.json",
+"BuildRevision":47557,
+"LastModifiedUTC":"2026-12-05 11:27:54",
+"Path":"simulation-sun test-info.json",
+"ID":"DexsCTyKEEqQVAzVMW-3yA",
+"Dependencies":[
+]
+}]
+}

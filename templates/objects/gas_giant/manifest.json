@@ -1,0 +1,60 @@
+{
+"Header":{
+"BuildRevision":47557,
+"BuildName":"Universe Sandbox Update 36.1",
+"LastModifiedUTC":"2026-12-05 11:40:42",
+"EntryPoints":[
+"q-FIkD8pIkKGCl5MpzlsYw"],
+"EntryPoint":"q-FIkD8pIkKGCl5MpzlsYw"
+},
+"Entries":[
+{
+"Name":"Jupiter",
+"AssetType":"JSON",
+"BaseType":"Object",
+"TypeName":"body.json",
+"BuildRevision":47557,
+"LastModifiedUTC":"2026-12-05 11:40:42",
+"Path":"object-Jupiter.json",
+"ID":"q-FIkD8pIkKGCl5MpzlsYw",
+"Dependencies":[
+{
+"$v":"6Vyav7xMoEuYoOAHDlW7wA"
+},{
+"$v":"YI9DhIMtz0-RXGwGGzaCJQ"
+},{
+"$v":"eytbuHBY1kmg83NilvRNBg"
+}]
+},{
+"AssetType":"Thumbnail",
+"TypeName":"thumbnail.png",
+"BuildRevision":47557,
+"LastModifiedUTC":"2026-12-05 11:40:42",
+"Path":"object-Jupiter.png",
+"ID":"6Vyav7xMoEuYoOAHDlW7wA",
+"Dependencies":[
+]
+},{
+"Name":"object-Jupiter-surface",
+"AssetType":"JSON",
+"BaseType":"SurfaceData",
+"TypeName":"surface.json",
+"BuildRevision":47557,
+"LastModifiedUTC":"2026-12-05 11:40:42",
+"Path":"object-Jupiter-surface.json",
+"ID":"YI9DhIMtz0-RXGwGGzaCJQ",
+"Dependencies":[
+]
+},{
+"Name":"object-Jupiter-data",
+"AssetType":"Texture",
+"BaseType":"SurfaceData",
+"TypeName":"data.surface",
+"BuildRevision":47557,
+"LastModifiedUTC":"2026-12-05 11:40:42",
+"Path":"object-Jupiter-data.surface",
+"ID":"eytbuHBY1kmg83NilvRNBg",
+"Dependencies":[
+]
+}]
+}

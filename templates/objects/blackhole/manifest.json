@@ -1,0 +1,60 @@
+{
+"Header":{
+"BuildRevision":47557,
+"BuildName":"Universe Sandbox Update 36.1",
+"LastModifiedUTC":"2026-12-05 11:44:07",
+"EntryPoints":[
+"KAMxva1kkkanKj3uVIPQyQ"],
+"EntryPoint":"KAMxva1kkkanKj3uVIPQyQ"
+},
+"Entries":[
+{
+"Name":"Sagittarius A*",
+"AssetType":"JSON",
+"BaseType":"Object",
+"TypeName":"body.json",
+"BuildRevision":47557,
+"LastModifiedUTC":"2026-12-05 11:44:07",
+"Path":"object-Sagittarius A_.json",
+"ID":"KAMxva1kkkanKj3uVIPQyQ",
+"Dependencies":[
+{
+"$v":"j8oOh-vSfkSsBHe4Fg_cFA"
+},{
+"$v":"RzaN5ZlVo0u5isoZMPb3yQ"
+},{
+"$v":"_BVf1pqzkkGkXQ-43KKy3w"
+}]
+},{
+"AssetType":"Thumbnail",
+"TypeName":"thumbnail.png",
+"BuildRevision":47557,
+"LastModifiedUTC":"2026-12-05 11:44:07",
+"Path":"object-Sagittarius A_.png",
+"ID":"j8oOh-vSfkSsBHe4Fg_cFA",
+"Dependencies":[
+]
+},{
+"Name":"object-Sagittarius A_-surface",
+"AssetType":"JSON",
+"BaseType":"SurfaceData",
+"TypeName":"surface.json",
+"BuildRevision":47557,
+"LastModifiedUTC":"2026-12-05 11:44:07",
+"Path":"object-Sagittarius A_-surface.json",
+"ID":"RzaN5ZlVo0u5isoZMPb3yQ",
+"Dependencies":[
+]
+},{
+"Name":"object-Sagittarius A_-data",
+"AssetType":"Texture",
+"BaseType":"SurfaceData",
+"TypeName":"data.surface",
+"BuildRevision":47557,
+"LastModifiedUTC":"2026-12-05 11:44:07",
+"Path":"object-Sagittarius A_-data.surface",
+"ID":"_BVf1pqzkkGkXQ-43KKy3w",
+"Dependencies":[
+]
+}]
+}

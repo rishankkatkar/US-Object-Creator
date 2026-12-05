@@ -1,0 +1,99 @@
+{
+"Header":{
+"BuildRevision":47557,
+"BuildName":"Universe Sandbox Update 36.1",
+"LastModifiedUTC":"2026-12-05 11:41:36",
+"EntryPoints":[
+"XIIlgIKWOkiuv3U-znnrlw"],
+"EntryPoint":"XIIlgIKWOkiuv3U-znnrlw"
+},
+"Entries":[
+{
+"Name":"Pluto",
+"AssetType":"JSON",
+"BaseType":"Object",
+"TypeName":"body.json",
+"BuildRevision":47557,
+"LastModifiedUTC":"2026-12-05 11:41:36",
+"Path":"object-Pluto.json",
+"ID":"XIIlgIKWOkiuv3U-znnrlw",
+"Dependencies":[
+{
+"$v":"06kDv19vok67-Hi-WMAT1g"
+},{
+"$v":"S_ygJhgAiEqqcB29l-qgwQ"
+},{
+"$v":"e3XDVusrNESCFgXphWK1fQ"
+},{
+"$v":"1zHLc9VDLUW7UV_iw2AGlw"
+},{
+"$v":"Lh6BGI2hWE-yMk3wWReQAg"
+},{
+"$v":"Unsb3nZ-TEKMTSgz0hGjDA"
+}]
+},{
+"AssetType":"Thumbnail",
+"TypeName":"thumbnail.png",
+"BuildRevision":47557,
+"LastModifiedUTC":"2026-12-05 11:41:36",
+"Path":"object-Pluto.png",
+"ID":"06kDv19vok67-Hi-WMAT1g",
+"Dependencies":[
+]
+},{
+"Name":"object-Pluto-surface",
+"AssetType":"JSON",
+"BaseType":"SurfaceData",
+"TypeName":"surface.json",
+"BuildRevision":47557,
+"LastModifiedUTC":"2026-12-05 11:41:36",
+"Path":"object-Pluto-surface.json",
+"ID":"S_ygJhgAiEqqcB29l-qgwQ",
+"Dependencies":[
+]
+},{
+"Name":"object-Pluto-data",
+"AssetType":"Texture",
+"BaseType":"SurfaceData",
+"TypeName":"data.surface",
+"BuildRevision":47557,
+"LastModifiedUTC":"2026-12-05 11:41:36",
+"Path":"object-Pluto-data.surface",
+"ID":"e3XDVusrNESCFgXphWK1fQ",
+"Dependencies":[
+]
+},{
+"Name":"object-Pluto-Water",
+"AssetType":"Texture",
+"BaseType":"SurfaceData",
+"TypeName":"Water.surface",
+"BuildRevision":47557,
+"LastModifiedUTC":"2026-12-05 11:41:36",
+"Path":"object-Pluto-Water.surface",
+"ID":"1zHLc9VDLUW7UV_iw2AGlw",
+"Dependencies":[
+]
+},{
+"Name":"object-Pluto-Nitrogen",
+"AssetType":"Texture",
+"BaseType":"SurfaceData",
+"TypeName":"Nitrogen.surface",
+"BuildRevision":47557,
+"LastModifiedUTC":"2026-12-05 11:41:36",
+"Path":"object-Pluto-Nitrogen.surface",
+"ID":"Lh6BGI2hWE-yMk3wWReQAg",
+"Dependencies":[
+]
+},{
+"Name":"object-Pluto-Methane",
+"AssetType":"Texture",
+"BaseType":"SurfaceData",
+"TypeName":"Methane.surface",
+"BuildRevision":47557,
+"LastModifiedUTC":"2026-12-05 11:41:36",
+"Path":"object-Pluto-Methane.surface",
+"ID":"Unsb3nZ-TEKMTSgz0hGjDA",
+"Dependencies":[
+]
+}]
+}

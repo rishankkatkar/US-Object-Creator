@@ -1,0 +1,12 @@
+{
+"Header":{
+"BaseType":"SurfaceData",
+"AssetType":"JSON",
+"TypeName":"SurfaceGridComponent",
+"BuildRevision":"47557",
+"LastModifiedUTC":"2026-12-05 11:41:36"
+},
+"height":512,
+"materialNames":[
+"Water","Nitrogen","Methane"]
+}
